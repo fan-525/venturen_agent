@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>学生端入口</title>
+  <style>
+    :root {
+      --bg-color: #f4f7fb;
+      --primary: #324a5f;
+      --primary-soft: #edf2f7;
+      --text: #18212f;
+      --muted: #66768a;
+      --white: #ffffff;
+      --line: #d6dee8;
+      --shadow: 0 14px 32px rgba(15, 23, 42, 0.06);
+      --danger: #c2413b;
+      --ok: #2f7a55;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(720px 280px at 0% 0%, rgba(215, 225, 236, 0.72) 0%, rgba(215, 225, 236, 0) 70%),
+        radial-gradient(640px 240px at 100% 0%, rgba(229, 235, 242, 0.82) 0%, rgba(229, 235, 242, 0) 65%),
+        linear-gradient(180deg, #f6f8fb 0%, #eef2f6 100%);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .header h1 {
+      margin: 0 0 18px;
+      font-size: clamp(28px, 4vw, 36px);
+      color: #31465b;
+    }
+    .header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .divider {
+      width: min(600px, 90vw);
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #8fa3b8, transparent);
+      margin: 0 auto 18px;
+      box-shadow: 0 0 10px rgba(79, 98, 120, 0.18);
+    }
+    .card {
+      width: min(420px, 100%);
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 30px;
+    }
+    .icon-box {
+      width: 72px;
+      height: 72px;
+      background: var(--primary-soft);
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
+    .card h2 {
+      margin: 0;
+      text-align: center;
+      font-size: 24px;
+      color: #31465b;
+    }
+    .card p {
+      margin: 12px 0 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .form {
+      display: grid;
+      gap: 14px;
+    }
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+    .field label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus {
+      border-color: #a9b8c8;
+      box-shadow: 0 0 0 4px rgba(98, 117, 139, 0.12);
+    }
+    .actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .register-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      display: grid;
+      gap: 12px;
+    }
+    .register-actions {
+      display: grid;
+      gap: 10px;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      background: linear-gradient(135deg, #324a5f 0%, #425a70 100%);
+      color: #fff;
+    }
+    .btn.secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .status {
+      min-height: 20px;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .status.ok { color: var(--ok); }
+    .status.error { color: var(--danger); }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>欢迎进入学生端</h1>
+    <div class="divider"></div>
+  </div>
+
+  <div class="card">
+    <div class="icon-box">📚</div>
+    <h2>学生登录</h2>
+
+    <div class="form">
+      <div class="field">
+        <label for="entryStudentName">姓名</label>
+        <input id="entryStudentName" placeholder="请输入姓名" />
+      </div>
+      <div class="field">
+        <label for="entryStudentId">学号</label>
+        <input id="entryStudentId" placeholder="请输入学号" />
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="enterWorkspaceBtn" class="btn" type="button">进入学生工作台</button>
+      <button id="toggleRegisterBtn" class="btn secondary" type="button">注册学生账号</button>
+      <a class="btn secondary" id="defaultHomeBtn" href="/">返回首页</a>
+    </div>
+    <div class="register-box hidden" id="registerBox">
+      <div class="field">
+        <label for="registerStudentClass">班级</label>
+        <input id="registerStudentClass" placeholder="请输入班级，例如 jfs" />
+      </div>
+      <div class="register-actions">
+        <button id="registerStudentBtn" class="btn" type="button">注册并进入学生工作台</button>
+        <a class="btn secondary" href="/">返回首页</a>
+      </div>
+    </div>
+    <div class="status" id="entryStatus"></div>
+  </div>
+
+  <script>
+    function $(id) { return document.getElementById(id); }
+    function text(v) { return v == null ? "" : String(v); }
+    const STUDENT_ENTRY_STORAGE_KEY = "venture_agent_student_entry_v1";
+
+    function setStatus(msg, type = "") {
+      const node = $("entryStatus");
+      node.className = `status ${type}`.trim();
+      node.textContent = text(msg);
+    }
+
+    async function api(path, method = "GET", payload = null) {
+      const options = { method, headers: {} };
+      if (payload != null) {
+        options.headers["Content-Type"] = "application/json";
+        options.body = JSON.stringify(payload);
+      }
+      const resp = await fetch(path, options);
+      let body = {};
+      try { body = await resp.json(); } catch (_e) {}
+      return body;
+    }
+
+    function persistStudentEntry(studentName, studentId) {
+      try {
+        window.localStorage.setItem(STUDENT_ENTRY_STORAGE_KEY, JSON.stringify({
+          student_name: text(studentName).trim(),
+          student_id: text(studentId).trim(),
+        }));
+      } catch (_e) {}
+    }
+
+    async function validateStudentEntry(studentName, studentId) {
+      const res = await api("/public/validate_user", "POST", {
+        role: "student",
+        user_id: text(studentId).trim(),
+        user_name: text(studentName).trim(),
+      });
+      return res;
+    }
+
+    async function loginStudentSession(studentName, studentId) {
+      const res = await api("/web/session/login", "POST", {
+        role: "student",
+        user_id: text(studentId).trim(),
+        user_name: text(studentName).trim(),
+      });
+      return res;
+    }
+
+    function gotoStudentWorkbench(studentName, studentId) {
+      const name = text(studentName).trim();
+      const sid = text(studentId).trim();
+      if (!name || !sid) {
+        setStatus("请输入姓名和学号", "error");
+        return;
+      }
+      persistStudentEntry(name, sid);
+      setStatus("正在进入学生工作台...", "ok");
+      window.location.href = "/student-workbench/app";
+    }
+
+    async function enterStudentWorkspace() {
+      const studentName = text($("entryStudentName").value).trim();
+      const studentId = text($("entryStudentId").value).trim();
+      if (!studentName || !studentId) {
+        setStatus("请输入姓名和学号", "error");
+        return;
+      }
+      setStatus("正在校验学生身份...");
+      const res = await validateStudentEntry(studentName, studentId);
+      if (res.code !== 200) {
+        setStatus(text(res.msg || "学生身份校验失败"), "error");
+        return;
+      }
+      const loginRes = await loginStudentSession(studentName, studentId);
+      if (loginRes.code !== 200) {
+        setStatus(text(loginRes.msg || "学生登录失败"), "error");
+        return;
+      }
+      const user = (loginRes.data || {}).user || {};
+      gotoStudentWorkbench(text(user.user_name || studentName), text(user.user_id || studentId));
+    }
+
+    function setRegisterMode(enabled) {
+      $("enterWorkspaceBtn").classList.toggle("hidden", enabled);
+      $("toggleRegisterBtn").classList.toggle("hidden", enabled);
+      $("defaultHomeBtn").classList.toggle("hidden", enabled);
+      $("registerBox").classList.toggle("hidden", !enabled);
+      setStatus("");
+      if (enabled) {
+        $("registerStudentClass").focus();
+      }
+    }
+
+    $("enterWorkspaceBtn").addEventListener("click", () => {
+      enterStudentWorkspace().catch(() => {
+        setStatus("学生身份校验失败", "error");
+      });
+    });
+    $("entryStudentId").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        if (!$("registerBox").classList.contains("hidden")) {
+          $("registerStudentBtn").click();
+          return;
+        }
+        enterStudentWorkspace().catch(() => {
+          setStatus("学生身份校验失败", "error");
+        });
+      }
+    });
+    $("entryStudentName").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        if (!$("registerBox").classList.contains("hidden")) {
+          $("registerStudentBtn").click();
+          return;
+        }
+        enterStudentWorkspace().catch(() => {
+          setStatus("学生身份校验失败", "error");
+        });
+      }
+    });
+    $("registerStudentClass").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        $("registerStudentBtn").click();
+      }
+    });
+    $("toggleRegisterBtn").addEventListener("click", () => {
+      setRegisterMode(true);
+    });
+    $("registerStudentBtn").addEventListener("click", async () => {
+      const studentName = text($("entryStudentName").value).trim();
+      const studentId = text($("entryStudentId").value).trim();
+      const className = text($("registerStudentClass").value).trim();
+      if (!studentName || !studentId || !className) {
+        setStatus("注册时需要填写姓名、学号和班级", "error");
+        return;
+      }
+      setStatus("正在注册学生账号...");
+      const res = await api("/public/register_user", "POST", {
+        role: "student",
+        user_id: studentId,
+        user_name: studentName,
+        class_name: className,
+      });
+      if (res.code !== 200) {
+        setStatus(text(res.msg || "学生注册失败"), "error");
+        return;
+      }
+      const loginRes = await loginStudentSession(studentName, studentId);
+      if (loginRes.code !== 200) {
+        setStatus(text(loginRes.msg || "学生登录失败"), "error");
+        return;
+      }
+      setStatus("学生账号已同步到管理员端，正在进入工作台...", "ok");
+      const user = (loginRes.data || {}).user || {};
+      gotoStudentWorkbench(text(user.user_name || studentName), text(user.user_id || studentId));
+    });
+  </script>
+</body>
+</html>

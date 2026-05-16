@@ -1,0 +1,93 @@
+[
+  {
+    "name": "VisionGuard 工业视觉缺陷检测平台",
+    "project_id": "6e24b536-3fdc-11f1-a418-70321706c871",
+    "project_name": "VisionGuard 工业视觉缺陷检测平台",
+    "version": 2,
+    "track": "所有赛道",
+    "owner_name": "test0001（111111）",
+    "submit_time": "2026-04-24T20:57:33.918766+08:00",
+    "artifact_type": "BusinessPlan",
+    "source_file": "VisionGuard 工业视觉缺陷检测平台.txt",
+    "summary": "VisionGuard 工业视觉缺陷检测平台 当前版本 v2，赛道 所有赛道，提交时间 2026-04-24T20:57:33.918766+08:00，项目所有者 test0001（111111）。",
+    "mapping_origin": "submission_runtime"
+  },
+  {
+    "name": "银龄帮帮站",
+    "project_id": "f67b0b71-3e23-11f1-badf-70321706c871",
+    "project_name": "银龄帮帮站",
+    "version": 1,
+    "track": "所有赛道",
+    "owner_name": "test0001（111111）",
+    "submit_time": "2026-04-22T16:21:15.153443+08:00",
+    "artifact_type": "BusinessPlan",
+    "source_file": "银龄帮帮站.txt",
+    "summary": "银龄帮帮站 当前版本 v1，赛道 所有赛道，提交时间 2026-04-22T16:21:15.153443+08:00，项目所有者 test0001（111111）。",
+    "mapping_origin": "submission_runtime"
+  },
+  {
+    "name": "402012-精微智控",
+    "project_id": "6ffd28f9-2c3e-11f1-b747-182649f734b6",
+    "project_name": "402012-精微智控",
+    "version": 1,
+    "track": "所有赛道",
+    "owner_name": "wyf（110011001）",
+    "submit_time": "2026-03-30T21:46:56.436789+08:00",
+    "artifact_type": "BusinessPlan",
+    "source_file": "402012-精微智控--面向智能_环调控系统-论文_调研报告-8f106ef5.pdf",
+    "summary": "402012-精微智控 当前版本 v1，赛道 所有赛道，提交时间 2026-03-30T21:46:56.436789+08:00，项目所有者 wyf（110011001）。",
+    "mapping_origin": "submission_runtime"
+  },
+  {
+    "name": "DroneFarm",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "track": "所有赛道",
+    "owner_name": "test0001（111111）",
+    "submit_time": "2026-03-25T22:04:17.661404+08:00",
+    "artifact_type": "BusinessPlan",
+    "source_file": "DroneFarm.txt",
+    "summary": "DroneFarm 当前版本 v1，赛道 所有赛道，提交时间 2026-03-25T22:04:17.661404+08:00，项目所有者 test0001（111111）。",
+    "mapping_origin": "submission_runtime"
+  },
+  {
+    "name": "482648-医联农村，e路助农—_化路径研究",
+    "project_id": "d88fb4a3-26b8-11f1-b060-182649f734b6",
+    "project_name": "482648-医联农村，e路助农—_化路径研究",
+    "version": 1,
+    "track": "所有赛道",
+    "owner_name": "dy（123）",
+    "submit_time": "2026-03-23T21:11:24.575290+08:00",
+    "artifact_type": "BusinessPlan",
+    "source_file": "482648-医联农村_e路助农__化路径研究-论文_调研报告-9448021f.pdf",
+    "summary": "482648-医联农村，e路助农—_化路径研究 当前版本 v1，赛道 所有赛道，提交时间 2026-03-23T21:11:24.575290+08:00，项目所有者 dy（123）。",
+    "mapping_origin": "submission_runtime"
+  },
+  {
+    "name": "482816-禾光智能",
+    "project_id": "6f0317c8-267a-11f1-ade8-182649f734b6",
+    "project_name": "482816-禾光智能",
+    "version": 1,
+    "track": "所有赛道",
+    "owner_name": "wyf（110011001）",
+    "submit_time": "2026-03-23T13:40:53.623169+08:00",
+    "artifact_type": "BusinessPlan",
+    "source_file": "482816-禾光智能--精准制导_机器人系统-论文_调研报告-cb00df64.pdf",
+    "summary": "482816-禾光智能 当前版本 v1，赛道 所有赛道，提交时间 2026-03-23T13:40:53.623169+08:00，项目所有者 wyf（110011001）。",
+    "mapping_origin": "submission_runtime"
+  },
+  {
+    "name": "推荐家",
+    "project_id": "bb9e28cc-2459-11f1-8fd5-005056c00008",
+    "project_name": "推荐家",
+    "version": 1,
+    "track": "所有赛道",
+    "owner_name": "dy（123）",
+    "submit_time": "2026-03-20T20:44:38.296270+08:00",
+    "artifact_type": "BusinessPlan",
+    "source_file": "推送家2020Q2.pdf",
+    "summary": "推荐家 当前版本 v1，赛道 所有赛道，提交时间 2026-03-20T20:44:38.296270+08:00，项目所有者 dy（123）。",
+    "mapping_origin": "submission_runtime"
+  }
+]

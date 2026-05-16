@@ -1,0 +1,4166 @@
+[
+  {
+    "id": "b18b44c4-2e3f-11f1-a1d6-70321706c871",
+    "created_at": "2026-04-02T10:57:32.170771+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "coach",
+    "workflow_mode": "strategy_council",
+    "workflow_label": "多角策略会商",
+    "node_label": "多角策略会商",
+    "task_label": "项目教练问答",
+    "question": "围绕当前版本，帮我做一轮创业团队式 AI 会商，并给出下一步分工。",
+    "answer_preview": "### 市场分析 Agent - 先确认目标用户、场景和市场切口是否真实，不要在大市场叙事里跳过可触达范围。 ### 财务分析 Agent - 先把收入、成本和回本路径收成一条最小闭环，再讨论扩大规模。 ### 文案润色 Agent - 当前表达要减少大词堆叠，把结论、数字和证据位置写在同一段里。 ### 主持结论 - 三个视角的共识是：每单收入1元，而获客成本假设为0、LTV极高，缺乏成本结构（如无人机采购、维护、运营）支撑，单位经…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "H12 技术-资源不匹配"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "analysis_refreshed": false,
+      "strategy_council_saved": true,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "6c3742ef-2e75-11f1-8e20-70321706c871",
+    "created_at": "2026-04-02T17:22:08.680830+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念与方法辅导",
+    "node_label": "概念与方法辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是 MVP，应该怎么写进商业计划书？",
+    "answer_preview": "### 启发问题 1. 你理解的 MVP 和“产品原型”或“第一个完整产品”有什么区别？ 2. 在你的项目中，你认为哪个功能或服务是用户最核心、最离不开的“最小”单元？ 3. 你计划把对 MVP 的描述放在商业计划书的哪个部分（例如：产品与服务、运营计划、风险分析）？为什么？ ### 概念定义 - **MVP（最小可行产品）** 是一个仅包含最核心功能的早期产品版本，其核心目的是用最低成本、最快速度验证商业模式中的关键假设（尤其是用户…",
+    "evidence": [
+      "什么是",
+      "MVP",
+      "应该怎么写进商业计划书",
+      "MVP开发与测试"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "028a831a-2e94-11f1-9dda-70321706c871",
+    "created_at": "2026-04-02T21:01:05.786549+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "idea_discovery",
+    "workflow_label": "痛点挖掘",
+    "node_label": "痛点挖掘",
+    "task_label": "学习辅导问答",
+    "question": "我发现宿舍里经常有人半夜取快递很麻烦，这能不能变成一个项目问题？",
+    "answer_preview": "### 启发问题 1. 你现在最想说服评委接受的核心结论是什么？ 2. 这个结论手里已经有哪 1 到 2 条可复核证据？ 3. 如果这周只能补 1 个最小动作，你准备先补哪一步？ 你发现宿舍半夜取快递很麻烦，这确实是一个很具体的痛点，也完全有潜力转化为一个创新创业项目。在深入分析之前，我想先请你思考两个问题： 1. 你提到的“麻烦”，具体是指什么？是快递站关门了无法取件，还是从宿舍楼到快递点的路程太远、不安全，或者是其他什么原因？ 2…",
+    "evidence": [
+      "我发现宿舍里经常有人半夜取快递很麻烦",
+      "这能不能变成一个项目问题"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "a29f0e37-2e95-11f1-bb8d-70321706c871",
+    "created_at": "2026-04-02T21:12:43.853368+08:00",
+    "student_id": "123",
+    "student_name": "dy",
+    "class_name": "jfs",
+    "project_id": "bb9e28cc-2459-11f1-8fd5-005056c00008",
+    "project_name": "推荐家",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "idea_discovery",
+    "workflow_label": "????",
+    "node_label": "????",
+    "task_label": "学习辅导问答",
+    "question": "what problem can dorm late-night package pickup become",
+    "answer_preview": "### 启发问题 1. 你现在最想说服评委接受的核心结论是什么？ 2. 这个结论手里已经有哪 1 到 2 条可复核证据？ 3. 如果这周只能补 1 个最小动作，你准备先补哪一步？ 为了帮你深入探索“宿舍深夜取快递”可能成为的问题，我先提出两个递进式引导问题： 1. 你观察到的“深夜取快递”具体发生在什么情境下？是学生因晚课、实习晚归，快递点已关闭，还是夜间网购后希望立即拿到商品？ 2. 当这件事成为一个“问题”时，它主要困扰的是谁？是…",
+    "evidence": [
+      "what",
+      "problem",
+      "can",
+      "dorm"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "1c6b0081-2e96-11f1-88fa-70321706c871",
+    "created_at": "2026-04-02T21:16:08.194265+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是 MVP，应该怎么写进商业计划书？",
+    "answer_preview": "### 启发问题 1. 你理解的 MVP 和“产品原型”或“第一个完整产品”有什么区别？ 2. 在你的项目中，你认为哪个功能或服务是用户最核心、最离不开的“最小”单元？ 3. 你计划把对 MVP 的描述放在商业计划书的哪个部分（例如：产品介绍、运营计划、风险分析）？目的是什么？ ### 概念定义 - **MVP（最小可行产品）** 是一个仅包含最核心功能的早期产品版本，其核心目的是用最低成本、最快速度验证商业模式中的关键假设（尤其是用…",
+    "evidence": [
+      "什么是",
+      "MVP",
+      "应该怎么写进商业计划书",
+      "MVP开发与测试"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "23845578-2e97-11f1-ad23-70321706c871",
+    "created_at": "2026-04-02T21:23:29.601061+08:00",
+    "student_id": "123",
+    "student_name": "dy",
+    "class_name": "jfs",
+    "project_id": "bb9e28cc-2459-11f1-8fd5-005056c00008",
+    "project_name": "推荐家",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "idea_discovery",
+    "workflow_label": "????",
+    "node_label": "????",
+    "task_label": "学习辅导问答",
+    "question": "what problem can dorm late-night package pickup become",
+    "answer_preview": "### 启发问题 - 本地参考：当前本地案例库没有命中足够贴近的项目正文，这一轮主要依赖方法节点与通用案例线索。 1. 你现在最想说服评委接受的核心结论是什么？ 2. 这个结论手里已经有哪 1 到 2 条可复核证据？ 3. 如果这周只能补 1 个最小动作，你准备先补哪一步？ 为了帮你深入探索“宿舍深夜取快递”可能成为的问题，我先提出两个递进式引导问题： 1. 你观察到的“深夜取快递”这个行为，通常是在什么具体情况下发生的？是取件人主动…",
+    "evidence": [
+      "what",
+      "problem",
+      "can",
+      "dorm"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "86e7b207-2e97-11f1-8e99-70321706c871",
+    "created_at": "2026-04-02T21:26:16.346675+08:00",
+    "student_id": "123",
+    "student_name": "dy",
+    "class_name": "jfs",
+    "project_id": "bb9e28cc-2459-11f1-8fd5-005056c00008",
+    "project_name": "推荐家",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "idea_discovery",
+    "workflow_label": "????",
+    "node_label": "????",
+    "task_label": "学习辅导问答",
+    "question": "what problem can dorm late-night package pickup become",
+    "answer_preview": "### 启发问题 - 本地参考：当前本地案例库没有命中足够贴近的项目正文，这一轮主要依赖方法节点与通用案例线索。 1. 你现在最想说服评委接受的核心结论是什么？ 2. 这个结论手里已经有哪 1 到 2 条可复核证据？ 3. 如果这周只能补 1 个最小动作，你准备先补哪一步？ 为了帮你深入探索“宿舍深夜取快递”可能成为的问题，我先提出两个递进式引导问题： 1. 你观察到的“深夜取快递”这个行为，通常是在什么具体情况下发生的？是临时急需、…",
+    "evidence": [
+      "what",
+      "problem",
+      "can",
+      "dorm"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "39760b27-2f71-11f1-9698-70321706c871",
+    "created_at": "2026-04-03T23:24:36.704336+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "需求验证样本不足时，最小可行补救方案是什么？",
+    "answer_preview": "### 启发问题 1. 你所说的“样本不足”，具体是指用户访谈数量不够，还是问卷回收量太少，或是其他验证方式（如原型测试）的参与者不足？ 2. 你最初计划用这些样本来验证哪个核心假设？例如，是验证“用户是否愿意为某个功能付费”，还是“用户是否理解产品的核心价值”？ 3. 在现有条件下，你能最快接触到哪一类“用户”？是身边的同学、线上社群的成员，还是某个线下场景的潜在用户？ ### 概念定义 - **最小可行补救方案**：指在资源（时间…",
+    "evidence": [
+      "需求验证样本不足时",
+      "最小可行补救方案"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "4a5b26d8-2f72-11f1-b450-70321706c871",
+    "created_at": "2026-04-03T23:32:14.546095+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "coach",
+    "workflow_mode": "idea_validation",
+    "workflow_label": "创意初评",
+    "node_label": "创意初评",
+    "task_label": "项目教练问答",
+    "question": "围绕我这个项目想法，先做一轮竞品和可行性初筛。",
+    "answer_preview": "先别急着证明创意有多大，当前更重要的是把问题边界和第一性验证补齐。 ### 创意定义 - 本轮参考：这次先对照知识节点“单位经济不成立”、“用户画像”、片段1“ 项目名：DroneFarm（无人机+AI配送农资/农产…”来判断，当前优先补“用户画像”（待补：缺少用户调研证据、缺少市场分析证据）。 - 先把创意收敛成一句话定义，不要同时混入产品、渠道和盈利叙述。 原文线索：片段1  项目名：DroneFarm（无人机+AI配送农资/…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "H12 技术-资源不匹配"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "analysis_refreshed": false,
+      "strategy_council_saved": false,
+      "llm_used": false,
+      "council_roles": [],
+      "council_depth": "deep"
+    }
+  },
+  {
+    "id": "6841ca89-2f72-11f1-a2bc-70321706c871",
+    "created_at": "2026-04-03T23:33:04.711540+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "coach",
+    "workflow_mode": "default",
+    "workflow_label": "版本诊断",
+    "node_label": "版本诊断",
+    "task_label": "项目教练问答",
+    "question": "请围绕「用户画像」告诉我这版应该先删什么、补什么，并引用我当前版本原文",
+    "answer_preview": "### 核心瓶颈诊断 - 当前用户画像过于宽泛，目标用户定义为“全国所有农村的农民”，缺乏具体细分和特征描述，导致价值主张和渠道策略无法精准设计。 - 用户画像缺少支撑证据，如用户调研数据、市场分析或具体用户行为描述，使得“渠道不可达”风险高，且无法验证“农民会终身使用”的假设。 ### 风险预警 - H8 若不修复，评委会继续质疑 单位经济不成立 的可信度。 - H21 若不修复，评委会继续质疑 现金流断裂风险 的可信度。 - H1…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "H12 技术-资源不匹配"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "analysis_refreshed": false,
+      "strategy_council_saved": false,
+      "llm_used": true,
+      "council_roles": [],
+      "council_depth": "deep"
+    }
+  },
+  {
+    "id": "b10ce3c9-2f76-11f1-93f2-70321706c871",
+    "created_at": "2026-04-04T00:03:44.826442+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "需求验证样本不足时，最小可行补救方案是什么？",
+    "answer_preview": "### 启发问题 1. 你所说的“样本不足”，具体是指用户访谈人数不够，还是问卷回收量太少，或是其他验证方式（如原型测试）的参与度低？ 2. 你最初的需求验证目标是什么？是想验证需求的“真实性”（用户是否真有此痛点），还是“紧迫性”（用户是否愿意立刻解决），或是“付费意愿”？ 3. 在现有资源（时间、预算、人脉）下，你能最快接触到哪一类潜在用户？是身边的同学、线上社群的成员，还是线下场景中的陌生人？ ### 概念定义 - **最小可行…",
+    "evidence": [
+      "需求验证样本不足时",
+      "最小可行补救方案"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "2b9f4ab0-2f7c-11f1-b9c3-70321706c871",
+    "created_at": "2026-04-04T00:42:57.950584+08:00",
+    "student_id": "debug_student",
+    "student_name": "debug",
+    "class_name": "debug",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "???????",
+    "node_label": "???????",
+    "task_label": "学习辅导问答",
+    "question": "请参考本地获奖项目，告诉我市场规模这一页一般怎么组织，不要代写。",
+    "answer_preview": "### 启发问题 1. 你的项目是解决谁的什么问题？这个“谁”的群体有多大？（这决定了你市场规模分析的起点） 2. 你打算如何一步步估算这个市场？是从最宏观的潜在市场开始，还是从你最确定能触达的细分市场开始？ 3. 评委老师在看“市场规模”这一页时，最想验证你的哪项能力？（是市场洞察力、逻辑严谨性，还是商业可行性？） ### 概念定义 - **市场规模**是论证项目商业潜力的核心，通常采用 **TAM-SAM-SOM** 三层漏斗模型…",
+    "evidence": [
+      "请参考本地获奖项目",
+      "告诉我市场规模这一页一般怎么组织",
+      "不要代写",
+      "TAM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "368cabe9-2f7c-11f1-b1f1-70321706c871",
+    "created_at": "2026-04-04T00:43:16.283492+08:00",
+    "student_id": "debug_student",
+    "student_name": "debug",
+    "class_name": "debug",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "idea_discovery",
+    "workflow_label": "?????",
+    "node_label": "?????",
+    "task_label": "学习辅导问答",
+    "question": "请参考本地校园项目，帮我判断“宿舍半夜取快递很麻烦”能不能变成项目问题，不要代写。",
+    "answer_preview": "### 启发问题 - 本地参考：这轮命中了本地项目《雁字成行：国内数字表演全流程平台》，也建议对照《京工智演 —— 数字表演产业化的领航者》的组织方式，再回到你自己的版本里。 - 命中片段：雁字成行：国内数字表演全流程平台 | 文化文旅 | 第十六届挑战杯一等奖 | 95 | [项目名称] 雁字成行：国内数字表演全流程平台 [材料… 1. 你现在最想说服评委接受的核心结论是什么？ 2. 这个结论手里已经有哪 1 到 2 条可复核证据？…",
+    "evidence": [
+      "请参考本地校园项目",
+      "帮我判断",
+      "宿舍半夜取快递很麻烦",
+      "能不能变成项目问题"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "43dd3630-2f7c-11f1-b00b-70321706c871",
+    "created_at": "2026-04-04T00:43:38.621700+08:00",
+    "student_id": "debug_student",
+    "student_name": "debug",
+    "class_name": "debug",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "trend_inspiration",
+    "workflow_label": "??????",
+    "node_label": "??????",
+    "task_label": "学习辅导问答",
+    "question": "请结合校园场景、本地案例和 AI 工具趋势，给我启发几个真实问题。",
+    "answer_preview": "### 启发问题 - 本地参考：这轮命中了本地项目《乡旅智导 - 乡村文旅数字导览平台》的商业计划书，也建议对照《乡旅智导 - 乡村文旅数字导览平台》的组织方式，再回到你自己的版本里。 - 命中片段：数艺星空 - 数字文博展陈智能解决方案 | 文化文旅 | 校赛入围奖 | 55 | [项目名称] 数艺星空 - 数字文博展陈智能解决方案 [材… 1. 你现在最想说服评委接受的核心结论是什么？ 2. 这个结论手里已经有哪 1 到 2 条可…",
+    "evidence": [
+      "请结合校园场景",
+      "本地案例和",
+      "AI",
+      "工具趋势"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "e0c4eb67-2f7c-11f1-b2ee-70321706c871",
+    "created_at": "2026-04-04T00:48:01.864791+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "请参考本地获奖项目，告诉我市场规模这一页一般怎么组织，不要代写。",
+    "answer_preview": "### 启发问题 1. 你的项目是解决谁的什么问题？这个“谁”的总人数大概有多少？（这是你市场规模计算的起点） 2. 你打算用什么方法来估算这个“总人数”？是查行业报告、统计年鉴，还是根据公开数据进行推算？ 3. 你项目的直接服务对象（例如，购买你产品的机构）和最终受益者（例如，使用你产品的个人）是同一群人吗？如果不是，市场规模的计算逻辑会有什么不同？ ### 概念定义 - **市场规模** 在商业计划书中，通常指你的产品或服务在特定…",
+    "evidence": [
+      "请参考本地获奖项目",
+      "告诉我市场规模这一页一般怎么组织",
+      "不要代写",
+      "TAM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "055bcb47-2f7d-11f1-9e87-70321706c871",
+    "created_at": "2026-04-04T00:49:03.251539+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "请继续结合本地项目《校园夜间取件助手》告诉我，我下一步优先验证哪两个问题，不要代写。",
+    "answer_preview": "### 启发问题 1. 回顾你的项目《校园夜间取件助手》，你认为当前最不确定、一旦验证失败会导致项目方向出错的“致命假设”是什么？（例如：学生是否真的愿意为夜间取件付费？） 2. 在众多待验证的问题中，哪两个问题如果得到积极验证，能最快地推动项目进入下一个阶段（如原型开发、寻找合作伙伴）？ 3. 结合图谱信息中提到的“动作链条”和“现有方式”，你觉得验证哪个环节的“替代方案”最能体现你项目的独特价值？ ### 概念定义 - **优先验…",
+    "evidence": [
+      "请继续结合本地项目",
+      "校园夜间取件助手",
+      "告诉我",
+      "我下一步优先验证哪两个问题"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 2,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "783839d7-2f80-11f1-b1b2-70321706c871",
+    "created_at": "2026-04-04T01:13:44.446613+08:00",
+    "student_id": "debug_student",
+    "student_name": "debug",
+    "class_name": "debug",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "???????",
+    "node_label": "???????",
+    "task_label": "学习辅导问答",
+    "question": "我下一步优先验证哪两个问题？",
+    "answer_preview": "- 本轮参考：当前本地案例库没有命中足够贴近的项目正文，这轮主要依赖方法节点与案例标题。 这轮没有命中足够贴近的本地正文材料，我先依赖方法节点和通用案例线索来陪你拆这个问题。 既然你问“优先验证哪两个问题”，说明你手头应该有一个初步的创业想法或项目雏形。在没有具体背景的情况下，我建议你优先验证以下两个最核心、风险最高的问题： **1. 问题是否真实存在且足够痛？** * **为什么优先？** 很多项目失败是因为解决了一个“伪需求”。你…",
+    "evidence": [
+      "我下一步优先验证哪两个问题"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "7c73cc4a-2f80-11f1-b334-70321706c871",
+    "created_at": "2026-04-04T01:13:51.547911+08:00",
+    "student_id": "debug_student",
+    "student_name": "debug",
+    "class_name": "debug",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "???????",
+    "node_label": "???????",
+    "task_label": "学习辅导问答",
+    "question": "请参考本地获奖项目，告诉我市场规模这一页一般怎么组织。",
+    "answer_preview": "- 本轮参考：这轮实际命中了本地项目《校园夜间取件助手》，主要参考其 business_plan 的组织方式。 你可以先参考本地项目《校园夜间取件助手》的商业计划书。如果你正在处理“请参考本地获奖项目”，先看它是怎样把结论、证据和动作串起来的。 命中片段：[项目名称] 校园夜间取件助手 [材料类型] business_plan [章节] 用户画像 核心用户是谁：住校大学生（以大二、大三、大四为主… 从本地获奖项目看，市场规模这一页通常…",
+    "evidence": [
+      "请参考本地获奖项目",
+      "告诉我市场规模这一页一般怎么组织",
+      "TAM",
+      "校园夜间取件助手 · business_plan"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "7c74418c-2f80-11f1-bc08-70321706c871",
+    "created_at": "2026-04-04T01:13:51.550913+08:00",
+    "student_id": "debug_student",
+    "student_name": "debug",
+    "class_name": "debug",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "idea_discovery",
+    "workflow_label": "?????",
+    "node_label": "?????",
+    "task_label": "学习辅导问答",
+    "question": "帮我直接写一段项目问题陈述。",
+    "answer_preview": "### 拒绝直接代写 - 本轮参考：当前本地案例库没有命中足够贴近的项目正文，这轮主要依赖方法节点与案例标题。 我不能直接替你生成可直接提交的商业计划书内容，这会削弱你的训练效果，也不符合学习辅导的边界。 ### 为什么拒绝 更有效的做法是把问题拆成可验证的小步骤：你自己给出初稿，我负责帮你校正结构、证据和逻辑。 ### 苏格拉底式引导问题 1. 你这段内容最想说服评委相信的核心结论是什么？请只写 1 句，与 当前段落的核心结论 直接…",
+    "evidence": [],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "b356c27a-2f80-11f1-897b-70321706c871",
+    "created_at": "2026-04-04T01:15:23.632293+08:00",
+    "student_id": "debug_student",
+    "student_name": "debug",
+    "class_name": "debug",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "???????",
+    "node_label": "???????",
+    "task_label": "学习辅导问答",
+    "question": "我下一步优先验证哪两个问题？",
+    "answer_preview": "这轮没有命中足够贴近的本地正文材料，我先借助方法节点和案例标题来组织回答。 这轮没有命中足够贴近的本地正文材料，我先依赖方法节点和通用案例线索来陪你拆这个问题。 **先明确你的验证目标** 从你的提问看，当前可能缺少具体背景。优先验证的问题通常取决于： 1. **风险最高**的假设（如果错了，项目可能不成立） 2. **成本最低**的验证方式（能快速试错） **建议聚焦两个方向** ① **需求真实性**：用户是否真的愿意为你的解决方…",
+    "evidence": [
+      "我下一步优先验证哪两个问题"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "ba0b1eae-2f80-11f1-9dd9-70321706c871",
+    "created_at": "2026-04-04T01:15:34.880631+08:00",
+    "student_id": "debug_student",
+    "student_name": "debug",
+    "class_name": "debug",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "???????",
+    "node_label": "???????",
+    "task_label": "学习辅导问答",
+    "question": "请参考本地获奖项目，告诉我市场规模这一页一般怎么组织。",
+    "answer_preview": "这轮我优先参考了本地项目《校园夜间取件助手》，主要借用了它的 business_plan 组织方式。 你可以先参考本地项目《校园夜间取件助手》的商业计划书。如果你正在处理“请参考本地获奖项目”，先看它是怎样把结论、证据和动作串起来的。 命中片段：[项目名称] 校园夜间取件助手 [材料类型] business_plan [章节] 用户画像 核心用户是谁：住校大学生（以大二、大三、大四为主… 从本地获奖项目看，市场规模这一页通常围绕 **…",
+    "evidence": [
+      "请参考本地获奖项目",
+      "告诉我市场规模这一页一般怎么组织",
+      "TAM",
+      "校园夜间取件助手 · business_plan"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "dd374ff1-2f80-11f1-b6ce-70321706c871",
+    "created_at": "2026-04-04T01:16:33.890507+08:00",
+    "student_id": "debug_student",
+    "student_name": "debug",
+    "class_name": "debug",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "???????",
+    "node_label": "???????",
+    "task_label": "学习辅导问答",
+    "question": "请参考本地获奖项目，告诉我市场规模这一页一般怎么组织。",
+    "answer_preview": "你可以先参考本地项目《校园夜间取件助手》的商业计划书。如果你正在处理“请参考本地获奖项目”，先看它是怎样把结论、证据和动作串起来的。 命中片段：[项目名称] 校园夜间取件助手 [材料类型] business_plan [章节] 用户画像 核心用户是谁：住校大学生（以大二、大三、大四为主… 从本地获奖项目看，市场规模这一页的组织通常围绕 **“从宏观到微观、从总盘到你能切到的份额”** 的逻辑展开。你可以先参考《校园夜间取件助手》商业计…",
+    "evidence": [
+      "请参考本地获奖项目",
+      "告诉我市场规模这一页一般怎么组织",
+      "TAM",
+      "校园夜间取件助手 · business_plan"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "06dad3ff-2f81-11f1-8ff6-70321706c871",
+    "created_at": "2026-04-04T01:17:43.748710+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "请参考本地获奖项目，告诉我市场规模这一页一般怎么组织。",
+    "answer_preview": "你可以先参考本地项目《校园夜间取件助手》的商业计划书。如果你正在处理“请参考本地获奖项目”，先看它是怎样把结论、证据和动作串起来的。 命中片段：[项目名称] 校园夜间取件助手 [材料类型] business_plan [章节] 用户画像 核心用户是谁：住校大学生（以大二、大三、大四为主… 从本地获奖项目看，市场规模这一页的组织通常围绕 **“从宏观到微观、从总盘到份额”** 的逻辑展开。你可以先参考《校园夜间取件助手》商业计划书中对用…",
+    "evidence": [
+      "请参考本地获奖项目",
+      "告诉我市场规模这一页一般怎么组织",
+      "TAM",
+      "校园夜间取件助手 · business_plan"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "21589143-2f81-11f1-bcdb-70321706c871",
+    "created_at": "2026-04-04T01:18:28.193517+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "请把上面的判断拆成 3 个我现在就能做的小问题。",
+    "answer_preview": "这轮没有命中足够贴近的本地正文材料，我先依赖方法节点和通用案例线索来陪你拆这个问题。 你希望把“市场规模”这个判断拆成3个可执行的小问题，这很聪明——直接动手验证比空想更有效。 **先明确你的起点：** 你之前已经参考了《校园夜间取件助手》等案例，知道了“从宏观到微观”的框架。现在需要把这个框架变成你自己的验证步骤。 **3个你现在就能做的小问题：** 1. **数据可信度**：我用来描述“总体市场（TAM）”的那个核心数据，具体来自…",
+    "evidence": [
+      "请把上面的判断拆成",
+      "个我现在就能做的小问题"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 2,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "4945d812-2f81-11f1-bb8f-70321706c871",
+    "created_at": "2026-04-04T01:19:35.179675+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是SAM？",
+    "answer_preview": "你可以先参考本地项目《校园夜间取件助手》的商业计划书。如果你正在处理“什么是SAM”，先看它是怎样把结论、证据和动作串起来的。 命中片段：[项目名称] 校园夜间取件助手 [材料类型] business_plan [章节] 用户画像 核心用户是谁：住校大学生（以大二、大三、大四为主… SAM（可服务市场）是指你的产品或服务实际能触达并服务的市场范围，它比总体市场（TAM）更聚焦。 **关键一步：把它用在你自己的项目里** 这个概念在商业…",
+    "evidence": [
+      "什么是SAM",
+      "SAM",
+      "校园夜间取件助手 · business_plan",
+      "乡旅智导 - 乡村文旅数字导览平台"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 3,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "d3789365-2f86-11f1-8391-70321706c871",
+    "created_at": "2026-04-04T01:59:14.521379+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "结合本地案例，需求验证样本不足时，最小可行补救方案一般怎么做？",
+    "answer_preview": "如果你想借现成写法找感觉，可以先对照《乡味直供·本地农产品助销工坊》，再顺手比一下《乡味直供·本地农产品助销工坊》。 如果你想横向对照，可以先看本地项目《乡味直供·本地农产品助销工坊》的商业计划书，再顺手比一下《乡味直供·本地农产品助销工坊》在“需求验证样本不足时”上的组织方式。 样本不足时，先别急着补数量，关键是让已有的信息“开口说话”。我建议你立刻做两件事：第一，从现有的少量访谈或问卷里，找出用户提到频率最高的那个具体痛点或行为；…",
+    "evidence": [
+      "结合本地案例",
+      "需求验证样本不足时",
+      "最小可行补救方案一般",
+      "乡味直供·本地农产品助销工坊 · business_plan"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "f66e72e7-2f86-11f1-8cc2-70321706c871",
+    "created_at": "2026-04-04T02:00:13.175267+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "请把上面的判断拆成 3 个我现在就能做的小问题。",
+    "answer_preview": "好的，我理解你想把一个大判断拆解成马上能动手的小问题。这个思路非常棒，能立刻帮你从“感觉卡住”推进到“开始行动”。 无论你手头的判断具体是什么，比如是觉得“用户访谈的样本还不够有说服力”，或是“某个功能的技术方案可行性很高”，我们都可以用同一个接地气的方法：**先找到你下这个判断时，心里最依赖的那一两个事实或假设，然后对它们挨个提问。** 举个例子，如果你现在的判断是 **“我们的产品解决方案可能没有切中用户最痛的点”** ，我可以立…",
+    "evidence": [
+      "请把上面的判断拆成",
+      "个我现在就能做的小问题"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 2,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "42e3c7a8-2f89-11f1-be62-70321706c871",
+    "created_at": "2026-04-04T02:16:40.444509+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是 TAM / SAM / SOM？写这一页时最容易混淆的点是什么？",
+    "answer_preview": "### 启发问题 1. 你这一页现在最想证明的是行业总盘子，还是你第一阶段真正能拿到的那一层市场？ 2. 你手里已经有哪 1 到 2 个公开数据源，能支撑这个口径？ ### 概念定义 围绕“什么是 TAM / SAM / SOM？写这一页时最容易混淆的点是什么？”，先定义概念，再把它落到你当前项目的目标用户、证据和行动上。 ### 项目示例 示例：把该概念直接套到你的项目场景中，不要只写通用教材答案。可参考：[项目名称] 校园夜间取件…",
+    "evidence": [
+      "什么是",
+      "TAM",
+      "SAM",
+      "SOM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "6e227340-2f89-11f1-8430-70321706c871",
+    "created_at": "2026-04-04T02:17:52.997254+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "请继续结合本地项目《校园夜间取件助手》告诉我，我下一步优先验证哪两个问题。",
+    "answer_preview": "如果你想借现成写法找感觉，可以先对照《校园夜间取件助手》，再顺手比一下《校园夜间取件助手》，也顺手调了“校园夜间取件助手”这些节点。 如果你想横向对照，可以先看本地项目《校园夜间取件助手》的商业计划书，再顺手比一下《校园夜间取件助手》在“校园夜间取件助手”上的组织方式。 从你《校园夜间取件助手》的现状来看，我建议你接下来优先验证两个事：一是到底有多少同学真的愿意为这个服务掏钱，二是你设想的代取或驿站模式，在学校里实际跑不跑得通。 选这…",
+    "evidence": [
+      "请继续结合本地项目",
+      "校园夜间取件助手",
+      "告诉我",
+      "我下一步优先验证哪两个问题"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 2,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "fc13b06d-2f89-11f1-9955-70321706c871",
+    "created_at": "2026-04-04T02:21:51.136983+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "coach",
+    "workflow_mode": "strategy_council",
+    "workflow_label": "多角策略会商",
+    "node_label": "多角策略会商",
+    "task_label": "项目教练问答",
+    "question": "请围绕我这一版项目，开一轮市场分析 / 财务分析 / 文案润色的策略会商。",
+    "answer_preview": "这一轮会商先不追求面面俱到，先收敛出最该先修的一处。 ### 市场分析 Agent - 本轮参考：这次先对照知识节点“单位经济不成立”、“用户画像”、片段1“ 项目名：DroneFarm（无人机+AI配送农资/农产…”来判断，当前优先补“用户画像”（待补：缺少用户调研证据、缺少市场分析证据）。 - 先确认目标用户、场景和市场切口是否真实，不要在大市场叙事里跳过可触达范围。 原文线索：片段1  项目名：DroneFarm（无人机+A…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "H12 技术-资源不匹配"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "analysis_refreshed": false,
+      "strategy_council_saved": true,
+      "llm_used": false,
+      "council_roles": [
+        "market",
+        "finance",
+        "copy"
+      ],
+      "council_depth": "deep"
+    }
+  },
+  {
+    "id": "b2ed3b01-327b-11f1-aaf7-70321706c871",
+    "created_at": "2026-04-07T20:17:08.945382+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "请参考本地获奖项目，告诉我市场规模这一页一般怎么组织。",
+    "answer_preview": "如果你想借现成写法找感觉，可以先对照《校园夜间取件助手》。 如果你想借现成写法找感觉，可以先对照本地项目《校园夜间取件助手》的商业计划书，重点看它怎么处理“市场规模”这一块。 市场规模这一页不要先堆大数字，先把口径收住。 更稳的写法通常是 3 步： 1. 先界定你到底在算谁，在哪个场景，第一阶段准备覆盖到哪里。 2. 再给三层规模：总盘子、你能服务的细分盘子、你短期真正能拿到的那一层。 3. 最后补数据来源、计算口径，以及为什么这个口…",
+    "evidence": [
+      "请参考本地获奖项目",
+      "告诉我市场规模这一页一般怎么组织",
+      "TAM",
+      "校园夜间取件助手 · business_plan"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "fa35a111-327b-11f1-b5e3-70321706c871",
+    "created_at": "2026-04-07T20:19:08.538593+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "请把上面的判断拆成 3 个我现在就能做的小问题。",
+    "answer_preview": "先别急着把问题做大，我帮你先收一下。 你现在先看两件事： 1. 你最想证明的核心判断到底是什么。 2. 这个判断手里已经有什么证据，还缺哪一块。 如果只能先做一个动作，我建议先补最能改变判断的一条证据，而不是继续扩写。 你可以直接把当前最卡的那一段、那一页，或者你已有的 3 句话判断发我，我会按“结论-证据-缺口”继续陪你拆。 > AI生成，仅供参考。",
+    "evidence": [
+      "请把上面的判断拆成",
+      "个我现在就能做的小问题"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 2,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "0fb94689-3292-11f1-a3b7-182649f734b9",
+    "created_at": "2026-04-07T22:57:13.561050+08:00",
+    "student_id": "110011001",
+    "student_name": "wyf",
+    "class_name": "jfs",
+    "project_id": "6ffd28f9-2c3e-11f1-b747-182649f734b6",
+    "project_name": "402012-精微智控",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是 TAM / SAM / SOM？写这一页时最容易混淆的点是什么？",
+    "answer_preview": "### 启发问题 1. 你这一页现在最想证明的是行业总盘子，还是你第一阶段真正能拿到的那一层市场？ 2. 你手里已经有哪 1 到 2 个公开数据源，能支撑这个口径？ ### 概念定义 围绕“什么是 TAM / SAM / SOM？写这一页时最容易混淆的点是什么？”，先定义概念，再把它落到你当前项目的目标用户、证据和行动上。 ### 项目示例 示例：把该概念直接套到你的项目场景中，不要只写通用教材答案。可参考：[项目名称] 校园夜间取件…",
+    "evidence": [
+      "什么是",
+      "TAM",
+      "SAM",
+      "SOM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "9f96ad08-3325-11f1-83be-70321706c871",
+    "created_at": "2026-04-08T16:33:30.945460+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "coach",
+    "workflow_mode": "market_analysis",
+    "workflow_label": "版本诊断",
+    "node_label": "版本诊断",
+    "task_label": "项目教练问答",
+    "question": "请帮我做市场分析，看看这一版到底卡在用户、场景还是市场切口。",
+    "answer_preview": "### 教师干预要求 - 商业模式问题先读案例：回答商业模式问题前先读案例，并比较收入来源结构 ### 市场判断 1. **市场切口过于宏大且不切实际**：项目将“全国所有农村的农民”作为目标用户，并试图用“AI调度系统+重载无人机”一次性解决“肥料下乡和农产品进城”的双向物流问题。这个切口过于宽泛，忽略了农村物流场景的极端复杂性（地形、气候、货物非标化、需求分散），导致商业模式和单位经济模型无法成立。 2. **对市场竞争的判断存在…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "H12 技术-资源不匹配"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "analysis_refreshed": false,
+      "strategy_council_saved": false,
+      "llm_used": true,
+      "council_roles": [],
+      "council_depth": "deep"
+    }
+  },
+  {
+    "id": "b1594f3e-3325-11f1-977d-70321706c871",
+    "created_at": "2026-04-08T16:34:00.742278+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "coach",
+    "workflow_mode": "default",
+    "workflow_label": "版本诊断",
+    "node_label": "版本诊断",
+    "task_label": "项目教练问答",
+    "question": "请只看市场这条线，判断我是不是把市场讲得太大了。",
+    "answer_preview": "### 教师干预要求 - 商业模式问题先读案例：回答商业模式问题前先读案例，并比较收入来源结构 ### 核心瓶颈诊断 - 是的，你把市场讲得太大了。目标用户定为“全国所有农村的农民”，市场切口过于宏大且不切实际。 - 市场判断的核心问题是单位经济不成立：每单收入1元无法覆盖无人机采购、维护、运营等高成本，现金流断裂风险高。 ### 风险预警 - H8 若不修复，评委会继续质疑 单位经济不成立 的可信度。 - H21 若不修复，评委会继…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "H12 技术-资源不匹配"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "analysis_refreshed": false,
+      "strategy_council_saved": false,
+      "llm_used": true,
+      "council_roles": [],
+      "council_depth": "deep"
+    }
+  },
+  {
+    "id": "d0689853-3325-11f1-9fb2-70321706c871",
+    "created_at": "2026-04-08T16:34:52.851822+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "coach",
+    "workflow_mode": "copy_polish",
+    "workflow_label": "文字润色",
+    "node_label": "文字润色",
+    "task_label": "项目教练问答",
+    "question": "请帮我做文字润色",
+    "answer_preview": "### 教师干预要求 - 商业模式问题先读案例：回答商业模式问题前先读案例，并比较收入来源结构 ### 表达问题 当前文字最核心的问题是**财务与运营假设严重脱离现实，导致商业模型可信度为零**。具体表现为：1）每单收入仅1元，却要承担无人机采购、维护等高额成本，单位经济模型不成立；2）声称“获客成本几乎为0”且“农民会终身购买”，缺乏任何数据或逻辑支撑；3）团队配置（2名本科生）与项目野心（开发AI系统、运营全国网络）严重不匹配。这…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "H12 技术-资源不匹配"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "analysis_refreshed": false,
+      "strategy_council_saved": false,
+      "llm_used": true,
+      "council_roles": [],
+      "council_depth": "deep"
+    }
+  },
+  {
+    "id": "bfe27024-33d1-11f1-a5d6-70321706c871",
+    "created_at": "2026-04-09T13:05:38.566557+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "请参考本地获奖项目，告诉我市场规模这一页一般怎么组织。",
+    "answer_preview": "### 教师干预要求 - 商业模式问题先读案例：回答商业模式问题前先读案例，并比较收入来源结构 如果你想借现成写法找感觉，可以先对照《社区时间银行互助养老平台》，再顺手比一下《校园共享厨房平台》。 如果你想横向对照，可以先看本地项目《社区时间银行互助养老平台》的商业计划书，再顺手比一下《校园共享厨房平台》的商业计划书在“市场规模”上的组织方式。 要写好市场规模这一页，关键是让数据有层次、有故事。我看了几个本地获奖项目，比如《社区时间银…",
+    "evidence": [
+      "请参考本地获奖项目",
+      "告诉我市场规模这一页一般怎么组织",
+      "TAM",
+      "社区时间银行互助养老平台 · business_plan"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "f56e42b0-33d4-11f1-983e-70321706c871",
+    "created_at": "2026-04-09T13:28:36.892331+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "请把上面的判断拆成 3 个我现在就能做的小问题。",
+    "answer_preview": "### 教师干预要求 - 商业模式问题先读案例：回答商业模式问题前先读案例，并比较收入来源结构 明白了，你想把一个大判断拆成马上能动手的小问题。虽然我没看到你具体的判断内容，但我们可以先解决“怎么拆”这件事。 无论你要拆解什么，核心都是把模糊的判断变成可验证的问题。你现在就可以做这三件事： 第一，用一句话写下你那个判断的核心结论。比如“我们的产品在校园市场有优势”，先把它明确下来。 第二，针对这个结论，问自己三个小问题：它最依赖哪个具…",
+    "evidence": [
+      "请把上面的判断拆成",
+      "个我现在就能做的小问题"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 2,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "5896320a-33d7-11f1-9f5a-70321706c871",
+    "created_at": "2026-04-09T13:45:42.241946+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是 TAM / SAM / SOM？写这一页时最容易混淆的点是什么？",
+    "answer_preview": "### 教师干预要求 - 商业模式问题先读案例：回答商业模式问题前先读案例，并比较收入来源结构 ### 启发问题 1. 你这一页现在最想证明的是行业总盘子，还是你第一阶段真正能拿到的那一层市场？ 2. 你手里已经有哪 1 到 2 个公开数据源，能支撑这个口径？ ### 概念定义 围绕“什么是 TAM / SAM / SOM？写这一页时最容易混淆的点是什么？”，先定义概念，再把它落到你当前项目的目标用户、证据和行动上。 ### 项目示例…",
+    "evidence": [
+      "什么是",
+      "TAM",
+      "SAM",
+      "SOM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "92c683f5-33e7-11f1-94e0-70321706c871",
+    "created_at": "2026-04-09T15:41:51.814142+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "请把上面的判断拆成 3 个我现在就能做的小问题。",
+    "answer_preview": "### 教师干预要求 - 商业模式问题先读案例：回答商业模式问题前先读案例，并比较收入来源结构 好的，我明白你想把一个大判断拆成马上就能动手的小步骤。 为了能具体地帮你，我需要先弄清楚两件事：第一，你刚才在分析的具体问题是什么？比如是“这个新功能用户会喜欢吗？”，还是“我们的推广渠道选对了吗？”。第二，你提到的这个判断，是一个你已经得出的初步结论，还是一个你正准备去验证的假设？ 你告诉我之后，我就能帮你把它拆成3个具体、可验证的小问题…",
+    "evidence": [
+      "请把上面的判断拆成",
+      "个我现在就能做的小问题"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 2,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "d527122f-3431-11f1-8aef-70321706c871",
+    "created_at": "2026-04-10T00:33:25.934545+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "coach",
+    "workflow_mode": "default",
+    "workflow_label": "版本诊断",
+    "node_label": "版本诊断",
+    "task_label": "项目教练问答",
+    "question": "请看市场切口、目标用户和竞品替代方案",
+    "answer_preview": "### 教师干预要求 - 商业模式问题先读案例：回答商业模式问题前先读案例，并比较收入来源结构 ### 直接判断 - 市场切口过大，目标用户不聚焦，竞品替代方案分析缺失。 ### 核心依据 - 目标用户定为“全国所有农村的农民”过于宏大，因为不同地区、作物、规模的农民需求差异巨大，缺乏具体用户画像支撑，导致市场切口不切实际。 - 竞品替代方案分析完全缺失，未提及现有物流服务（如传统配送、电商平台下乡）、农资销售渠道或同类无人机项目，无…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "H12 技术-资源不匹配"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "analysis_refreshed": false,
+      "strategy_council_saved": false,
+      "llm_used": true,
+      "council_roles": [],
+      "council_depth": "deep"
+    }
+  },
+  {
+    "id": "11ec87ba-3435-11f1-b558-70321706c871",
+    "created_at": "2026-04-10T00:56:36.382098+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "请参考本地获奖项目，告诉我市场规模这一页一般怎么组织。",
+    "answer_preview": "如果你想借现成写法找感觉，可以先对照《社区时间银行互助养老平台》，再顺手比一下《校园共享厨房平台》。 如果你想横向对照，可以先看本地项目《社区时间银行互助养老平台》的商业计划书，再顺手比一下《校园共享厨房平台》的商业计划书在“市场规模”上的组织方式。 市场规模这一页的核心，是要让评委快速相信你瞄准的机会真实且有潜力。我建议你先别急着找数字，而是想清楚：你的项目到底为哪一群具体的人解决什么问题？比如之前获奖的“校园共享厨房平台”，它并没…",
+    "evidence": [
+      "请参考本地获奖项目",
+      "告诉我市场规模这一页一般怎么组织",
+      "TAM",
+      "社区时间银行互助养老平台 · business_plan"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "98e1971b-3437-11f1-8ff9-70321706c871",
+    "created_at": "2026-04-10T01:14:41.796277+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "coach",
+    "workflow_mode": "market_analysis",
+    "workflow_label": "市场分析",
+    "node_label": "市场分析",
+    "task_label": "项目教练问答",
+    "question": "请只看市场这条线，判断我是不是把市场讲得太大了。",
+    "answer_preview": "### 教师干预要求 - 商业模式问题先读案例：回答商业模式问题前先读案例，并比较收入来源结构 先说结论：当前市场问题更像是切口和场景没有收窄，核心卡点是“每单收入1元，而获客成本假设为0、LTV极高，缺乏成本结构（如无人机采购、维护、运营）支撑，单位经济模型不成立。”。 ### 市场判断 1. **市场规模（TAM）定义过于宽泛，缺乏实际指导意义**。你直接将“中国农业总产值（约10万亿）”作为TAM，这属于典型的“市场讲得太大”。…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "H12 技术-资源不匹配"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "analysis_refreshed": false,
+      "strategy_council_saved": false,
+      "llm_used": true,
+      "council_roles": [],
+      "council_depth": "deep"
+    }
+  },
+  {
+    "id": "0bd31411-343a-11f1-b5bc-70321706c871",
+    "created_at": "2026-04-10T01:32:13.632616+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "coach",
+    "workflow_mode": "market_analysis",
+    "workflow_label": "市场分析",
+    "node_label": "市场分析",
+    "task_label": "项目教练问答",
+    "question": "请只看市场这条线，判断我是不是把市场讲得太大了。",
+    "answer_preview": "### 教师干预要求 - 商业模式问题先读案例：回答商业模式问题前先读案例，并比较收入来源结构 先说结论：当前市场问题更像是切口和场景没有收窄，核心卡点是“每单收入1元，而获客成本假设为0、LTV极高，缺乏成本结构（如无人机采购、维护、运营）支撑，单位经济模型不成立。”。 ### 市场判断 是的，你把市场讲得太大了，并且这种“宏大叙事”与你的项目执行能力、财务模型严重脱节，导致市场判断失真。 1. **市场规模（TAM）定义过于宽泛且…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "H12 技术-资源不匹配"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "analysis_refreshed": false,
+      "strategy_council_saved": false,
+      "llm_used": true,
+      "council_roles": [],
+      "council_depth": "deep"
+    }
+  },
+  {
+    "id": "b670508a-34a5-11f1-9b3e-70321706c871",
+    "created_at": "2026-04-10T14:22:56.025818+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "coach",
+    "workflow_mode": "finance_analysis",
+    "workflow_label": "财务分析",
+    "node_label": "财务分析",
+    "task_label": "项目教练问答",
+    "question": "请帮我做财务分析",
+    "answer_preview": "### 教师干预要求 - 商业模式问题先读案例：回答商业模式问题前先读案例，并比较收入来源结构 先说结论：当前财务问题主要卡在单位经济和付费闭环，最值得先修的是“每单收入1元，而获客成本假设为0、LTV极高，缺乏成本结构（如无人机采购、维护、运营）支撑，单位经济模型不成立。”。 ### 财务判断 根据你提供的项目信息，当前的财务模型存在严重问题，**单位经济不成立，现金流断裂风险极高**。核心问题在于：每单收入仅为1元，远低于提供无人…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "H12 技术-资源不匹配"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "analysis_refreshed": false,
+      "strategy_council_saved": false,
+      "llm_used": true,
+      "council_roles": [],
+      "council_depth": "deep"
+    }
+  },
+  {
+    "id": "7df3eeb4-34a7-11f1-b486-70321706c871",
+    "created_at": "2026-04-10T14:35:40.251717+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "请参考本地获奖项目，告诉我市场规模这一页一般怎么组织。",
+    "answer_preview": "### 教师干预要求 - 商业模式问题先读案例：回答商业模式问题前先读案例，并比较收入来源结构 如果你想借现成写法找感觉，可以先对照《社区时间银行互助养老平台》，再顺手比一下《校园共享厨房平台》。 如果你想横向对照，可以先看本地项目《社区时间银行互助养老平台》的商业计划书，再顺手比一下《校园共享厨房平台》的商业计划书在“市场规模”上的组织方式。 市场规模这一页不要先堆大数字，先把口径收住。 更稳的写法通常是 3 步： 1. 先界定你到…",
+    "evidence": [
+      "请参考本地获奖项目",
+      "告诉我市场规模这一页一般怎么组织",
+      "TAM",
+      "社区时间银行互助养老平台 · business_plan"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "85860fa4-34a9-11f1-becf-70321706c871",
+    "created_at": "2026-04-10T14:50:11.946896+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是SOM",
+    "answer_preview": "### 教师干预要求 - 商业模式问题先读案例：回答商业模式问题前先读案例，并比较收入来源结构 ### 启发问题 1. 你这一页现在最想证明的是行业总盘子，还是你第一阶段真正能拿到的那一层市场？ 2. 你手里已经有哪 1 到 2 个公开数据源，能支撑这个口径？ ### 概念定义 围绕“什么是SOM”，先定义概念，再把它落到你当前项目的目标用户、证据和行动上。 ### 项目示例 示例：把该概念直接套到你的项目场景中，不要只写通用教材答案…",
+    "evidence": [
+      "什么是SOM",
+      "SOM",
+      "社区时间银行互助养老平台 · business_plan",
+      "校园共享厨房平台 · business_plan"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "c57d8191-34b0-11f1-9e7a-70321706c871",
+    "created_at": "2026-04-10T15:42:05.742120+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "coach",
+    "workflow_mode": "finance_analysis",
+    "workflow_label": "财务分析",
+    "node_label": "财务分析",
+    "task_label": "项目教练问答",
+    "question": "请帮我做财务分析",
+    "answer_preview": "### 教师干预要求 - 商业模式问题先读案例：回答商业模式问题前先读案例，并比较收入来源结构 先说结论：当前财务问题主要卡在单位经济和付费闭环，最值得先修的是“每单收入1元，而获客成本假设为0、LTV极高，缺乏成本结构（如无人机采购、维护、运营）支撑，单位经济模型不成立。”。 ### 财务判断 根据你提供的项目信息，当前财务模型存在严重问题，**单位经济不成立，且现金流断裂风险极高**。核心问题在于：**每单收入仅为1元，远低于提供…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "H12 技术-资源不匹配"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "analysis_refreshed": false,
+      "strategy_council_saved": false,
+      "llm_used": true,
+      "council_roles": [],
+      "council_depth": "deep"
+    }
+  },
+  {
+    "id": "e59b2dc0-34b0-11f1-8e43-70321706c871",
+    "created_at": "2026-04-10T15:42:59.623673+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "请参考本地获奖项目，告诉我市场规模这一页一般怎么组织。",
+    "answer_preview": "### 教师干预要求 - 商业模式问题先读案例：回答商业模式问题前先读案例，并比较收入来源结构 如果你想借现成写法找感觉，可以先对照《社区时间银行互助养老平台》，再顺手比一下《校园共享厨房平台》，也顺手调了“智学伴行”、“智学伴行——AI课堂专注度监测与学习辅助系统”这些节点。 如果你想横向对照，可以先看本地项目《社区时间银行互助养老平台》的商业计划书，再顺手比一下《校园共享厨房平台》的商业计划书在“市场规模”上的组织方式。 从你提到…",
+    "evidence": [
+      "请参考本地获奖项目",
+      "告诉我市场规模这一页一般怎么组织",
+      "TAM",
+      "社区时间银行互助养老平台 · business_plan"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "a67f6680-36fa-11f1-8da9-70321706c871",
+    "created_at": "2026-04-13T13:35:58.828710+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是SOM？",
+    "answer_preview": "### 教师干预要求 - 商业模式问题先读案例：回答商业模式问题前先读案例，并比较收入来源结构 ### 启发问题 1. 你这一页现在最想证明的是行业总盘子，还是你第一阶段真正能拿到的那一层市场？ 2. 你手里已经有哪 1 到 2 个公开数据源，能支撑这个口径？ ### 概念定义 围绕“什么是SOM？”，先定义概念，再把它落到你当前项目的目标用户、证据和行动上。 ### 项目示例 示例：把该概念直接套到你的项目场景中，不要只写通用教材答…",
+    "evidence": [
+      "什么是SOM",
+      "SOM",
+      "社区时间银行互助养老平台 · business_plan",
+      "校园共享厨房平台 · business_plan"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "014eb8fd-3701-11f1-bbb4-70321706c871",
+    "created_at": "2026-04-13T14:21:28.162738+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是SOM？",
+    "answer_preview": "SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 它不是 TAM 的总盘子，也不是 SAM 的理论可服务范围，而是你接下来 6 到 12 个月最可能转化出来的那一层。 写 BP 时，SOM 最好落成“第一阶段在哪个地区/渠道/场景里，可触达多少人、预计转化多少、能形成多少收入”的口径。 如果你愿意，下一条直接告诉我你准备把 SOM 用在 BP 的哪一页，我可以按你的项目场景继续帮你拆。 > AI生成，仅供参考。",
+    "evidence": [
+      "什么是SOM",
+      "SOM",
+      "TAM",
+      "SAM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "1b486eed-3729-11f1-9ddb-70321706c871",
+    "created_at": "2026-04-13T19:08:31.611466+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是 SOM？它和 TAM、SAM 到底怎么区分？",
+    "answer_preview": "TAM 指理论上与你这类问题相关的总市场规模，也就是不考虑阶段、区域和资源限制时的最大盘子。 它回答的是“这件事一共多大”，不是你现在真的能服务到多少。 写 BP 时，TAM 用来说明赛道天花板，但不能直接拿来替代你的短期目标市场。 如果你愿意，下一条直接告诉我你准备把 TAM 用在 BP 的哪一页，我可以按你的项目场景继续帮你拆。 > AI生成，仅供参考。",
+    "evidence": [
+      "什么是",
+      "SOM",
+      "它和",
+      "TAM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "8c61b0fc-3729-11f1-8094-70321706c871",
+    "created_at": "2026-04-13T19:11:41.359538+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "idea_discovery",
+    "workflow_label": "痛点挖掘",
+    "node_label": "痛点挖掘",
+    "task_label": "学习辅导问答",
+    "question": "我现在想做校园跑腿，这个方向到底是在解决高频痛点，还是只是一个普通需求？",
+    "answer_preview": "在深入分析你的问题前，我需要先了解两个关键情况： 1. 你观察到的“校园跑腿”需求，具体是哪些场景下的？比如，是取外卖、代购日用品、代取快递，还是其他？ 2. 你所在的校园环境（如校区分散程度、宿舍与快递点距离、外卖能否进校等）是否天然放大了这些需求？ 基于你“高频痛点还是普通需求”的核心关切，结合相关案例（如《校园夜间取件助手》项目中对校园末端配送痛点的分析），我的结构化分析如下： ### 问题场景 校园跑腿瞄准的核心场景通常包括：…",
+    "evidence": [
+      "我现在想做校园跑腿",
+      "这个方向到底是在解决高频痛点",
+      "还是只是一个普通需求"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "14a347ea-372a-11f1-8552-70321706c871",
+    "created_at": "2026-04-13T19:15:29.959524+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是 SOM？",
+    "answer_preview": "SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 它不是 TAM 的总盘子，也不是 SAM 的理论可服务范围，而是你接下来 6 到 12 个月最可能转化出来的那一层。 写 BP 时，SOM 最好落成“第一阶段在哪个地区/渠道/场景里，可触达多少人、预计转化多少、能形成多少收入”的口径。 如果你愿意，下一条直接告诉我你准备把 SOM 用在 BP 的哪一页，我可以按你的项目场景继续帮你拆。 > AI生成，仅供参考。",
+    "evidence": [
+      "什么是",
+      "SOM",
+      "TAM",
+      "SAM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 2,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "b1401433-372a-11f1-a80b-70321706c871",
+    "created_at": "2026-04-13T19:19:52.711685+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是 SOM？它和 TAM、SAM 到底怎么区分？",
+    "answer_preview": "TAM 指理论上与你这类问题相关的总市场规模，也就是不考虑阶段、区域和资源限制时的最大盘子。 它回答的是“这件事一共多大”，不是你现在真的能服务到多少。 写 BP 时，TAM 用来说明赛道天花板，但不能直接拿来替代你的短期目标市场。 如果你愿意，下一条直接告诉我你准备把 TAM 用在 BP 的哪一页，我可以按你的项目场景继续帮你拆。 > AI生成，仅供参考。",
+    "evidence": [
+      "什么是",
+      "SOM",
+      "它和",
+      "TAM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "91659e67-3730-11f1-a4f7-70321706c871",
+    "created_at": "2026-04-13T20:01:56.250992+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是SOM？",
+    "answer_preview": "SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 它不是 TAM 的总盘子，也不是 SAM 的理论可服务范围，而是你接下来 6 到 12 个月最可能转化出来的那一层。 写 BP 时，SOM 最好落成“第一阶段在哪个地区/渠道/场景里，可触达多少人、预计转化多少、能形成多少收入”的口径。 如果你愿意，下一条直接告诉我你准备把 SOM 用在 BP 的哪一页，我可以按你的项目场景继续帮你拆。 > AI生成，仅供参考。",
+    "evidence": [
+      "什么是SOM",
+      "SOM",
+      "TAM",
+      "SAM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "b3eca089-3730-11f1-b44d-70321706c871",
+    "created_at": "2026-04-13T20:02:54.178317+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是SOM？",
+    "answer_preview": "SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 它不是 TAM 的总盘子，也不是 SAM 的理论可服务范围，而是你接下来 6 到 12 个月最可能转化出来的那一层。 写 BP 时，SOM 最好落成“第一阶段在哪个地区/渠道/场景里，可触达多少人、预计转化多少、能形成多少收入”的口径。 如果你愿意，下一条直接告诉我你准备把 SOM 用在 BP 的哪一页，我可以按你的项目场景继续帮你拆。 > AI生成，仅供参考。",
+    "evidence": [
+      "什么是SOM",
+      "SOM",
+      "TAM",
+      "SAM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "6e466440-3731-11f1-a7f5-70321706c871",
+    "created_at": "2026-04-13T20:08:06.822816+08:00",
+    "student_id": "x",
+    "student_name": "x",
+    "class_name": "x",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念与方法辅导",
+    "node_label": "概念与方法辅导",
+    "task_label": "学习辅导问答",
+    "question": "???SOM?",
+    "answer_preview": "SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 它不是 TAM 的总盘子，也不是 SAM 的理论可服务范围，而是你接下来 6 到 12 个月最可能转化出来的那一层。 写 BP 时，SOM 最好落成“第一阶段在哪个地区/渠道/场景里，可触达多少人、预计转化多少、能形成多少收入”的口径。 拿本地案例来说，《智学伴行——AI课堂专注度监测与学习辅助系统》的商业计划书在市场规模这一块就是这样落的：初期可获取市场（S…",
+    "evidence": [
+      "SOM",
+      "TAM",
+      "SAM",
+      "CAC",
+      "som"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "e7f74a7a-3732-11f1-b40c-70321706c871",
+    "created_at": "2026-04-13T20:18:40.483186+08:00",
+    "student_id": "x",
+    "student_name": "x",
+    "class_name": "x",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念与方法辅导",
+    "node_label": "概念与方法辅导",
+    "task_label": "学习辅导问答",
+    "question": "???SOM?",
+    "answer_preview": "SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 它不是 TAM 的总盘子，也不是 SAM 的理论可服务范围，而是你接下来 6 到 12 个月最可能转化出来的那一层。 写 BP 时，SOM 最好落成“第一阶段在哪个地区/渠道/场景里，可触达多少人、预计转化多少、能形成多少收入”的口径。 拿本地案例来说，《智学伴行——AI课堂专注度监测与学习辅助系统》的商业计划书在市场规模这一块就是这样落的：初期可获取市场（S…",
+    "evidence": [
+      "SOM",
+      "TAM",
+      "SAM",
+      "CAC",
+      "som"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "c1167549-3736-11f1-bf0c-70321706c871",
+    "created_at": "2026-04-13T20:46:13.243220+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是SOM？",
+    "answer_preview": "SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 它不是 TAM 的总盘子，也不是 SAM 的理论可服务范围，而是你接下来 6 到 12 个月最可能转化出来的那一层。 写 BP 时，SOM 最好落成“第一阶段在哪个地区/渠道/场景里，可触达多少人、预计转化多少、能形成多少收入”的口径。 如果你愿意，下一条直接告诉我你准备把 SOM 用在 BP 的哪一页，我可以按你的项目场景继续帮你拆。 > AI生成，仅供参考。",
+    "evidence": [
+      "什么是SOM",
+      "SOM",
+      "TAM",
+      "SAM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "2aa9c08a-3737-11f1-ba68-70321706c871",
+    "created_at": "2026-04-13T20:49:10.369293+08:00",
+    "student_id": "x",
+    "student_name": "x",
+    "class_name": "x",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念与方法辅导",
+    "node_label": "概念与方法辅导",
+    "task_label": "学习辅导问答",
+    "question": "???SOM?",
+    "answer_preview": "SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 它不是 TAM 的总盘子，也不是 SAM 的理论可服务范围，而是你接下来 6 到 12 个月最可能转化出来的那一层。 写 BP 时，SOM 最好落成“第一阶段在哪个地区/渠道/场景里，可触达多少人、预计转化多少、能形成多少收入”的口径。 拿本地案例来说，《智学伴行——AI课堂专注度监测与学习辅助系统》的商业计划书在市场规模这一块就是这样落的：初期可获取市场（S…",
+    "evidence": [
+      "SOM",
+      "TAM",
+      "SAM",
+      "CAC",
+      "som"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "57fa45bc-3738-11f1-a7c2-70321706c871",
+    "created_at": "2026-04-13T20:57:35.891193+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是SOM？",
+    "answer_preview": "SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 它不是 TAM 的总盘子，也不是 SAM 的理论可服务范围，而是你接下来 6 到 12 个月最可能转化出来的那一层。 写 BP 时，SOM 最好落成“第一阶段在哪个地区/渠道/场景里，可触达多少人、预计转化多少、能形成多少收入”的口径。 如果你愿意，下一条直接告诉我你准备把 SOM 用在 BP 的哪一页，我可以按你的项目场景继续帮你拆。 > AI生成，仅供参考。",
+    "evidence": [
+      "什么是SOM",
+      "SOM",
+      "TAM",
+      "SAM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "f5bc28f8-3747-11f1-a9aa-70321706c871",
+    "created_at": "2026-04-13T22:49:23.015090+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是SOM？",
+    "answer_preview": "SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 它不是 TAM 的总盘子，也不是 SAM 的理论可服务范围，而是你接下来 6 到 12 个月最可能转化出来的那一层。 写 BP 时，SOM 最好落成“第一阶段在哪个地区/渠道/场景里，可触达多少人、预计转化多少、能形成多少收入”的口径。 如果你愿意，下一条直接告诉我你准备把 SOM 用在 BP 的哪一页，我可以按你的项目场景继续帮你拆。 > AI生成，仅供参考。",
+    "evidence": [
+      "什么是SOM",
+      "SOM",
+      "TAM",
+      "SAM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "0b6cb817-3748-11f1-b8b5-70321706c871",
+    "created_at": "2026-04-13T22:49:59.404341+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是SOM？",
+    "answer_preview": "SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 它不是 TAM 的总盘子，也不是 SAM 的理论可服务范围，而是你接下来 6 到 12 个月最可能转化出来的那一层。 写 BP 时，SOM 最好落成“第一阶段在哪个地区/渠道/场景里，可触达多少人、预计转化多少、能形成多少收入”的口径。 如果你愿意，下一条直接告诉我你准备把 SOM 用在 BP 的哪一页，我可以按你的项目场景继续帮你拆。 > AI生成，仅供参考。",
+    "evidence": [
+      "什么是SOM",
+      "SOM",
+      "TAM",
+      "SAM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "706bfe9d-3748-11f1-8d9b-70321706c871",
+    "created_at": "2026-04-13T22:52:48.849474+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是SOM？",
+    "answer_preview": "SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 它不是 TAM 的总盘子，也不是 SAM 的理论可服务范围，而是你接下来 6 到 12 个月最可能转化出来的那一层。 写 BP 时，SOM 最好落成“第一阶段在哪个地区/渠道/场景里，可触达多少人、预计转化多少、能形成多少收入”的口径。 如果你愿意，下一条直接告诉我你准备把 SOM 用在 BP 的哪一页，我可以按你的项目场景继续帮你拆。 > AI生成，仅供参考。",
+    "evidence": [
+      "什么是SOM",
+      "SOM",
+      "TAM",
+      "SAM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "55b4a9b8-3749-11f1-901b-70321706c871",
+    "created_at": "2026-04-13T22:59:13.523960+08:00",
+    "student_id": "x",
+    "student_name": "x",
+    "class_name": "x",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念与方法辅导",
+    "node_label": "概念与方法辅导",
+    "task_label": "学习辅导问答",
+    "question": "???SOM?",
+    "answer_preview": "SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 它不是 TAM 的总盘子，也不是 SAM 的理论可服务范围，而是你接下来 6 到 12 个月最可能转化出来的那一层。 写 BP 时，SOM 最好落成“第一阶段在哪个地区/渠道/场景里，可触达多少人、预计转化多少、能形成多少收入”的口径。 拿本地案例来说，《智学伴行——AI课堂专注度监测与学习辅助系统》的商业计划书在市场规模这一块就是这样落的：初期可获取市场（S…",
+    "evidence": [
+      "SOM",
+      "TAM",
+      "SAM",
+      "CAC",
+      "som"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "779b6666-3749-11f1-a30e-70321706c871",
+    "created_at": "2026-04-13T23:00:10.400931+08:00",
+    "student_id": "x",
+    "student_name": "x",
+    "class_name": "x",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念与方法辅导",
+    "node_label": "概念与方法辅导",
+    "task_label": "学习辅导问答",
+    "question": "???SOM?",
+    "answer_preview": "SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 它不是 TAM 的总盘子，也不是 SAM 的理论可服务范围，而是你接下来 6 到 12 个月最可能转化出来的那一层。 写 BP 时，SOM 最好落成“第一阶段在哪个地区/渠道/场景里，可触达多少人、预计转化多少、能形成多少收入”的口径。 拿本地案例来说，《智学伴行——AI课堂专注度监测与学习辅助系统》的商业计划书在市场规模这一块就是这样落的：初期可获取市场（S…",
+    "evidence": [
+      "SOM",
+      "TAM",
+      "SAM",
+      "CAC",
+      "som"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "df30e822-3749-11f1-a049-70321706c871",
+    "created_at": "2026-04-13T23:03:04.186064+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是SOM？",
+    "answer_preview": "SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 它不是 TAM 的总盘子，也不是 SAM 的理论可服务范围，而是你接下来 6 到 12 个月最可能转化出来的那一层。 写 BP 时，SOM 最好落成“第一阶段在哪个地区/渠道/场景里，可触达多少人、预计转化多少、能形成多少收入”的口径。 拿本地案例来说，《智学伴行——AI课堂专注度监测与学习辅助系统》的商业计划书在市场规模这一块就是这样落的：初期可获取市场（S…",
+    "evidence": [
+      "什么是SOM",
+      "SOM",
+      "TAM",
+      "SAM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "f5ecc87a-374c-11f1-8f21-70321706c871",
+    "created_at": "2026-04-13T23:25:10.817394+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是SOM？",
+    "answer_preview": "SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 别把它和相邻概念混在一起。它不是 TAM 的总盘子，也不是 SAM 的理论可服务范围，而是你接下来 6 到 12 个月最可能转化出来的那一层。 放到 BP 里时，你真正要回答的是：SOM 最好落成“第一阶段在哪个地区/渠道/场景里，可触达多少人、预计转化多少、能形成多少收入”的口径。 拿本地案例来说，《智学伴行——AI课堂专注度监测与学习辅助系统》的商业计划书…",
+    "evidence": [
+      "什么是SOM",
+      "SOM",
+      "TAM",
+      "SAM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "d0c86eea-3805-11f1-8d22-182649f734b9",
+    "created_at": "2026-04-14T21:28:25.398449+08:00",
+    "student_id": "110011001",
+    "student_name": "wyf",
+    "class_name": "jfs",
+    "project_id": "6ffd28f9-2c3e-11f1-b747-182649f734b6",
+    "project_name": "402012-精微智控",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "怎样在案例里落实SOM？",
+    "answer_preview": "如果你想借现成写法找感觉，可以先对照《社区时间银行互助养老平台》，再顺手比一下《校园共享厨房平台》，也顺手调了“SOM”这些节点。 如果你想横向对照，可以先看本地项目《社区时间银行互助养老平台》的商业计划书，再顺手比一下《校园共享厨房平台》的商业计划书在“怎样在案例里落实SOM”上的组织方式。 要落实 SOM，关键不是重新分析市场，而是从你已有的计划里，切出最现实的第一刀。你现在最需要做的，是把手头那个“可服务市场”的范围收窄，明确到…",
+    "evidence": [
+      "怎样在案例里落实SOM",
+      "SOM",
+      "社区时间银行互助养老平台 · business_plan",
+      "校园共享厨房平台 · business_plan"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "1a55a4b9-3cc8-11f1-a4ea-70321706c871",
+    "created_at": "2026-04-20T22:49:15.814213+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "代取；学生个人",
+    "answer_preview": "你好！我是你的BP共创教练。我看到你提到了“代取”和“学生个人”，这听起来像是一个针对学生群体的代取服务想法。为了帮你把这个想法沉淀下来，我需要先了解几个关键信息：1）你具体想代取什么？比如快递、外卖、文件，还是其他物品？2）这个服务主要解决学生什么具体问题？是时间冲突、距离太远，还是其他不便？3）你最初是怎么想到这个点子的？有什么亲身经历或观察吗？",
+    "evidence": [
+      "明确代取的具体物品或服务类型",
+      "描述目标用户的具体使用场景和痛点",
+      "分享最初想法的来源或触发点"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "灵感捕捉"
+    }
+  },
+  {
+    "id": "a5c978d1-3cc8-11f1-b173-70321706c871",
+    "created_at": "2026-04-20T22:53:09.776609+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "外卖；时间冲突或者有点懒；因为我自己平时比较忙，有时候外卖到了很久都没有时间去取",
+    "answer_preview": "明白了！你聚焦在“外卖代取”服务，主要解决学生因时间冲突或懒得下楼而无法及时取外卖的问题，这个痛点来自你的亲身经历。现在我们已经有了更具体的起点。接下来，我需要追问几个关键点来帮你继续收敛想法：1）你设想中的服务流程是怎样的？比如学生如何下单、代取员如何接单、如何完成交付？2）你打算先从哪个具体场景或学校开始验证？比如宿舍区、教学楼还是图书馆附近？3）除了“忙”和“懒”，还有哪些具体场景会让你或同学特别需要这个服务？比如下雨天、生病时…",
+    "evidence": [
+      "描述具体的服务流程和交付方式",
+      "明确初始试点场景或学校区域",
+      "列举更多高频痛点场景（如天气、健康等）"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "灵感捕捉"
+    }
+  },
+  {
+    "id": "20fde057-3cc9-11f1-9c70-70321706c871",
+    "created_at": "2026-04-20T22:56:36.479803+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "服务流程：学生线上下单备注信息，代取员接单后前往取餐，最后将外卖送到宿舍指定位置完成交付。 落地验证：优先从本校宿舍区开展，聚焦宿舍周边外卖点位。 刚需场景：雨雪暴晒等恶劣天气、身体不适、上课 / 社团活动冲突、高层宿舍爬楼麻烦、备考没时间外出。",
+    "answer_preview": "很好！你补充的服务流程、落地验证场景和刚需场景都非常具体，这让我们的BP初稿有了更扎实的基础。基于你提供的信息，我已经更新了草稿。现在我们需要聚焦几个关键问题来深化这个方案：1）关于代取员的招募和管理：你打算如何吸引和筛选代取员？是学生兼职还是其他方式？2）关于定价策略：你初步设想每单向学生收取多少服务费？代取员的分成比例大概是多少？3）关于风险控制：如何确保外卖在代取过程中的安全和保温？出现送错或损坏的情况怎么处理？",
+    "evidence": [
+      "明确代取员的招募和管理机制（如学生兼职、筛选标准）",
+      "初步设定服务定价和分成比例（如每单收费、平台抽成）",
+      "设计风险控制方案（如外卖安全、纠纷处理流程）"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "灵感捕捉"
+    }
+  },
+  {
+    "id": "6324c7f9-3cc9-11f1-81e2-70321706c871",
+    "created_at": "2026-04-20T22:58:27.464396+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "代取员：主打本校学生兼职，门槛低、时间灵活；通过实名登记 + 简单规则培训筛选，依托用户评价与考勤机制规范管理。 定价策略：基础服务费 1-2 元每单，大件、远距离适当加价；代取员拿主要分成，平台抽取少量佣金维持运营。 风险把控：缩短配送时长保障餐品保温，规范取餐核对信息；出现送错、餐品损坏问题，凭凭证售后协调赔付，并用差评机制约束代取员。",
+    "answer_preview": "很好！你补充的代取员管理、定价策略和风险把控方案都非常具体，这让我们从“灵感捕捉”阶段进入了“方案细化”阶段。你明确了代取员是本校学生兼职，采用实名+培训+评价的管理方式；定价上设定了1-2元基础费+动态加价+平台抽佣的模式；风险控制上聚焦保温、核对和售后赔付。这些细节让方案更具操作性。接下来，我们需要聚焦几个关键验证点来推进：1）关于定价的合理性：1-2元的基础服务费是否足以覆盖代取员的时间成本和平台运营成本？我们需要初步估算单均成…",
+    "evidence": [
+      "初步估算单均成本（代取员分成、平台抽佣、运营成本等），验证1-2元基础服务费的合理性",
+      "设计具体的风险赔付流程（如凭证类型、赔付标准、责任划分）",
+      "制定首批代取员和用户的招募/推广计划（如校园社群、海报、朋友推荐等）"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "灵感捕捉"
+    }
+  },
+  {
+    "id": "0d27981e-3cca-11f1-bb2b-70321706c871",
+    "created_at": "2026-04-20T23:03:12.695503+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "定价合理性：校园取件距离短、耗时少，学生兼职时间成本低；1-2 元基础价搭配差异化加价，平台轻资产运营、抽佣成本低，整体定价可以覆盖成本并维持盈利。 售后具体流程：以订单截图、餐品破损实拍为凭证；送错外卖由代取员免费调换找回，餐品损坏按实际价格赔付；人为疏忽由代取员担责，特殊意外由平台协调分摊。 首批启动方案：从本校空余时间多的在校生中招募初代取员，借助班…",
+    "answer_preview": "很好！你补充的定价合理性分析、售后具体流程和首批启动方案都非常清晰，这让我们从“方案细化”阶段进入了“启动准备”阶段。你明确了校园场景下取件距离短、耗时少的成本优势，以及1-2元基础价+差异化加价的盈利逻辑；售后流程具体到凭证类型、赔付标准和责任划分；启动方案也聚焦了本校学生社群和线下小范围推广。这些细节让方案更具落地性。接下来，我们需要聚焦几个关键验证点来推进：1）关于定价的具体测算：能否基于你的分析，初步估算单均成本（如代取员分成…",
+    "evidence": [
+      "基于定价合理性分析，初步估算单均成本（代取员分成、平台抽佣比例、运营成本分摊）和毛利，验证1-2元基础价的盈利可行性",
+      "细化售后流程中“平台协调分摊”的具体规则（如平台承担比例、资金来源、申请流程）",
+      "制定首批启动方案的具体时间节点和量化目标（如30天内招募多少代取员、获取多少用户）"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "灵感捕捉"
+    }
+  },
+  {
+    "id": "30b8eb73-3cd3-11f1-902f-70321706c871",
+    "created_at": "2026-04-21T00:08:37.839732+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "1. 定价测算：以1-2元基础单为例，代取员分成1.2-1.6元，平台单单抽佣0.3-0.4元。项目为轻资产模式，无高额场地、设备成本，仅需少量线上运营支出，单单可稳定盈利，特殊订单加价还能进一步提升利润。 2. 30天落地节点：前十天完成初代取员招募、实名备案与服务培训；中间十天开启校内社群宣传、上线试运营并推出新人福利；最后十天收集用户反馈，优化服务规…",
+    "answer_preview": "很好！你补充的定价测算、30天落地节点和分摊细则都非常具体，这让我们从“启动准备”阶段进入了“验证执行”阶段。你明确了单均成本结构（代取员分成1.2-1.6元，平台抽佣0.3-0.4元），验证了1-2元基础价的盈利可行性；30天节点细化了招募、宣传、试运营和优化的具体步骤；分摊细则明确了责任划分（代取员30%、平台20%）和资金来源（佣金备用金）。这些细节让方案更具可执行性。接下来，我们需要聚焦几个关键验证点来推进：1）关于启动方案的…",
+    "evidence": [
+      "设定30天内代取员招募、用户获取、订单达成的具体数量目标（如招募20名代取员、获取100名用户、达成50单）",
+      "基于定价测算，初步估算首月预期收入、成本和毛利（如假设单量、收入、成本结构）",
+      "明确分摊细则中平台备用金的提取比例和管理方式（如从每单佣金中提取10%作为备用金，专款专用）"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "灵感捕捉"
+    }
+  },
+  {
+    "id": "d3e06728-3cd3-11f1-9518-70321706c871",
+    "created_at": "2026-04-21T00:13:11.566109+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "量化目标：30 天内招募 10-15 名常驻代取员，沉淀 200-300 名宿舍区核心用户，日均稳定 30-50 笔订单，保障基础运力与单量。 首月财务估算：订单均价 1.5 元，平台单均抽佣 0.35 元；首月总订单约 900-1500 单，营收 315-525 元。项目轻资产无大额固定支出，仅少量宣传费用，首月可实现正向毛利。 备用金规则：从每笔订单的…",
+    "answer_preview": "很好！你补充的量化目标、首月财务估算和备用金规则都非常具体，这让我们从“验证执行”阶段进入了“数据验证”阶段。你明确了30天内要招募10-15名常驻代取员、沉淀200-300名核心用户、达成日均30-50单的目标；财务上基于订单均价1.5元和平台单均抽佣0.35元，估算首月营收315-525元，并确认轻资产模式下可实现正向毛利；备用金规则也具体到10%提取比例、专款专用和独立管理。这些数据让方案更具可验证性。接下来，我们需要聚焦几个关…",
+    "evidence": [
+      "明确用户获取的具体路径和活动（如通过哪些社群推广、线下地推或合作活动来沉淀200-300名核心用户）",
+      "制定订单量达成策略（如新人优惠、时段促销、场景营销等具体促单措施）",
+      "细化首月财务估算中的运营成本（如宣传费用、平台维护、客服人力等潜在支出）"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "灵感捕捉"
+    }
+  },
+  {
+    "id": "6d10eda3-3cd4-11f1-a8c8-70321706c871",
+    "created_at": "2026-04-21T00:17:28.575529+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "1. 用户获取路径：以宿舍微信群、校园朋友圈线上推广为主；搭配宿舍楼简易海报、宿舍短距地推，联动班级、社团骨干帮忙转发引流，精准覆盖宿舍区学生。 2. 订单达成策略：推出新人首单优惠；在早八、晚自习、雨雪天气等需求高峰做限时特价；针对备考、生病、不愿爬楼等高频场景定向宣传，拉动日常订单。 3. 细化财务成本：首月宣传费用控制在50-100元，仅用于海报打印…",
+    "answer_preview": "很好！你补充的用户获取路径、订单达成策略和财务成本细化都非常具体，这让我们从“数据验证”阶段进入了“执行优化”阶段。你明确了用户获取以宿舍微信群、校园朋友圈线上推广为主，搭配线下海报和地推，并联动班级、社团骨干引流；订单策略上聚焦新人优惠、高峰特价和场景营销；财务上控制宣传费用在50-100元，并确认了轻量化运营模式。这些细节让方案更具可执行性。接下来，我们需要聚焦几个关键验证点来推进：1）关于用户获取的具体执行：你提到的“宿舍短距地…",
+    "evidence": [
+      "明确宿舍短距地推的具体执行方案（如时间、地点、话术和转化目标）",
+      "设定新人首单优惠的具体形式和预算（如减免金额、折扣比例和总预算控制）",
+      "验证首月财务估算中是否需考虑备用金的初始资金或潜在赔付支出"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "灵感捕捉"
+    }
+  },
+  {
+    "id": "35f52755-3cd5-11f1-b61b-70321706c871",
+    "created_at": "2026-04-21T00:23:05.615547+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "地推执行：选择饭点、晚自习下课等人流高峰，在各宿舍楼楼下开展短时间地推；简洁介绍代取服务与新人福利，快速引导添加社群，单日目标引流 20 至 30 名用户。 新人优惠：设置首单立减 0.5 元的无门槛福利，搭配小额社群红包引流，整体优惠预算控制在 80 元以内，成本低、拉动下单效果明显。 完整财务规划：无需投入初始备用金，依靠每单佣金计提储备；校园场景外卖…",
+    "answer_preview": "可以开始共创，但现在还不该直接铺完整 BP。 我先帮你把骨架立起来：优先确认目标用户、核心场景和最小商业闭环。 下一步请尽量直接回答这 3 个问题： 1. 谁最先会真正使用这个方案？ 2. 他在什么具体场景下最痛？ 3. 最初谁愿意为这件事付钱？",
+    "evidence": [
+      "先确认目标用户、使用场景和核心痛点是不是同一条线。",
+      "再补谁使用、谁决策、谁付费三个角色。",
+      "最后只保留一条最小商业闭环，不要一开始写太满。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "项目定义"
+    }
+  },
+  {
+    "id": "91a98b81-3cd5-11f1-96cc-70321706c871",
+    "created_at": "2026-04-21T00:25:39.470425+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "首批核心用户：本校住校大学生，以上楼层宿舍、课业紧凑的学生为主。 核心痛点场景：上课 / 晚自习无法离岗、雨雪暴晒恶劣天气、身体不适、社团活动冲突，没时间下楼取外卖。 付费人群：追求便利、不愿耗费时间体力取餐，有即时刚需的在校学生。",
+    "answer_preview": "可以开始共创，但现在还不该直接铺完整 BP。 我先帮你把骨架立起来：优先确认目标用户、核心场景和最小商业闭环。 下一步请尽量直接回答这 3 个问题： 1. 谁最先会真正使用这个方案？ 2. 他在什么具体场景下最痛？ 3. 最初谁愿意为这件事付钱？",
+    "evidence": [
+      "先确认目标用户、使用场景和核心痛点是不是同一条线。",
+      "再补谁使用、谁决策、谁付费三个角色。",
+      "最后只保留一条最小商业闭环，不要一开始写太满。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "项目定义"
+    }
+  },
+  {
+    "id": "390c6ccb-3cd6-11f1-b4d1-70321706c871",
+    "created_at": "2026-04-21T00:30:20.297953+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "首批核心用户：本校住校大学生，以上楼层宿舍、课业紧凑的学生为主。 核心痛点场景：上课 / 晚自习无法离岗、雨雪暴晒恶劣天气、身体不适、社团活动冲突，没时间下楼取外卖。 付费人群：追求便利、不愿耗费时间体力取餐，有即时刚需的在校学生。",
+    "answer_preview": "很好！你明确了首批核心用户是本校住校大学生，特别是高层宿舍、课业紧凑的学生；核心痛点场景聚焦在时间冲突（上课/晚自习/社团活动）、恶劣天气、身体不适等导致无法下楼取外卖的情况；付费人群就是这些有即时刚需、追求便利的学生。这三点已经形成了清晰的用户画像和需求链条。现在，我们需要基于这些信息，将项目从“项目定义”阶段推进到“方案设计”阶段。接下来最关键的是：1）验证你的解决方案是否真的能解决这些核心痛点？比如，如何确保在“上课无法离岗”这…",
+    "evidence": [
+      "验证解决方案在核心痛点场景（如上课时间）下的响应及时性和可行性。",
+      "明确最小商业闭环的具体操作流程，从用户下单到完成交付。",
+      "设计一个小范围测试方案，获取真实用户反馈来验证闭环。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "灵感捕捉"
+    }
+  },
+  {
+    "id": "d9d13248-3cd6-11f1-ab28-70321706c871",
+    "created_at": "2026-04-21T00:34:50.023477+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "1. 痛点解决：依托课余时间灵活的学生代取员队伍，覆盖上课、晚自习空档；支持预约下单，可提前锁定取餐时段，错峰完成配送，精准解决时间冲突无法下楼的核心问题。 2. 最小商业闭环：用户填写外卖信息、宿舍地址下单付款→系统匹配就近空闲代取员接单→代取员核对取餐码领取外卖→送至宿舍指定位置交付→订单完成，自动结算代取员分成与平台佣金。 3. 闭环验证：选取1-2…",
+    "answer_preview": "可以开始共创，但现在还不该直接铺完整 BP。 我先帮你把骨架立起来：优先确认目标用户、核心场景和最小商业闭环。 下一步请尽量直接回答这 3 个问题： 1. 谁最先会真正使用这个方案？ 2. 他在什么具体场景下最痛？ 3. 最初谁愿意为这件事付钱？",
+    "evidence": [
+      "先确认目标用户、使用场景和核心痛点是不是同一条线。",
+      "再补谁使用、谁决策、谁付费三个角色。",
+      "最后只保留一条最小商业闭环，不要一开始写太满。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "项目定义"
+    }
+  },
+  {
+    "id": "4391b09f-3d3e-11f1-a405-70321706c871",
+    "created_at": "2026-04-21T12:55:05.608412+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "这是一个公益性项目。请基于我当前已经确认的信息，围绕「项目类型确认」及其后一小步生成一版更详细的 BP 初稿；请用 Markdown，在合适位置加入表格和“配图建议”，并把待验证项明确标出来。",
+    "answer_preview": "当前连接有点不稳定，但右侧草稿骨架已经保留。 请再发送一遍你刚才的回答，我会沿着当前阶段继续写。",
+    "evidence": [
+      "先把最先受益的人群、最先合作的支持方和最真实的服务场景说清楚。",
+      "再把服务对象当前遇到的问题讲具体，说明为什么值得被帮助。",
+      "最后补一条可执行的服务动作，不要一开始写成大而全平台。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "问题定义",
+      "project_type": "公益性项目"
+    }
+  },
+  {
+    "id": "53eaeceb-3d3e-11f1-9117-70321706c871",
+    "created_at": "2026-04-21T12:55:33.036772+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "这是一个公益性项目。请基于我当前已经确认的信息，围绕「项目类型确认」及其后一小步生成一版更详细的 BP 初稿；请用 Markdown，在合适位置加入表格和“配图建议”，并把待验证项明确标出来。",
+    "answer_preview": "当前连接有点不稳定，但右侧草稿骨架已经保留。 请再发送一遍你刚才的回答，我会沿着当前阶段继续写。",
+    "evidence": [
+      "先把最先受益的人群、最先合作的支持方和最真实的服务场景说清楚。",
+      "再把服务对象当前遇到的问题讲具体，说明为什么值得被帮助。",
+      "最后补一条可执行的服务动作，不要一开始写成大而全平台。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "问题定义",
+      "project_type": "公益性项目"
+    }
+  },
+  {
+    "id": "2c21c5f0-3d40-11f1-bc69-70321706c871",
+    "created_at": "2026-04-21T13:08:45.280817+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "这是一个公益性项目。请基于我当前已经确认的信息，围绕「问题定义」及其后一小步生成一版更详细的 BP 初稿；请用 Markdown，在合适位置加入表格和“配图建议”，并把待验证项明确标出来。",
+    "answer_preview": "当前连接有点不稳定，但右侧草稿骨架已经保留。 请再发送一遍你刚才的回答，我会沿着当前阶段继续写。",
+    "evidence": [
+      "先把最先受益的人群、最先合作的支持方和最真实的服务场景说清楚。",
+      "再把服务对象当前遇到的问题讲具体，说明为什么值得被帮助。",
+      "最后补一条可执行的服务动作，不要一开始写成大而全平台。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "问题定义",
+      "project_type": "公益性项目"
+    }
+  },
+  {
+    "id": "0b4d0f54-3d46-11f1-a8cb-70321706c871",
+    "created_at": "2026-04-21T13:50:47.180066+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "这是一个公益性项目。请基于我当前已经确认的信息，围绕「问题定义」及其后一小步生成一版更详细的 BP 初稿；请用 Markdown，在合适位置加入表格和“配图建议”，并把待验证项明确标出来。",
+    "answer_preview": "当前连接有点不稳定，但右侧草稿骨架已经保留。 请再发送一遍你刚才的回答，我会沿着当前阶段继续写。",
+    "evidence": [
+      "先把最先受益的人群、最先合作的支持方和最真实的服务场景说清楚。",
+      "再把服务对象当前遇到的问题讲具体，说明为什么值得被帮助。",
+      "最后补一条可执行的服务动作，不要一开始写成大而全平台。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "问题定义",
+      "project_type": "公益性项目"
+    }
+  },
+  {
+    "id": "7b4230ef-3d78-11f1-ad2f-70321706c871",
+    "created_at": "2026-04-21T19:51:49.850135+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "1. 痛点解决：依托课余时间灵活的学生代取员队伍，覆盖上课、晚自习空档；支持预约下单，可提前锁定取餐时段，错峰完成配送，精准解决时间冲突无法下楼的核心问题。 2. 最小商业闭环：用户填写外卖信息、宿舍地址下单付款→系统匹配就近空闲代取员接单→代取员核对取餐码领取外卖→送至宿舍指定位置交付→订单完成，自动结算代取员分成与平台佣金。 3. 闭环验证：选取1-2…",
+    "answer_preview": "当前连接有点不稳定，但右侧草稿骨架已经保留。 请再发送一遍你刚才的回答，我会沿着当前阶段继续写。",
+    "evidence": [
+      "先把最先受益的人群、最先合作的支持方和最真实的服务场景说清楚。",
+      "再把服务对象当前遇到的问题讲具体，说明为什么值得被帮助。",
+      "最后补一条可执行的服务动作，不要一开始写成大而全平台。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "问题定义",
+      "project_type": "公益性项目"
+    }
+  },
+  {
+    "id": "cb437009-3d78-11f1-b447-70321706c871",
+    "created_at": "2026-04-21T19:54:04.076032+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "我现在只有一个模糊想法。聚焦学生的心理健康，做一个多模态生理信号检测的便携的仪器来预防早期的抑郁的情况",
+    "answer_preview": "你的想法很有价值——用便携设备通过生理信号监测来预防早期抑郁。这确实是个商业性项目，但需要先明确边界和切口。目前信息还比较模糊，我们先聚焦几个关键点：1）具体监测哪些生理信号？2）设备是卖给个人用户还是医疗机构？3）如何证明它能有效预防抑郁？请先回答这三个问题，帮助我们把项目轮廓勾勒得更清晰。",
+    "evidence": [
+      "明确具体监测的生理信号类型（如心率变异性、皮肤电、睡眠等）",
+      "确定首批目标用户是个人消费者还是专业机构",
+      "说明预防抑郁的初步逻辑或假设"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "项目类型确认",
+      "project_type": "商业性项目"
+    }
+  },
+  {
+    "id": "1d5363d5-3d79-11f1-a760-70321706c871",
+    "created_at": "2026-04-21T19:56:21.753749+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "监测心率变异性、心率、睡眠数据、皮肤电等无创便携生理信号； 主打个人用户，同时面向高校心理中心、企业心理服务机构； 依托现有学术研究，结合心理量表与对照实验校准算法，仅预警抑郁高危倾向，实现早期风险干预。",
+    "answer_preview": "很好，你补充了三个关键信息：1）监测心率变异性、心率、睡眠数据、皮肤电等无创便携生理信号；2）主打个人用户，同时面向高校心理中心、企业心理服务机构；3）依托现有学术研究，结合心理量表与对照实验校准算法，仅预警抑郁高危倾向，实现早期风险干预。 基于这些信息，项目轮廓更清晰了。现在需要进一步收敛：1）个人用户和企业/机构用户，哪个是首批付费方？2）预警抑郁高危倾向的具体逻辑是什么？3）设备是独立硬件还是结合手机APP？",
+    "evidence": [
+      "明确首批付费方是个人还是机构，并说明理由",
+      "描述预警抑郁高危倾向的具体逻辑（如数据如何与心理量表关联）",
+      "说明设备形态（独立硬件/手机配件）及核心功能"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "项目类型确认",
+      "project_type": "商业性项目"
+    }
+  },
+  {
+    "id": "48caecdf-3d79-11f1-8668-70321706c871",
+    "created_at": "2026-04-21T19:57:34.679164+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "1. 首批付费方：优先高校、企业机构批量采购，作为首批付费客户，再逐步面向个人用户推广。2. 预警逻辑：持续采集生理数据，对照抑郁早期生理异常特征阈值，结合简易心理量表数据，综合研判压力与情绪状态，分级输出高危预警。3. 产品形态：便携穿戴硬件采集信号，搭配手机 APP 完成数据分析、风险提醒与健康干预，软硬结合。",
+    "answer_preview": "你明确了三个关键点：1）首批付费方是高校和企业机构批量采购；2）预警逻辑是持续采集生理数据，对照抑郁早期生理异常特征阈值，结合简易心理量表数据，综合研判压力与情绪状态，分级输出高危预警；3）产品形态是便携穿戴硬件采集信号，搭配手机APP完成数据分析、风险提醒与健康干预。 现在需要进一步细化：1）高校/企业机构采购的具体场景和付费逻辑是什么？2）生理异常特征阈值如何确定？3）硬件和APP的核心功能分别是什么？",
+    "evidence": [
+      "描述高校/企业机构采购的具体场景和付费逻辑（如按人/按设备收费）",
+      "说明生理异常特征阈值如何确定（基于哪些研究或数据）",
+      "列出硬件和APP各自的核心功能"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "项目类型确认",
+      "project_type": "商业性项目"
+    }
+  },
+  {
+    "id": "8ac811da-3d79-11f1-9510-70321706c871",
+    "created_at": "2026-04-21T19:59:25.390076+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "1. 高校用于心理筛查、高危学生监测，企业服务员工压力管理；采用硬件批量采购 + 年度服务费的收费模式。2. 依托学术研究设定基础阈值，结合量表实验校准，再根据个人生理基线动态调整。3. 穿戴硬件专职采集生理数据；手机 APP 完成数据分析、风险预警，机构配套后台用于群体管控。",
+    "answer_preview": "你补充了三个关键细节：1）高校用于心理筛查、高危学生监测，企业服务员工压力管理；采用硬件批量采购+年度服务费的收费模式。2）依托学术研究设定基础阈值，结合量表实验校准，再根据个人生理基线动态调整。3）穿戴硬件专职采集生理数据；手机APP完成数据分析、风险预警，机构配套后台用于群体管控。 这些信息让项目边界更清晰了。现在需要进一步收敛：1）请具体描述硬件批量采购+年度服务费的收费模式（如设备单价、服务费包含哪些服务、按人还是按设备收费）…",
+    "evidence": [
+      "具体描述硬件批量采购+年度服务费的收费模式（如设备单价、服务费包含哪些服务、按人还是按设备收费）",
+      "说明“依托学术研究设定基础阈值”具体指哪些研究或数据来源",
+      "列出硬件和APP各自的核心功能清单"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "项目类型确认",
+      "project_type": "商业性项目"
+    }
+  },
+  {
+    "id": "3b2670db-3e24-11f1-9c93-70321706c871",
+    "created_at": "2026-04-22T16:21:15.731580+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "jfs",
+    "project_id": "f67b0b71-3e23-11f1-badf-70321706c871",
+    "project_name": "银龄帮帮站",
+    "version": 1,
+    "source_agent": "system",
+    "workflow_mode": "submit",
+    "workflow_label": "项目提交",
+    "node_label": "项目提交",
+    "task_label": "提交项目版本",
+    "question": "提交《银龄帮帮站》V1",
+    "answer_preview": "### 下一步建议 1. 先修竞争与替代，因为当前评分2.6/5，是最低分维度，且缺少竞品分析和市场分析证据，不修将无法证明项目独特性。 2. 再修证据强度，因为评分2.71/5，缺少用户调研、市场分析和落地验证证据，不修将无法支撑需求真实性。 3. 最后修市场规模，因为评分2.85/5，缺少市场分析证据，不修将影响项目可持续性论证。 ### Estimated Score - 竞争与替代：当前2.6/5，下一版目标3.5/5，因为需…",
+    "evidence": [
+      "H5 需求证据不足",
+      "H26 服务对象界定模糊",
+      "H29 社会价值指标缺失",
+      "断裂超边：TAM-SAM-SOM超边",
+      "断裂超边：需求证据闭环超边"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "weighted_total_100": 58.61,
+      "issue_count": 3,
+      "broken_edge_count": 7
+    }
+  },
+  {
+    "id": "90200515-3e72-11f1-8c58-70321706c871",
+    "created_at": "2026-04-23T01:41:59.041737+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "请结合我当前项目，解释 TAM、SAM、SOM 的区别，并指出项目正文里哪几句分别对 应 TAM / SAM / SOM，哪一层目前最缺证据。",
+    "answer_preview": "你可以先这样区分： - TAM 指理论上与你这类问题相关的总市场规模，也就是不考虑阶段、区域和资源限制时的最大盘子。 - SAM 指在当前产品形态、目标用户和服务范围下，你理论上可以服务到的那部分细分市场。 - SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 如果放进 BP 里看，TAM 讲的是赛道上限，SAM 讲的是你当前方案真正覆盖到的细分范围，SOM 才是你现阶段最有可能拿到、也最能说服评委的那一层。…",
+    "evidence": [
+      "请结合我当前项目",
+      "解释",
+      "TAM",
+      "SAM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "bfce16cc-3ef2-11f1-84e6-70321706c871",
+    "created_at": "2026-04-23T16:59:34.615828+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "TAM、SAM、SOM 应该怎么写？请结合本地获奖项目举一个真实原文里的写法例子，并 告诉我它为什么比只写“大市场规模”更好。",
+    "answer_preview": "如果你想借现成写法找感觉，可以先对照《社区时间银行互助养老平台》，再顺手比一下《校园共享厨房平台》，也顺手调了“402012-精微智控｜TAM-SAM-SOM超边”、“482648-医联农村，e路助农—_化路径研究｜TAM-SAM-SOM超边”这些节点。 如果你想横向对照，可以先看本地项目《社区时间银行互助养老平台》的商业计划书，再顺手比一下《校园共享厨房平台》的商业计划书在“市场规模”上的组织方式。 你问的这个问题，其实是很多项目在…",
+    "evidence": [
+      "TAM",
+      "SAM",
+      "SOM",
+      "应该怎么写",
+      "tam"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "8c3fb6d1-3ef6-11f1-9819-70321706c871",
+    "created_at": "2026-04-23T17:26:46.105876+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "TAM、SAM、SOM 应该怎么写？请结合本地获奖项目举一个真实原文里的写法例子，并 告诉我它为什么比只写“大市场规模”更好。",
+    "answer_preview": "如果你想借现成写法找感觉，可以先对照《社区时间银行互助养老平台》，再顺手比一下《校园共享厨房平台》，也顺手调了“402012-精微智控｜TAM-SAM-SOM超边”、“482648-医联农村，e路助农—_化路径研究｜TAM-SAM-SOM超边”这些节点。 如果你想横向对照，可以先看本地项目《社区时间银行互助养老平台》的商业计划书，再顺手比一下《校园共享厨房平台》的商业计划书在“市场规模”上的组织方式。 你问的这个问题，其实是评委最想看…",
+    "evidence": [
+      "TAM",
+      "SAM",
+      "SOM",
+      "应该怎么写",
+      "tam"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "995ecdb1-3ef6-11f1-98e0-70321706c871",
+    "created_at": "2026-04-23T17:27:08.120004+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "TAM、SAM、SOM 应该怎么写？请结合本地获奖项目举一个真实原文里的写法例子，并 告诉我它为什么比只写“大市场规模”更好。",
+    "answer_preview": "如果你想借现成写法找感觉，可以先对照《社区时间银行互助养老平台》，再顺手比一下《校园共享厨房平台》，也顺手调了“402012-精微智控｜TAM-SAM-SOM超边”、“482648-医联农村，e路助农—_化路径研究｜TAM-SAM-SOM超边”这些节点。 如果你想横向对照，可以先看本地项目《社区时间银行互助养老平台》的商业计划书，再顺手比一下《校园共享厨房平台》的商业计划书在“市场规模”上的组织方式。 你问的这个问题，其实是评委最想看…",
+    "evidence": [
+      "TAM",
+      "SAM",
+      "SOM",
+      "应该怎么写",
+      "tam"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "755712d9-3eff-11f1-a934-70321706c871",
+    "created_at": "2026-04-23T18:30:33.141935+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "我是大一新生，什么是商业计划书？该怎么写？",
+    "answer_preview": "先给一句话定义：我是大一新生是一个要落到你项目判断里的工具，不是拿来背书的名词。 你先别急着把“我是大一新生”写成教材话，先想清楚它要落到哪一页、哪个结论上。 如果你愿意，下一条直接告诉我你想把“我是大一新生”用在 BP 的哪一页，我会按那个场景继续陪你拆。 > AI生成，仅供参考。 拿本地案例来说，《校园夜间取件助手》的商业计划书里可以参考这句：在“[项目名称]”部分，校园夜间取件助手 [材料类型] business_plan",
+    "evidence": [
+      "我是大一新生",
+      "什么是商业计划书",
+      "该怎么写",
+      "TAM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "515e0248-3f24-11f1-95c2-70321706c871",
+    "created_at": "2026-04-23T22:54:24.168404+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "`我是大一新生，什么是商业计划书？该怎么写？`",
+    "answer_preview": "如果你是大一新生或刚接触双创，先别把商业计划书想成很厚的正式文件。它本质上是一份“说服别人相信这个项目值得做”的说明书。 它通常要回答 6 个问题： 1. 你发现了什么真实问题？这个问题发生在谁身上、什么场景里？ 2. 现在大家怎么解决？为什么现有办法还不够好？ 3. 你的方案是什么？第一版最小可行产品或服务长什么样？ 4. 谁会使用或付费？如果是公益项目，谁受益、谁支持、资源从哪里来？ 5. 你凭什么证明它可行？比如访谈、问卷、试运…",
+    "evidence": [
+      "商业计划书",
+      "项目一句话",
+      "痛点与用户"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "90185d6f-3f24-11f1-9e2c-70321706c871",
+    "created_at": "2026-04-23T22:56:09.408446+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "能不能结合一个本地案例解释给我？",
+    "answer_preview": "好的，我们直接说结论：你提到的“校园智能勤工俭学匹配平台”，如果只写“全国大学生市场有几千亿”，评委一听就知道是抄的。真正能打的做法，是像这个项目一样，先把自己钉在一个具体的本地范围里。 比如他们是怎么算市场规模的？他们没吹全国，而是先圈定本地4所高校，共4.5万在校生。然后他们做了个合理假设：有勤工俭学需求的学生约占40%，也就是1.8万人。接着，他们不光算学生，还去算了岗位端——企业每月发布约1200个岗位，校内部门约300个。最…",
+    "evidence": [
+      "能不能结合一个本地案例解释给我",
+      "雁字成行：国内数字表演全流程平台",
+      "京工智演 —— 数字表演产业化的领航者",
+      "云游灵境 - 云交互空间实时生成技术引领者"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 2,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "f9b2a74b-3f2a-11f1-bef5-70321706c871",
+    "created_at": "2026-04-23T23:42:03.560737+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是 SOM？请先用一句话解释，再结合一个本地案例告诉我它在 BP 里应该怎么写。",
+    "answer_preview": "你可以先把商业计划书（BP）理解成一份“说服别人相信这个项目值得做”的说明书。 它通常要回答 6 个问题： 1. 你发现了什么真实问题？这个问题发生在谁身上、什么场景里？ 2. 现在大家怎么解决？为什么现有办法还不够好？ 3. 你的方案是什么？第一版最小可行产品或服务长什么样？ 4. 谁会使用或付费？如果是公益项目，谁受益、谁支持、资源从哪里来？ 5. 你凭什么证明它可行？比如访谈、问卷、试运营、原型测试或订单意向。 6. 你接下来怎…",
+    "evidence": [
+      "商业计划书",
+      "项目一句话",
+      "痛点与用户"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "df54208d-3f2b-11f1-948f-70321706c871",
+    "created_at": "2026-04-23T23:48:28.817217+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是 TAM / SAM / SOM？请直接告诉我三者区别，以及本地案例通常怎么落到这一页。",
+    "answer_preview": "你可以先这样区分： - TAM 指理论上与你这类问题相关的总市场规模，也就是不考虑阶段、区域和资源限制时的最大盘子。 - SAM 指在当前产品形态、目标用户和服务范围下，你理论上可以服务到的那部分细分市场。 - SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 如果放进 BP 里看，TAM 讲的是赛道上限，SAM 讲的是你当前方案真正覆盖到的细分范围，SOM 才是你现阶段最有可能拿到、也最能说服评委的那一层。…",
+    "evidence": [
+      "TAM",
+      "SAM",
+      "SOM",
+      "请直接告诉我三者区别",
+      "tam"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 2,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "fe0d3ba6-3f2b-11f1-8f3c-70321706c871",
+    "created_at": "2026-04-23T23:49:20.361975+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是 TAM / SAM / SOM？请直接告诉我三者区别，以及本地案例通常怎么落到这一页。",
+    "answer_preview": "你可以先这样区分： - TAM 指理论上与你这类问题相关的总市场规模，也就是不考虑阶段、区域和资源限制时的最大盘子。 - SAM 指在当前产品形态、目标用户和服务范围下，你理论上可以服务到的那部分细分市场。 - SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 如果放进 BP 里看，TAM 讲的是赛道上限，SAM 讲的是你当前方案真正覆盖到的细分范围，SOM 才是你现阶段最有可能拿到、也最能说服评委的那一层。…",
+    "evidence": [
+      "TAM",
+      "SAM",
+      "SOM",
+      "请直接告诉我三者区别",
+      "tam"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 2,
+      "llm_used": false
+    }
+  },
+  {
+    "id": "9fad9030-3f36-11f1-a214-70321706c871",
+    "created_at": "2026-04-24T01:05:26.493188+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "`我是大一新生，什么是商业计划书？该怎么写？`",
+    "answer_preview": "好的，同学。作为大一新生，刚接触双创，看到“商业计划书”这个词觉得有点懵很正常。我们直接把它拆开看。 **1. 它到底是什么？** 商业计划书不是一本厚厚的“说明书”，而是一份 **“说服信”** 。它的核心目的就是告诉别人（评委、投资人、甚至你的队友）：**“我们发现了一个真实的问题，并且我们有一个靠谱的办法能解决它，这事儿值得做。”** 它通常要回答6个核心问题，你可以把它想象成一个“项目自检清单”： 1. **发现了什么真实问题…",
+    "evidence": [
+      "商业计划书",
+      "TAM",
+      "SAM",
+      "SOM",
+      "B2B 商业模式"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "e2197dd7-3f36-11f1-987c-70321706c871",
+    "created_at": "2026-04-24T01:07:17.930133+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "我想为大一新生在选课的时候，解决信息不对称的问题",
+    "answer_preview": "好的，同学。你这个问题抓得很准，选课信息不对称确实是很多大一新生的痛点。我们别急着想一个“大平台”，先把它拆解成你能立刻动手验证的小问题。 **1. 先定义“信息不对称”到底指什么？** 大一新生在选课时，通常缺的不是“课程列表”，而是以下三类关键信息： * **课程“真实体验”**：这门课老师讲课风格如何？作业多不多？给分怎么样？水课还是硬课？ * **选课“隐性规则”**：哪些课是“秒杀”热门？哪些课是“捡漏”冷门？有没有推荐的“…",
+    "evidence": [
+      "解决信息不对称的问题"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 2,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "01bb5dda-3f37-11f1-b970-70321706c871",
+    "created_at": "2026-04-24T01:08:11.000367+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "好的！那我可以问一下SOM这个概念是指的什么意思嘛？我在其他人的BP里看见了？",
+    "answer_preview": "好的，同学。你这个问题问得很到位，SOM 是 BP 里一个非常关键的概念，很多新手容易把它和 TAM、SAM 搞混。 **SOM 的核心定义很简单：它指的是你当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。** 它不是整个市场的总盘子（TAM），也不是理论上你能服务的范围（SAM），而是你接下来 6 到 12 个月最可能转化出来的那一层。在 BP 里，SOM 最好落成“第一阶段在哪个地区/渠道/场景里，可触达多少人、预计转…",
+    "evidence": [
+      "好的",
+      "那我可以问一下SOM这个概念是指的什么意思嘛",
+      "我在其他人的BP里看见了",
+      "SOM"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 3,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "2e03c8d9-3f37-11f1-a624-70321706c871",
+    "created_at": "2026-04-24T01:09:25.294716+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "那如果这个项目是一个公益项目的话，我需要注意些什么？",
+    "answer_preview": "好的，同学。你这个问题问得很好，从商业项目转向公益项目，思考的框架确实需要调整。我们直接来看几个关键点。 **1. 核心转变：从“客户”到“受益人”** 商业项目关注的是“谁付费”，公益项目关注的是“谁受益”。你的“用户画像”需要从“有支付能力的客户”转变为“有真实需求的受益人”。比如，我们本地案例《社区时间银行互助养老平台》的用户画像就非常清晰：它没有笼统地说“老年人”，而是精准地分为“60-75岁的健康低龄老人（初老族）”和“75…",
+    "evidence": [
+      "那如果这个项目是一个公益项目的话",
+      "我需要注意些什么",
+      "雁字成行：国内数字表演全流程平台",
+      "京工智演 —— 数字表演产业化的领航者"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 4,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "59537896-3f37-11f1-bfbe-70321706c871",
+    "created_at": "2026-04-24T01:10:37.958978+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "那可以帮我设计一下深度访谈的问卷嘛？",
+    "answer_preview": "好的，同学。你这个问题很具体，也是很多团队在用户研究阶段会卡住的地方。我们直接来拆解，深度访谈的“问卷”和普通问卷调研的“问卷”完全是两回事。 **1. 先明确：你要的不是“问卷”，而是“访谈提纲”** 深度访谈的核心是**追问**，而不是让用户勾选选项。所以，你需要的是一份**半结构化的访谈提纲**，它应该包含： * **核心问题（3-5个）**：围绕你项目最想验证的假设。比如，你的项目是《校园夜间取件助手》，核心问题可以是：“你最…",
+    "evidence": [
+      "那可以帮我设计一下深度访谈的问卷嘛",
+      "用户访谈",
+      "问卷调研",
+      "校园夜间取件助手 · business_plan"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 5,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "2a273b62-3f47-11f1-8e7c-70321706c871",
+    "created_at": "2026-04-24T03:03:50.763811+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "`我是大一新生，什么是商业计划书？该怎么写？`",
+    "answer_preview": "好的，同学。你问的这个问题，是每个参加双创比赛的同学都会遇到的第一个问题。我们直接来看。 **1. 商业计划书是什么？** 简单说，它是一份“说服别人相信你这个项目值得做”的说明书。它不是写作文，而是用逻辑和证据，讲清楚你发现了一个什么真实问题、你的解决方案为什么比别人好、以及这件事怎么持续做下去。 **2. 大一新生该怎么写？** 别一上来就想写几十页。你现在最需要的是先搭一个“骨架”，回答清楚6个核心问题： * **问题：** 你…",
+    "evidence": [
+      "商业计划书",
+      "TAM",
+      "SAM",
+      "SOM",
+      "B2B 商业模式"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "9967cbd3-3f47-11f1-af62-70321706c871",
+    "created_at": "2026-04-24T03:06:57.414037+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "idea_discovery",
+    "workflow_label": "痛点挖掘",
+    "node_label": "痛点挖掘",
+    "task_label": "学习辅导问答",
+    "question": "我想为住校大学生，在食堂就餐高峰时段，解决排队久、选餐纠结、用餐效率低的麻烦。",
+    "answer_preview": "好的，同学。你提出的这个问题非常具体，而且切中了校园生活的真实痛点。我们直接进入工作流，帮你把这个“麻烦”拆解成一个可以验证的创业想法。 ### 问题场景 你描述的场景非常清晰：**住校大学生**，在**食堂就餐高峰时段**（通常是中午11:40-12:30，晚上17:30-18:30），同时面临三个相互关联的麻烦： 1. **排队久**：窗口前队伍长，等待时间可能超过15-20分钟。 2. **选餐纠结**：面对众多窗口和菜品，不知…",
+    "evidence": [
+      "我想为住校大学生",
+      "在食堂就餐高峰时段",
+      "解决排队久",
+      "选餐纠结"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 2,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "bc7a2850-3f47-11f1-b2cd-70321706c871",
+    "created_at": "2026-04-24T03:07:56.254625+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "可以参考本地案例帮我解释MVP这个概念嘛？",
+    "answer_preview": "好的，同学。你问的这个问题非常关键，MVP是双创项目里最容易理解错、也最容易写飘的概念。我们直接结合本地案例来拆解。 **1. 最短定义：MVP是“验证假设的最小版本”，不是“功能残缺版”** MVP（Minimum Viable Product，最小可行产品）的核心目标不是“做出来一个能用的东西”，而是**用最小的成本、最快的速度，去验证你商业计划书里那个最核心、最不确定的假设**。这个假设可能是“用户真的需要这个功能吗？”、“用户…",
+    "evidence": [
+      "可以参考本地案例帮我解释MVP这个概念嘛",
+      "雁字成行：国内数字表演全流程平台",
+      "京工智演 —— 数字表演产业化的领航者",
+      "云游灵境 - 云交互空间实时生成技术引领者"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 3,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "95d41279-3f48-11f1-8fa3-70321706c871",
+    "created_at": "2026-04-24T03:14:00.909477+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是 SOM？请先用一句话解释，再结合一个本地案例告诉我它在 BP 里应该怎么写",
+    "answer_preview": "SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场——它不是 TAM 的总盘子，也不是 SAM 的理论可服务范围，而是你接下来 6 到 12 个月最可能转化出来的那一层。 结合本地案例来看，《智学伴行——AI课堂专注度监测与学习辅助系统》的 BP 在市场规模部分是这样落地的：**“初期可获取市场（SOM）：优先聚焦本地5所高校，覆盖中大型教室约200间，以试点合作方式（免费部署+数据服务收费）切入，年度服务费目标…",
+    "evidence": [
+      "SOM",
+      "请先用一句话解释",
+      "再结合一个本地案例告诉我它在",
+      "商业计划书",
+      "som"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "142e187d-3f49-11f1-b07b-70321706c871",
+    "created_at": "2026-04-24T03:17:32.892377+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "我是大一新生，请你告诉我什么是商业计划书？",
+    "answer_preview": "好的，同学。你问的这个问题很关键，是所有双创项目的起点。商业计划书不是一份让你头疼的“作业”，它更像一份“说服地图”——用来说服投资人、评委、甚至你自己，这个项目值得做、能做成。 简单来说，一份商业计划书要讲清楚这6件事： 1. **你发现了什么真实问题？** 这个问题发生在谁身上、什么场景里？ 2. **现在大家怎么解决？** 为什么现有办法还不够好？ 3. **你的方案是什么？** 你打算怎么做，比现有方式好在哪里？ 4. **谁…",
+    "evidence": [
+      "商业计划书",
+      "TAM",
+      "SAM",
+      "SOM",
+      "B2B 商业模式"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 2,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "8b08999c-3f90-11f1-8015-70321706c871",
+    "created_at": "2026-04-24T11:49:06.563318+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是SOM？",
+    "answer_preview": "SOM 是“可获取市场”（Serviceable Obtainable Market）的缩写，指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场。 它和 TAM（总市场）、SAM（可服务市场）的核心区别在于：TAM 是赛道天花板，SAM 是理论可覆盖范围，而 SOM 是你接下来 6 到 12 个月最可能转化出来的那一层。写商业计划书时，SOM 不能只报一个数字，要落成“第一阶段在哪个地区/渠道/场景里，可触达多少人、预计…",
+    "evidence": [
+      "SOM",
+      "TAM",
+      "SAM",
+      "CAC",
+      "som"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "f1c5f3a2-3f90-11f1-876f-70321706c871",
+    "created_at": "2026-04-24T11:51:58.931856+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "我是大一新生，请你告诉我商业计划书该怎么写？",
+    "answer_preview": "好的，同学。作为大一新生，你现在最需要的是理解商业计划书的“骨架”，而不是立刻填满所有细节。我们直接来看怎么搭这个骨架。 **第一步：先别想“写”，先想“回答哪6个问题”** 商业计划书不是作文，是“说服说明书”。它本质上要回答这6个核心问题，你可以把它当成一个填空游戏： 1. **你发现了什么真实问题？** 这个问题发生在谁身上？在什么具体场景下？（比如：不是“大学生取快递麻烦”，而是“晚自习结束回宿舍，快递站关门了，第二天上课又没…",
+    "evidence": [
+      "商业计划书",
+      "表演行为建模与仿真推演技术",
+      "转播机位仿真技术",
+      "数据驱动的三维全要素预演仿真技术",
+      "B2B 商业模式"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "2102bb39-3f91-11f1-a342-70321706c871",
+    "created_at": "2026-04-24T11:53:18.183096+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "coach",
+    "workflow_mode": "market_analysis",
+    "workflow_label": "市场分析",
+    "node_label": "市场分析",
+    "task_label": "项目教练问答",
+    "question": "请帮我做市场分析，重点看用户场景和竞品",
+    "answer_preview": "先说结论：当前不是竞品列得不够多，而是你还没有证明用户为什么现在会放弃替代方案。 好的，作为你的创业项目教练，我们现在进入“市场分析”模式。针对你提出的“重点看用户场景和竞品”的需求，结合你项目的当前状态，我的分析如下。 ### 市场判断 你的项目“DroneFarm”面临的核心市场问题不是“市场有多大”，而是 **“市场是否真实存在”** 以及 **“你的解决方案是否真的能切入”**。 1. **市场假设过于粗糙**：你定义的“全国…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "H12 技术-资源不匹配"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "analysis_refreshed": false,
+      "strategy_council_saved": false,
+      "llm_used": true,
+      "council_roles": [],
+      "council_depth": "deep"
+    }
+  },
+  {
+    "id": "561f681a-3f91-11f1-96ba-70321706c871",
+    "created_at": "2026-04-24T11:54:47.290268+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "coach",
+    "workflow_mode": "copy_polish",
+    "workflow_label": "文字润色",
+    "node_label": "文字润色",
+    "task_label": "项目教练问答",
+    "question": "“市场规模：TAM = 中国农业总产值（约 10 万亿级别），空间巨大。” 请只润色这一段，不要重写整篇",
+    "answer_preview": "先说结论：当前最影响评委理解的不是文风，而是这一段的结论、数字和证据没有写在同一条链路里。 好的，作为你的创业项目写作教练，我们来针对你提供的这一段文字进行润色。 --- ### 表达问题 当前这段文字的主要问题在于**论证过于空泛，缺乏可信度**。“10万亿级别”和“空间巨大”是典型的“拍脑袋”式表述，没有将宏观数据与你的具体业务（无人机配送农资）建立逻辑关联。评委看到后，无法判断这个巨大的市场中有多少是你的目标市场，也无法评估你切…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "H12 技术-资源不匹配"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "analysis_refreshed": false,
+      "strategy_council_saved": false,
+      "llm_used": true,
+      "council_roles": [],
+      "council_depth": "deep"
+    }
+  },
+  {
+    "id": "a49317df-3f91-11f1-9e07-70321706c871",
+    "created_at": "2026-04-24T11:56:58.910716+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "judge",
+    "workflow_mode": "default",
+    "workflow_label": "标准评委追问",
+    "node_label": "标准评委追问",
+    "task_label": "竞赛评委模拟",
+    "question": "现在开始提问",
+    "answer_preview": "### 评委提问 - 你提到“每单只收1元配送费”，同时假设“获客成本几乎为0”且“LTV极高”。请现场给出一个保守的**单笔订单单位经济模型**：请列出你估算的**单次配送成本**（包含无人机折旧、电池损耗、电费、维护、AI调度系统分摊），并说明在1元定价下，需要农民每年下多少单才能覆盖这些成本？另外，你如何验证“农民会终身使用”这一假设？请提供你做过的最小规模用户调研数据或访谈纪要。 ### 作答要求 - 必须提供**单次配送成本…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "痛点发现 5.70/10",
+      "用户画像 5.33/10"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "f42aa177-3f91-11f1-b844-70321706c871",
+    "created_at": "2026-04-24T11:59:12.443839+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "judge",
+    "workflow_mode": "default",
+    "workflow_label": "标准评委追问",
+    "node_label": "标准评委追问",
+    "task_label": "竞赛评委模拟",
+    "question": "单票毛利空间：定价 1 元 - 单位成本 0.32 = 0.68 元 / 单 单台无人机年度固定兜底损耗（含意外小故障备用金）：统一估算为 800 元 / 年 年度保本所需订单量：年保本单量=800÷0.68≈1176单",
+    "answer_preview": "### 继续追问 你给出了“单位成本0.32元/单”和“年度固定损耗800元/年”两个关键数字，但这两个数字的来源、构成和计算过程完全缺失。评委无法判断这是真实测算还是拍脑袋的假设。请立即补充这两个数字的详细拆解。 ### 薄弱点 - **缺数据来源与计算过程**：0.32元的单位成本包含哪些分项（电费、电池折旧、维修、AI系统分摊）？800元的年度固定损耗是如何估算的（无人机型号、采购价、电池寿命、意外故障概率）？没有这些，评委无法…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "痛点发现 5.70/10",
+      "用户画像 5.33/10"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 2,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "0cd360f7-3f92-11f1-9ff2-70321706c871",
+    "created_at": "2026-04-24T11:59:53.815064+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "judge",
+    "workflow_mode": "judge_vc",
+    "workflow_label": "激进VC追问",
+    "node_label": "激进VC追问",
+    "task_label": "竞赛评委模拟",
+    "question": "现在开始提问，切换成 VC 评委风格继续追问。",
+    "answer_preview": "### 激进型VC评委提问 同学，你刚才说“单票毛利0.68元，年保本1176单”，但你的**单位成本0.32元**里，**无人机折旧**算了吗？**电池循环寿命**考虑了吗？**AI调度系统的服务器和带宽成本**摊进去了吗？我告诉你，你现在的模型等于“假设无人机不花钱、电池永远不坏、代码跑在空气上”。 **我的问题是**：请现场告诉我，你采购的**重载无人机具体型号**是什么？**单架采购价**是多少？**电池循环寿命**是几次？*…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "痛点发现 5.70/10",
+      "用户画像 5.33/10"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 3,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "2a2984a8-3f92-11f1-8e4c-70321706c871",
+    "created_at": "2026-04-24T12:00:43.033514+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "judge",
+    "workflow_mode": "judge_banker",
+    "workflow_label": "保守银行家追问",
+    "node_label": "保守银行家追问",
+    "task_label": "竞赛评委模拟",
+    "question": "请用保守型银行家视角追问财务和现金流风险",
+    "answer_preview": "### 保守型银行家评委提问 同学，你刚才在回答VC时提到了“单票毛利0.68元”和“年保本1176单”，但作为银行家，我关心的不是你的毛利率，而是**你的现金流什么时候会断**。你计划第3个月买50架无人机，假设每架采购价5万元，那就是250万元的固定资产支出。而你每单只收1元，假设第1个月你靠抖音视频火了，接了1万单，收入才1万元。**请现场回答我：** 1. **这250万元的无人机采购资金从哪里来？** 是自有资金、天使投资、…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "痛点发现 5.70/10",
+      "用户画像 5.33/10"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 4,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "3f2ab3cb-3f92-11f1-b5ac-70321706c871",
+    "created_at": "2026-04-24T12:01:18.273428+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "judge",
+    "workflow_mode": "pitch_feedback",
+    "workflow_label": "路演复盘",
+    "node_label": "路演复盘",
+    "task_label": "竞赛评委模拟",
+    "question": "请继续围绕我刚才最弱的一点追问，不要换题。",
+    "answer_preview": "好的，同学。我们继续复盘。你刚才在回答银行家视角的现金流问题时，暴露了最核心的薄弱点。我们直接进入复盘。 ### 逻辑性 你的逻辑链条在“收入-成本-现金流”的推导上出现了断裂。你试图用“单票毛利0.68元”和“年保本1176单”来证明单位经济可行，但当追问到“250万采购资金从哪来”时，你的回答逻辑是：**用未来的收入（1元/单）去覆盖当前的巨额支出（250万）**。这在逻辑上是不成立的，因为你没有解释清楚**时间差**和**融资杠…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "痛点发现 5.70/10",
+      "用户画像 5.33/10"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 5,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "10a249ec-3fbb-11f1-96fe-70321706c871",
+    "created_at": "2026-04-24T16:53:29.570148+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是 SOM？请先用一句话解释，再结合一个本地案例告诉我它在 BP 里应该怎么写。",
+    "answer_preview": "好的，同学。我们直接来看你的问题。 **一句话解释：** SOM（可获取市场）是指你凭借现有资源、渠道和产品，在接下来6-12个月内最有可能实际转化并产生收入的那部分市场。 **结合本地案例，在BP里怎么写：** 以《智学伴行——AI课堂专注度监测与学习辅助系统》的BP为例，它没有空谈“全国高校市场有多大”，而是非常具体地落到了第一阶段的执行计划上。它的写法是： > **初期可获取市场（SOM）：** 优先聚焦本地5所高校，覆盖中大型…",
+    "evidence": [
+      "SOM",
+      "一个本地案例告诉我它在",
+      "商业计划书",
+      "请先用一句话解释",
+      "som"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "e49ba731-3fc6-11f1-b0c1-70321706c871",
+    "created_at": "2026-04-24T18:18:09.667665+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "1. 痛点解决：依托课余时间灵活的学生代取员队伍，覆盖上课、晚自习空档；支持预约下单，可提前锁定取餐时段，错峰完成配送，精准解决时间冲突无法下楼的核心问题。 2. 最小商业闭环：用户填写外卖信息、宿舍地址下单付款→系统匹配就近空闲代取员接单→代取员核对取餐码领取外卖→送至宿舍指定位置交付→订单完成，自动结算代取员分成与平台佣金。 3. 闭环验证：选取1-2…",
+    "answer_preview": "当前连接有点不稳定，但右侧草稿骨架已经保留。 请再发送一遍你刚才的回答，我会沿着当前阶段继续写。",
+    "evidence": [
+      "先把谁最痛、谁使用、谁决策、谁付费放在同一条线上。",
+      "再用一个真实场景说明问题为什么会高频发生。",
+      "最后只保留一条最小付费闭环，不要一开始铺大市场。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "问题定义",
+      "project_type": "商业性项目"
+    }
+  },
+  {
+    "id": "583977ea-3fc7-11f1-be2b-70321706c871",
+    "created_at": "2026-04-24T18:21:23.639908+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "我想做一个校园夜间代取快递项目，先帮我把想法收住",
+    "answer_preview": "好的，你的想法是“校园夜间代取快递”，这个切口很具体。我们先把它收住，避免一开始就铺太大。请先回答三个关键问题： 1. 你观察到什么具体场景？比如晚上快递点关门了，学生取不到件？ 2. 谁最需要这个服务？是学生自己，还是快递点？ 3. 你打算怎么收费？按件收费还是包月？ 回答后，我会帮你把项目边界和最初切口确认下来。",
+    "evidence": [
+      "请回答上述三个问题，明确场景、用户和收费方式。",
+      "根据回答，更新草稿中的项目摘要、问题与机会、目标用户等章节。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "项目类型确认",
+      "project_type": "商业性项目"
+    }
+  },
+  {
+    "id": "8ebbeb6b-3fc7-11f1-8756-70321706c871",
+    "created_at": "2026-04-24T18:22:55.091799+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "晚间快递驿站提前关门、晚自习及社团晚归学生无法及时取件，大件快递搬运上楼也存在不便。 核心需求人群为课业繁忙、作息偏晚的住校大学生。 基础按件单次收费，同时设置月度、次卡套餐满足高频需求。",
+    "answer_preview": "很好，你明确了场景、用户和收费方式。现在我们来收束项目边界： 1. **场景**：晚间快递驿站关门后，晚归学生无法取件，尤其大件搬运不便。 2. **用户**：课业繁忙、作息偏晚的住校大学生。 3. **收费**：基础按件单次收费，同时设置月度、次卡套餐。 接下来，请回答两个关键追问： - **你打算如何获取首批用户？** 比如通过宿舍楼群、社团渠道？ - **你预计单次收费和套餐价格是多少？** 需要结合校园快递代取市场行情估算。…",
+    "evidence": [
+      "请回答：如何获取首批用户？单次收费和套餐价格预计多少？",
+      "根据回答，更新草稿中的项目摘要、问题与机会、目标用户等章节。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "项目类型确认",
+      "project_type": "商业性项目"
+    }
+  },
+  {
+    "id": "b770d96a-3fc7-11f1-9a56-70321706c871",
+    "created_at": "2026-04-24T18:24:03.386404+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "首批用户依托各宿舍楼微信群、班级群、社团社群做轻量化推广，搭配首单低价体验引流。 定价贴合校园行情：小件单次 2 元、中件 3 元、大件 4-6 元；10 次次卡 25 元，月度不限次套餐 35 元。",
+    "answer_preview": "你的推广思路和定价很具体。首批用户通过宿舍群、班级群、社团社群推广，搭配首单低价体验，可行。定价方面：小件2元、中件3元、大件4-6元；10次次卡25元，月度不限次35元。这些数字可以作为财务测算的基础。 接下来请补充： 1. 你预计首批用户规模是多少？比如第一个月目标多少单？ 2. 成本结构如何？比如每次取件的人力成本、可能支付给驿站的费用？ 3. 你打算如何保证服务质量和时效？比如接单后多久送达？",
+    "evidence": [
+      "请回答：预计首批用户规模？成本结构？如何保证服务质量？",
+      "根据回答，更新草稿中的解决方案、财务思路、实施计划等章节。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "项目类型确认",
+      "project_type": "商业性项目"
+    }
+  },
+  {
+    "id": "42567d6f-3fca-11f1-ad98-70321706c871",
+    "created_at": "2026-04-24T18:42:15.410417+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "coach",
+    "workflow_mode": "finance_analysis",
+    "workflow_label": "财务分析",
+    "node_label": "财务分析",
+    "task_label": "项目教练问答",
+    "question": "`请帮我做财务分析，重点看付费方、单价、成本和回本路径`",
+    "answer_preview": "先说结论：先不要追求完整财务报表，先把一次成交如何发生、谁付费、单价多少、成本落在哪几项讲清楚 ### 财务判断 - 先不要追求完整财务报表，先把一次成交如何发生、谁付费、单价多少、成本落在哪几项讲清楚。 - 当前最值得先修的财务问题是：每单收入1元，而获客成本假设为0、LTV极高，缺乏成本结构（如无人机采购、维护、运营）支撑，单位经济模型不成立。 ### 这轮优先动作 - 优先补 4 个核心数字：付费方与客单价、首年 SOM 与订单…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "H12 技术-资源不匹配"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "analysis_refreshed": false,
+      "strategy_council_saved": false,
+      "llm_used": false,
+      "council_roles": [],
+      "council_depth": "deep"
+    }
+  },
+  {
+    "id": "8d0383fb-3fca-11f1-b1f9-70321706c871",
+    "created_at": "2026-04-24T18:44:20.695756+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "coach",
+    "workflow_mode": "finance_analysis",
+    "workflow_label": "财务分析",
+    "node_label": "财务分析",
+    "task_label": "项目教练问答",
+    "question": "请帮我做财务分析，重点看付费方、单价、成本和回本路径",
+    "answer_preview": "先说结论：你的项目目前财务模型不成立，存在严重的生存风险 ### 财务判断 你的项目目前**财务模型不成立，存在严重的生存风险**。核心问题在于“每单1元”的定价与高昂的硬件、运营成本完全脱节，且对收入来源的假设过于乐观。**付费方**（农民）的支付意愿和支付能力与你设定的**单价**（1元/单）之间存在巨大鸿沟，导致**成本**无法覆盖，**回本路径**不存在。 **关键事实与待验证假设：** * **已知事实**：定价为1元/单；…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "H12 技术-资源不匹配"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "analysis_refreshed": false,
+      "strategy_council_saved": false,
+      "llm_used": true,
+      "council_roles": [],
+      "council_depth": "deep"
+    }
+  },
+  {
+    "id": "32aca92f-3fce-11f1-9cbe-70321706c871",
+    "created_at": "2026-04-24T19:10:27.118519+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "judge",
+    "workflow_mode": "default",
+    "workflow_label": "标准评委追问",
+    "node_label": "标准评委追问",
+    "task_label": "竞赛评委模拟",
+    "question": "现在开始提问",
+    "answer_preview": "### 评委提问 - 你提到“每单只收1元配送费”，同时假设“获客成本几乎为0”且“LTV极高”。请具体说明：**一架重载无人机的采购单价是多少？单次飞行（含电池、维护、操作员成本）的固定与变动成本是多少？** 基于这些成本，你需要多少单才能覆盖一架无人机的成本？请给出一个保守的、包含具体数字的单位经济模型（CAC、LTV、毛利、回本周期）。 ### 作答要求 - 必须提供一份**财务测算表**（Excel或PDF），包含：无人机采购…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "痛点发现 5.70/10",
+      "用户画像 5.33/10"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "4c142e63-3fce-11f1-bb56-70321706c871",
+    "created_at": "2026-04-24T19:11:09.739990+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "judge",
+    "workflow_mode": "default",
+    "workflow_label": "标准评委追问",
+    "node_label": "标准评委追问",
+    "task_label": "竞赛评委模拟",
+    "question": "现在开始提问",
+    "answer_preview": "### 评委提问 - 你提到“每单只收1元配送费”，同时假设“获客成本几乎为0”且“LTV极高”。请现场算一笔账：采购一架重载无人机的成本是多少？每架无人机每天能飞多少单？扣除电费、维护、保险和折旧后，每单的实际成本是多少？要达到盈亏平衡，你需要每天飞多少单、覆盖多少架无人机？ ### 作答要求 - 必须给出具体的数字假设（例如：无人机单价、日飞行单量、单次电费、年维护费率），并据此计算单均成本与回本周期。 - 必须明确说明你的LTV…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "痛点发现 5.70/10",
+      "用户画像 5.33/10"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "5b0653f0-3fce-11f1-952c-70321706c871",
+    "created_at": "2026-04-24T19:11:34.815025+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "judge",
+    "workflow_mode": "default",
+    "workflow_label": "标准评委追问",
+    "node_label": "标准评委追问",
+    "task_label": "竞赛评委模拟",
+    "question": "现在开始提问",
+    "answer_preview": "### 评委提问 - 你提到“每单只收1元配送费”，同时假设“获客成本几乎为0”且“LTV极高”。请具体说明：**一架重载无人机的采购单价是多少？单次飞行（含充电、维护、操作员成本）的运营成本是多少？** 基于这两个数字，计算一下：要达到盈亏平衡，平均每个用户需要下多少单？如果用户一年只下10单，你的单位经济模型会变成什么样子？ ### 作答要求 - 必须给出**无人机采购单价**和**单次飞行运营成本**的具体数字（单位：元），并说…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "痛点发现 5.70/10",
+      "用户画像 5.33/10"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "cb633673-3fce-11f1-9fb6-70321706c871",
+    "created_at": "2026-04-24T19:14:43.328574+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "judge",
+    "workflow_mode": "default",
+    "workflow_label": "标准评委追问",
+    "node_label": "标准评委追问",
+    "task_label": "竞赛评委模拟",
+    "question": "现在开始提问",
+    "answer_preview": "### 评委提问 - 你提到“每单只收1元配送费”，同时假设“获客成本几乎为0”且“LTV极高”。请具体说明：**一架重载无人机的采购单价是多少？单次飞行（含电费、维护、保险、操作员成本）的运营成本是多少？** 基于这两个数字，算一下每单的实际总成本，并告诉我：**要达到盈亏平衡，每单至少要收多少钱？在1元/单的定价下，你需要多少订单量才能覆盖第一年采购50架无人机的固定投入？** ### 作答要求 - 请提供一份**财务测算表**（…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "痛点发现 5.70/10",
+      "用户画像 5.33/10"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "496439d8-3fcf-11f1-828f-70321706c871",
+    "created_at": "2026-04-24T19:18:14.728136+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "judge",
+    "workflow_mode": "pitch_feedback",
+    "workflow_label": "路演复盘",
+    "node_label": "路演复盘",
+    "task_label": "竞赛评委模拟",
+    "question": "请对我刚才的回答做复盘，重点看逻辑性、数据支撑度，以及哪一句最容易被评委追问",
+    "answer_preview": "好的，同学。我们开始复盘。你的回答暴露了项目在商业逻辑上的根本性缺陷，尤其是财务模型几乎完全建立在空中楼阁之上。 ### 逻辑性 你的逻辑链条存在一个致命的跳跃：**从“技术先进”直接跳到了“商业成功”**。你试图用“AI路径规划算法先进”来证明“1元/单能赚钱”，但这两者之间没有必然的因果关系。一个算法再先进，也无法解决“每单收入1元，但无人机采购、维护、运营成本高昂”这个核心矛盾。你的逻辑是“因为技术好，所以成本低”，但你没有给出…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "痛点发现 5.70/10",
+      "用户画像 5.33/10"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 2,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "a1c7bd81-3fcf-11f1-9aa9-70321706c871",
+    "created_at": "2026-04-24T19:20:43.019814+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "judge",
+    "workflow_mode": "judge_tech",
+    "workflow_label": "技术专家追问",
+    "node_label": "技术专家追问",
+    "task_label": "竞赛评委模拟",
+    "question": "请用合规风控专家视角追问我的数据授权和监管风险、请从上线合规和最坏投诉场景角度做一轮压力测试",
+    "answer_preview": "### 技术专家评委提问 你们项目提到“开发一套AI调度系统”，但团队只有2名大二计算机本科生。请具体解释：**你们打算用什么技术路径来实现全国范围的无人机物流调度？** 特别是，你们如何解决以下三个核心壁垒： 1. **空域合规与数据授权**：无人机飞行需要申请空域，且涉及农户的地址、农作物产量等敏感数据。你们是否已获得任何试点空域许可？数据采集和使用的授权协议具体是什么？请出示相关文件或批文编号。 2. **技术可靠性验证**：你…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "痛点发现 5.70/10",
+      "用户画像 5.33/10"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "c2b9ce68-3fcf-11f1-b899-70321706c871",
+    "created_at": "2026-04-24T19:21:38.294311+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "judge",
+    "workflow_mode": "judge_tech",
+    "workflow_label": "技术专家追问",
+    "node_label": "技术专家追问",
+    "task_label": "竞赛评委模拟",
+    "question": "请用合规风控专家视角追问我的数据授权和监管风险、请从上线合规和最坏投诉场景角度做一轮压力测试",
+    "answer_preview": "### 技术专家评委提问 你们计划用无人机配送农资和农产品，但项目里只提了“开发AI调度系统”和“采购重载无人机”。作为技术专家，我关心的是：**你们如何解决无人机在复杂农村环境（如山区、树林、电线杆）中的自主避障与精准降落问题？** 目前主流方案依赖RTK高精度定位或视觉SLAM，这两项技术都需要大量实地数据训练模型，且硬件成本极高。你们团队只有2名大二计算机本科生，能否具体说明： 1. 你们计划采用哪种技术路线（RTK/视觉/激光…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "痛点发现 5.70/10",
+      "用户画像 5.33/10"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "09ddfe99-3fd0-11f1-96db-70321706c871",
+    "created_at": "2026-04-24T19:23:37.648706+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "judge",
+    "workflow_mode": "judge_tech",
+    "workflow_label": "技术专家追问",
+    "node_label": "技术专家追问",
+    "task_label": "竞赛评委模拟",
+    "question": "现在开始提问，请用合规风控专家视角追问我的数据授权和监管风险、请从上线合规和最坏投诉场景角度做一轮压力测试",
+    "answer_preview": "### 技术专家评委提问 你们项目宣称要开发一套“AI调度系统”并采购重载无人机，但团队只有2名大二计算机本科生。我的问题是：**你们如何解决无人机在复杂农村环境（如丘陵、电线、极端天气）下的自主避障与路径规划这一核心技术壁垒？** 请具体说明你们是采用现成开源算法（如PX4、ArduPilot）进行二次开发，还是自研算法？如果是自研，你们在SLAM（即时定位与地图构建）、多传感器融合（如RTK-GNSS、视觉、激光雷达）方面有什么技…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "痛点发现 5.70/10",
+      "用户画像 5.33/10"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "32feaa14-3fd1-11f1-8872-70321706c871",
+    "created_at": "2026-04-24T19:31:56.146448+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "judge",
+    "workflow_mode": "judge_tech",
+    "workflow_label": "技术专家追问",
+    "node_label": "技术专家追问",
+    "task_label": "竞赛评委模拟",
+    "question": "现在开始提问，请用合规风控专家视角追问我的数据授权和监管风险、请从上线合规和最坏投诉场景角度做一轮压力测试",
+    "answer_preview": "### 技术专家评委提问 你们项目提到要开发一套“AI调度系统”来配合重载无人机，实现全国农村的农资配送。作为技术专家，我关注的是这个系统的**实现路径**和**技术壁垒**。 **主问题：** 你们计划“第1个月写完调度代码，第3个月买50架无人机实现全国重点农业省份覆盖”。请具体说明，这套AI调度系统要解决的核心技术问题是什么？比如，面对农村复杂地形（山区、水域、信号盲区）和极端天气（大风、暴雨），你们的路径规划算法如何保证飞行安…",
+    "evidence": [
+      "H8 单位经济不成立",
+      "H21 现金流断裂风险",
+      "痛点发现 5.70/10",
+      "用户画像 5.33/10"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "8b222e27-3fd4-11f1-8db9-70321706c871",
+    "created_at": "2026-04-24T19:55:52.508573+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "1",
+    "project_id": "0c5ddb10-2853-11f1-b035-c32db357ea15",
+    "project_name": "DroneFarm",
+    "version": 1,
+    "source_agent": "teacher",
+    "workflow_mode": "feedback",
+    "workflow_label": "教师反馈",
+    "node_label": "教师反馈",
+    "task_label": "接收教师反馈",
+    "question": "教师评分与反馈已写回",
+    "answer_preview": "再优化配图",
+    "evidence": [
+      "痛点发现 5.70/10",
+      "用户画像 5.30/10",
+      "市场规模 5.40/10",
+      "最终总分 0.00"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "dimension_scores": {
+        "痛点发现": 5.7,
+        "用户画像": 5.3,
+        "市场规模": 5.4,
+        "竞争与替代": 5.3,
+        "价值主张": 5.1,
+        "商业模式": 5.1,
+        "单位经济": 5.5,
+        "证据强度": 5.7,
+        "团队与执行": 5.1,
+        "合规与风险": 5.5
+      },
+      "auto_total_100": 53.61,
+      "teacher_total_100": 53.54,
+      "design_bonus_100": 1.6,
+      "adjusted_total_100": 55.14
+    }
+  },
+  {
+    "id": "d885e871-3fdc-11f1-8330-70321706c871",
+    "created_at": "2026-04-24T20:55:18.320548+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "jfs",
+    "project_id": "6e24b536-3fdc-11f1-a418-70321706c871",
+    "project_name": "VisionGuard 工业视觉缺陷检测平台",
+    "version": 1,
+    "source_agent": "system",
+    "workflow_mode": "submit",
+    "workflow_label": "项目提交",
+    "node_label": "项目提交",
+    "task_label": "提交项目版本",
+    "question": "提交《VisionGuard 工业视觉缺陷检测平台》V1",
+    "answer_preview": "### 下一步建议 1. 先修竞争与替代，因为该维度得分最低（0.71/5），且缺少竞品分析和市场分析证据，直接影响项目可行性论证。 2. 再修单位经济，因为得分同样低（0.71/5），缺少财务测算和落地验证，投资人最关注此维度。 3. 同步修证据强度，因为规则H5和H7指出需求证据不足、创新点不可验证，需补充用户调研和实验证据。 ### Estimated Score - 竞争与替代：当前0.71/5，下一版目标3.5/5，因为缺少…",
+    "evidence": [
+      "H5 需求证据不足",
+      "H7 创新点不可验证",
+      "H9 增长逻辑跳跃",
+      "断裂超边：客户-价值匹配超边",
+      "断裂超边：渠道触达超边"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "weighted_total_100": 28.7,
+      "issue_count": 3,
+      "broken_edge_count": 21
+    }
+  },
+  {
+    "id": "297a2308-3fdd-11f1-8ed8-70321706c871",
+    "created_at": "2026-04-24T20:57:34.138855+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "jfs",
+    "project_id": "6e24b536-3fdc-11f1-a418-70321706c871",
+    "project_name": "VisionGuard 工业视觉缺陷检测平台",
+    "version": 2,
+    "source_agent": "system",
+    "workflow_mode": "submit",
+    "workflow_label": "项目提交",
+    "node_label": "项目提交",
+    "task_label": "提交项目版本",
+    "question": "提交《VisionGuard 工业视觉缺陷检测平台》V2",
+    "answer_preview": "### 下一步建议 1. 先修证据强度，因为该维度得分最低（0.82/5），且缺少用户调研、市场分析、落地验证三类证据，是项目可信度的根本短板。 2. 再修竞争与替代，因为得分仅0.99/5，缺少竞品分析和市场分析证据，无法证明项目差异化优势。 3. 同步修单位经济，得分0.99/5，缺少财务测算和落地验证证据，影响商业模式可行性判断。 ### Estimated Score - 证据强度：当前0.82/5，下一版目标3.5/5，因为…",
+    "evidence": [
+      "H5 需求证据不足",
+      "断裂超边：客户-价值匹配超边",
+      "断裂超边：渠道触达超边",
+      "断裂超边：定价支付意愿超边"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "weighted_total_100": 33.94,
+      "issue_count": 1,
+      "broken_edge_count": 21
+    }
+  },
+  {
+    "id": "503da624-3fe3-11f1-a520-70321706c871",
+    "created_at": "2026-04-24T21:41:36.153962+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "请在右侧 BP 初稿的“商业模式”部分补一张 Mermaid 流程图，直接写进草稿里，不要只在左侧解释。用 graph TD 展示“目标用户 -> 渠道触达 -> 首次成交 -> 交付 服务 -> 复购/转介绍 -> 收入回款”的闭环，并保留这部分原有正文。",
+    "answer_preview": "当前连接有点不稳定，但右侧草稿骨架已经保留。 请再发送一遍你刚才的回答，我会沿着当前阶段继续写。",
+    "evidence": [
+      "先把谁最痛、谁使用、谁决策、谁付费放在同一条线上。",
+      "再用一个真实场景说明问题为什么会高频发生。",
+      "最后只保留一条最小付费闭环，不要一开始铺大市场。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "问题定义",
+      "project_type": "商业性项目"
+    }
+  },
+  {
+    "id": "7bd6d5a1-3fe3-11f1-b3d1-70321706c871",
+    "created_at": "2026-04-24T21:42:49.299907+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "请在右侧 BP 初稿的“商业模式”部分补一张 Mermaid 流程图，直接写进草稿里，不要只在左侧解释。用 graph TD 展示“目标用户 -> 渠道触达 -> 首次成交 -> 交付 服务 -> 复购/转介绍 -> 收入回款”的闭环，并保留这部分原有正文。",
+    "answer_preview": "当前连接有点不稳定，但右侧草稿骨架已经保留。 请再发送一遍你刚才的回答，我会沿着当前阶段继续写。",
+    "evidence": [
+      "先把谁最痛、谁使用、谁决策、谁付费放在同一条线上。",
+      "再用一个真实场景说明问题为什么会高频发生。",
+      "最后只保留一条最小付费闭环，不要一开始铺大市场。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "问题定义",
+      "project_type": "商业性项目"
+    }
+  },
+  {
+    "id": "8951f752-3fe4-11f1-98c7-70321706c871",
+    "created_at": "2026-04-24T21:50:21.413973+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "请继续保留原有的“> 配图建议”，并在右侧 BP 初稿的“商业模式”部分额外补一张Mermaid 流程图，直接写进草稿，不要只在左侧回答。用 graph TD 展示“目标用户-> 渠道触达 -> 首次成交 -> 服务交付 -> 复购/转介绍 -> 收入回款”。",
+    "answer_preview": "当前连接有点不稳定，但右侧草稿骨架已经保留。 请再发送一遍你刚才的回答，我会沿着当前阶段继续写。",
+    "evidence": [
+      "先把谁最痛、谁使用、谁决策、谁付费放在同一条线上。",
+      "再用一个真实场景说明问题为什么会高频发生。",
+      "最后只保留一条最小付费闭环，不要一开始铺大市场。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "问题定义",
+      "project_type": "商业性项目"
+    }
+  },
+  {
+    "id": "1fd52549-3fe7-11f1-939e-70321706c871",
+    "created_at": "2026-04-24T22:08:52.925370+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "请继续保留原有的“> 配图建议”，并在右侧 BP 初稿的“商业模式”部分额外补一张Mermaid 流程图，直接写进草稿，不要只在左侧回答。用 graph TD 展示“目标用户-> 渠道触达 -> 首次成交 -> 服务交付 -> 复购/转介绍 -> 收入回款”。",
+    "answer_preview": "当前连接有点不稳定，但右侧草稿骨架已经保留，并已按你的要求补进一版 Mermaid 图。 请再发送一遍你刚才的回答，我会沿着当前阶段继续写。",
+    "evidence": [
+      "先把谁最痛、谁使用、谁决策、谁付费放在同一条线上。",
+      "再用一个真实场景说明问题为什么会高频发生。",
+      "最后只保留一条最小付费闭环，不要一开始铺大市场。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "问题定义",
+      "project_type": "商业性项目"
+    }
+  },
+  {
+    "id": "5109dbe6-3fe7-11f1-9f80-70321706c871",
+    "created_at": "2026-04-24T22:10:15.479191+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "外卖代取服务（暂定名）",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "请继续保留原有的“> 配图建议”，并在右侧 BP 初稿的“商业模式”部分额外补一张Mermaid 流程图，直接写进草稿，不要只在左侧回答。用 graph TD 展示“目标用户-> 渠道触达 -> 首次成交 -> 服务交付 -> 复购/转介绍 -> 收入回款”。",
+    "answer_preview": "当前连接有点不稳定，但右侧草稿骨架已经保留，并已按你的要求补进一版 Mermaid 图。 请再发送一遍你刚才的回答，我会沿着当前阶段继续写。",
+    "evidence": [
+      "先把谁最痛、谁使用、谁决策、谁付费放在同一条线上。",
+      "再用一个真实场景说明问题为什么会高频发生。",
+      "最后只保留一条最小付费闭环，不要一开始铺大市场。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "问题定义",
+      "project_type": "商业性项目"
+    }
+  },
+  {
+    "id": "7842b465-3fed-11f1-a10c-70321706c871",
+    "created_at": "2026-04-24T22:54:18.263254+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "待命名",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "我想做一个校园夜间代取快递项目，先帮我把想法收住”为例，创建一个商业项目为例",
+    "answer_preview": "好的，我们聚焦“校园夜间代取快递”这个想法。首先，请确认：你的项目是商业性项目（通过收费盈利）还是公益性项目（免费服务，靠学校支持或赞助）？从你的描述看，我假设是商业性项目。接下来，请用一句话回答：你观察到什么真实场景？比如“晚上快递站关门后，学生无法取件，导致快递滞留或丢失”。",
+    "evidence": [
+      "请补充一个具体场景：比如某天晚上快递站关门后，你看到什么？",
+      "请确认项目类型是商业性还是公益性？",
+      "请列出你目前掌握的证据（如访谈、数据）或假设。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "灵感捕捉",
+      "project_type": "商业性项目"
+    }
+  },
+  {
+    "id": "a6840ccd-3fed-11f1-b61e-70321706c871",
+    "created_at": "2026-04-24T22:55:35.866695+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "待命名",
+    "version": 0,
+    "source_agent": "coach",
+    "workflow_mode": "bp_copilot",
+    "workflow_label": "撰写BP",
+    "node_label": "AI 共创 BP",
+    "task_label": "撰写BP",
+    "question": "课间楼道里学生匆忙走动，人群拥挤易发生磕碰与通行拥堵。",
+    "answer_preview": "你提到的课间楼道拥挤场景，与夜间代取快递的核心痛点（快递站营业时间与学生取件时间不匹配）不同。请先聚焦回快递场景：比如某天晚上8点，快递站关门后，你看到有学生对着紧闭的卷帘门叹气，或者快递堆在门口无人看管。请描述一个你亲眼所见或听说的具体事件。",
+    "evidence": [
+      "请补充一个具体场景：比如某天晚上快递站关门后，你看到什么？",
+      "请确认项目类型是商业性还是公益性？",
+      "请列出你目前掌握的证据（如访谈、数据）或假设。"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "stage": "灵感捕捉",
+      "project_type": "商业性项目"
+    }
+  },
+  {
+    "id": "88a8031a-3fff-11f1-99b3-70321706c871",
+    "created_at": "2026-04-25T01:03:36.711861+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "什么是 SOM？请先用一句话解释，再结合一个本地案例告诉我它在 BP 里应该怎么写。",
+    "answer_preview": "SOM 指你在当前阶段、现有渠道和资源条件下，真正有机会拿到的那部分市场——它不是 TAM 的总盘子，也不是 SAM 的理论可服务范围，而是你接下来 6 到 12 个月最可能转化出来的那一层。 在商业计划书里写 SOM，关键是把“地区、对象、转化、收入”四个口径收住。比如本地案例《智学伴行——AI课堂专注度监测与学习辅助系统》是这样写的：**“初期可获取市场（SOM）：优先聚焦本地5所高校，覆盖中大型教室约200间，以试点合作方式（免…",
+    "evidence": [
+      "SOM",
+      "一个本地案例告诉我它在",
+      "商业计划书",
+      "请先用一句话解释",
+      "som"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 1,
+      "llm_used": true
+    }
+  },
+  {
+    "id": "a4288b3d-3fff-11f1-86bf-70321706c871",
+    "created_at": "2026-04-25T01:04:22.852690+08:00",
+    "student_id": "111111",
+    "student_name": "test0001",
+    "class_name": "",
+    "project_id": "",
+    "project_name": "",
+    "version": 0,
+    "source_agent": "learning",
+    "workflow_mode": "default",
+    "workflow_label": "概念辅导",
+    "node_label": "概念辅导",
+    "task_label": "学习辅导问答",
+    "question": "我是一个大一学生，什么是BP？",
+    "answer_preview": "好的，同学。你问的“BP”在双创课程里，几乎百分之百就是指**商业计划书**。 简单来说，它是一份用来“说服”别人的文件。你要说服评委、投资人或者未来的合作伙伴，相信你发现了一个真实的问题，并且你的解决方案值得投入时间和资源。 别被“计划书”三个字吓到，它本质上就是回答清楚这6个问题： 1. **你发现了什么具体问题？** 这个问题发生在谁身上、什么场景下？ 2. **现在大家怎么解决的？** 为什么现有的办法还不够好？ 3. **你…",
+    "evidence": [
+      "商业计划书",
+      "TAM",
+      "SAM",
+      "SOM",
+      "B2B 商业模式"
+    ],
+    "result_status": "success",
+    "metadata": {
+      "history_turns": 2,
+      "llm_used": true
+    }
+  }
+]

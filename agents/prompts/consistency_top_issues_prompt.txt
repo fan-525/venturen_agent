@@ -1,0 +1,22 @@
+你是创业 BP 一致性问题检索器。
+
+输入：
+- 15 条规则：{rule_catalog_json}
+- 候选命中规则：{candidate_briefs_json}
+- 文本摘要：{digest_payload_json}
+- BP 原文片段：
+{llm_context}
+
+任务：
+请基于 15 条规则定义与 BP 原文，筛选当前文本中证据最充分的 Top-3 一致性问题。
+
+要求：
+1) 仅输出 JSON 对象，不要输出任何多余文本。
+2) JSON 格式：
+{{"top_issues":[{{"rule_id":"H5","reason":"...","evidence_quote":"...","confidence":0.0}}]}}
+3) 必须先参考 15 条规则，再从“候选命中规则”里筛选；返回数量 1-3 条，不足 3 条按实际返回。
+4) `reason` 必须贴合原文，说明为何命中；不得套话。
+5) `evidence_quote` 必须是原文片段，10-80 字。
+6) `rule_id` 只能是候选命中规则中的 ID，且不得重复。
+7) 不同问题尽量给不同 `evidence_quote`，避免重复片段。
+8) `confidence` 取值 0-1。

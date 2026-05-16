@@ -1,0 +1,101 @@
+[
+  {
+    "source_type": "StudentProfile",
+    "source": "dy（123）",
+    "target_type": "Classroom",
+    "target": "jfs",
+    "relation_type": "BELONGS_TO",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "source_type": "StudentProfile",
+    "source": "wyf（111100）",
+    "target_type": "Classroom",
+    "target": "m",
+    "relation_type": "BELONGS_TO",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "source_type": "StudentProfile",
+    "source": "wyf（11011011）",
+    "target_type": "Classroom",
+    "target": "m",
+    "relation_type": "BELONGS_TO",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "source_type": "StudentProfile",
+    "source": "wyf（110011001）",
+    "target_type": "Classroom",
+    "target": "jfs",
+    "relation_type": "BELONGS_TO",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "source_type": "StudentProfile",
+    "source": "test0001（111111）",
+    "target_type": "Classroom",
+    "target": "jfs",
+    "relation_type": "BELONGS_TO",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "source_type": "StudentProfile",
+    "source": "123（123123）",
+    "target_type": "Classroom",
+    "target": "123",
+    "relation_type": "BELONGS_TO",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "source_type": "StudentProfile",
+    "source": "Lalala（3242）",
+    "target_type": "Classroom",
+    "target": "jfs",
+    "relation_type": "BELONGS_TO",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "source_type": "StudentProfile",
+    "source": "test0001",
+    "target_type": "Classroom",
+    "target": "test0001",
+    "relation_type": "BELONGS_TO",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "source_type": "StudentProfile",
+    "source": "张三（20260001）",
+    "target_type": "Classroom",
+    "target": "创业1班",
+    "relation_type": "BELONGS_TO",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "source_type": "StudentProfile",
+    "source": "test0001（111111）",
+    "target_type": "Classroom",
+    "target": "1",
+    "relation_type": "BELONGS_TO",
+    "mapping_origin": "submission_runtime",
+    "source_file": "submissions.json"
+  },
+  {
+    "source_type": "StudentProfile",
+    "source": "wyf（110011001）",
+    "target_type": "Classroom",
+    "target": "w",
+    "relation_type": "BELONGS_TO",
+    "mapping_origin": "submission_runtime",
+    "source_file": "submissions.json"
+  }
+]

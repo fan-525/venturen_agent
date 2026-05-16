@@ -1,0 +1,533 @@
+[
+  {
+    "source_type": "Rule",
+    "source": "目标客户与价值主张不匹配",
+    "target_type": "RubricDimension",
+    "target": "价值主张",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "目标客户与价值主张不匹配",
+    "target_type": "RubricDimension",
+    "target": "商业模式",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "目标客户与价值主张不匹配",
+    "target_type": "RubricDimension",
+    "target": "用户画像",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "获客渠道无法触达目标用户",
+    "target_type": "RubricDimension",
+    "target": "用户画像",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "获客渠道无法触达目标用户",
+    "target_type": "RubricDimension",
+    "target": "商业模式",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "获客渠道无法触达目标用户",
+    "target_type": "RubricDimension",
+    "target": "团队与执行",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "定价策略缺乏支付意愿与价格测试支撑",
+    "target_type": "RubricDimension",
+    "target": "商业模式",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "定价策略缺乏支付意愿与价格测试支撑",
+    "target_type": "RubricDimension",
+    "target": "单位经济",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "未区分整体市场与可触达市场",
+    "target_type": "RubricDimension",
+    "target": "市场规模",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "仅有主观判断，无行为数据和痛点强度统计",
+    "target_type": "RubricDimension",
+    "target": "痛点发现",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "仅有主观判断，无行为数据和痛点强度统计",
+    "target_type": "RubricDimension",
+    "target": "用户画像",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "仅有主观判断，无行为数据和痛点强度统计",
+    "target_type": "RubricDimension",
+    "target": "证据强度",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "竞品不满足同价位/同场景/同用户",
+    "target_type": "RubricDimension",
+    "target": "竞争与替代",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "竞品不满足同价位/同场景/同用户",
+    "target_type": "RubricDimension",
+    "target": "价值主张",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "仅描述技术领先，缺少量化指标与验证方法",
+    "target_type": "RubricDimension",
+    "target": "价值主张",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "仅描述技术领先，缺少量化指标与验证方法",
+    "target_type": "RubricDimension",
+    "target": "证据强度",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "LTV低于CAC且缺少降本方案",
+    "target_type": "RubricDimension",
+    "target": "单位经济",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "LTV低于CAC且缺少降本方案",
+    "target_type": "RubricDimension",
+    "target": "商业模式",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "快速增长目标缺少阶段漏斗设计",
+    "target_type": "RubricDimension",
+    "target": "商业模式",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "快速增长目标缺少阶段漏斗设计",
+    "target_type": "RubricDimension",
+    "target": "团队与执行",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "时间计划激进且无资源/责任人绑定",
+    "target_type": "RubricDimension",
+    "target": "团队与执行",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "涉及敏感数据但无合规策略",
+    "target_type": "RubricDimension",
+    "target": "合规与风险",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "高复杂技术方案但团队无对应能力",
+    "target_type": "RubricDimension",
+    "target": "团队与执行",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "高复杂技术方案但团队无对应能力",
+    "target_type": "RubricDimension",
+    "target": "价值主张",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "有实验声明但缺样本量和对照组",
+    "target_type": "RubricDimension",
+    "target": "证据强度",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "只讲问题和方案，未形成商业闭环",
+    "target_type": "RubricDimension",
+    "target": "价值主张",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "只讲问题和方案，未形成商业闭环",
+    "target_type": "RubricDimension",
+    "target": "商业模式",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "评分维度缺少可追溯证据链",
+    "target_type": "RubricDimension",
+    "target": "证据强度",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "团队成员职责重叠或缺失",
+    "target_type": "RubricDimension",
+    "target": "团队与执行",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "缺少关键财务指标测算",
+    "target_type": "RubricDimension",
+    "target": "单位经济",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "缺少关键财务指标测算",
+    "target_type": "RubricDimension",
+    "target": "商业模式",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "目标用户定义过于宽泛",
+    "target_type": "RubricDimension",
+    "target": "用户画像",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "无明确的竞争护城河",
+    "target_type": "RubricDimension",
+    "target": "竞争与替代",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "无明确的竞争护城河",
+    "target_type": "RubricDimension",
+    "target": "价值主张",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "收入来源过于单一，风险集中",
+    "target_type": "RubricDimension",
+    "target": "商业模式",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "收入来源过于单一，风险集中",
+    "target_type": "RubricDimension",
+    "target": "单位经济",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "未规划现金流，回款周期与支出不匹配",
+    "target_type": "RubricDimension",
+    "target": "单位经济",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "未规划现金流，回款周期与支出不匹配",
+    "target_type": "RubricDimension",
+    "target": "合规与风险",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "核心供应商单一，无备选方案",
+    "target_type": "RubricDimension",
+    "target": "团队与执行",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "核心供应商单一，无备选方案",
+    "target_type": "RubricDimension",
+    "target": "合规与风险",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "仅依赖单一获客渠道，无渠道多元化策略",
+    "target_type": "RubricDimension",
+    "target": "商业模式",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "仅依赖单一获客渠道，无渠道多元化策略",
+    "target_type": "RubricDimension",
+    "target": "用户画像",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "产品优化决策缺乏用户反馈或数据验证",
+    "target_type": "RubricDimension",
+    "target": "证据强度",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "产品优化决策缺乏用户反馈或数据验证",
+    "target_type": "RubricDimension",
+    "target": "团队与执行",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "无客户服务机制或售后支持方案",
+    "target_type": "RubricDimension",
+    "target": "商业模式",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "无客户服务机制或售后支持方案",
+    "target_type": "RubricDimension",
+    "target": "团队与执行",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "服务对象界定模糊",
+    "target_type": "RubricDimension",
+    "target": "用户画像",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "服务对象界定模糊",
+    "target_type": "RubricDimension",
+    "target": "痛点发现",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "服务对象界定模糊",
+    "target_type": "RubricDimension",
+    "target": "价值主张",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "服务机制不闭环",
+    "target_type": "RubricDimension",
+    "target": "商业模式",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "服务机制不闭环",
+    "target_type": "RubricDimension",
+    "target": "团队与执行",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "资源筹措无着落",
+    "target_type": "RubricDimension",
+    "target": "单位经济",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "资源筹措无着落",
+    "target_type": "RubricDimension",
+    "target": "团队与执行",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "资源筹措无着落",
+    "target_type": "RubricDimension",
+    "target": "合规与风险",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "社会价值指标缺失",
+    "target_type": "RubricDimension",
+    "target": "证据强度",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "社会价值指标缺失",
+    "target_type": "RubricDimension",
+    "target": "价值主张",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "可持续机制不足",
+    "target_type": "RubricDimension",
+    "target": "商业模式",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "可持续机制不足",
+    "target_type": "RubricDimension",
+    "target": "单位经济",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  },
+  {
+    "source_type": "Rule",
+    "source": "可持续机制不足",
+    "target_type": "RubricDimension",
+    "target": "团队与执行",
+    "relation_type": "IMPACTS_DIMENSION",
+    "mapping_origin": "rubric_config",
+    "source_file": "./data/rubric/rubric.json"
+  }
+]

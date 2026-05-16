@@ -1,0 +1,145 @@
+[
+  {
+    "name": "dy（123）",
+    "user_id": "123",
+    "user_name": "dy",
+    "student_id": "123",
+    "class_name": "jfs",
+    "track": "所有赛道",
+    "summary": "学生用户：dy",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "wyf（111100）",
+    "user_id": "111100",
+    "user_name": "wyf",
+    "student_id": "111100",
+    "class_name": "m",
+    "track": "所有赛道",
+    "summary": "学生用户：wyf",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "wyf（11011011）",
+    "user_id": "11011011",
+    "user_name": "wyf",
+    "student_id": "11011011",
+    "class_name": "m",
+    "track": "所有赛道",
+    "summary": "学生用户：wyf",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "wyf（110011001）",
+    "user_id": "110011001",
+    "user_name": "wyf",
+    "student_id": "110011001",
+    "class_name": "jfs",
+    "track": "所有赛道",
+    "summary": "学生用户：wyf",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "test0001（111111）",
+    "user_id": "111111",
+    "user_name": "test0001",
+    "student_id": "111111",
+    "class_name": "jfs",
+    "track": "所有赛道",
+    "summary": "学生用户：test0001",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "123（123123）",
+    "user_id": "123123",
+    "user_name": "123",
+    "student_id": "123123",
+    "class_name": "123",
+    "track": "所有赛道",
+    "summary": "学生用户：123",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "Lalala（3242）",
+    "user_id": "3242",
+    "user_name": "Lalala",
+    "student_id": "3242",
+    "class_name": "jfs",
+    "track": "所有赛道",
+    "summary": "学生用户：Lalala",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "test0001",
+    "user_id": "test0001",
+    "user_name": "test0001",
+    "student_id": "test0001",
+    "class_name": "test0001",
+    "track": "所有赛道",
+    "summary": "学生用户：test0001",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "????（se06fc71d）",
+    "user_id": "se06fc71d",
+    "user_name": "????",
+    "student_id": "se06fc71d",
+    "class_name": "",
+    "track": "所有赛道",
+    "summary": "学生用户：????",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "????（sdebug1）",
+    "user_id": "sdebug1",
+    "user_name": "????",
+    "student_id": "sdebug1",
+    "class_name": "",
+    "track": "所有赛道",
+    "summary": "学生用户：????",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "????（s58c4d78e）",
+    "user_id": "s58c4d78e",
+    "user_name": "????",
+    "student_id": "s58c4d78e",
+    "class_name": "",
+    "track": "所有赛道",
+    "summary": "学生用户：????",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "student_test（s7c092a71）",
+    "user_id": "s7c092a71",
+    "user_name": "student_test",
+    "student_id": "s7c092a71",
+    "class_name": "",
+    "track": "所有赛道",
+    "summary": "学生用户：student_test",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "张三（20260001）",
+    "user_id": "20260001",
+    "user_name": "张三",
+    "student_id": "20260001",
+    "class_name": "创业1班",
+    "track": "所有赛道",
+    "summary": "学生用户：张三",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  }
+]

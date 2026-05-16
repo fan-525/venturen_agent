@@ -1,0 +1,115 @@
+{
+  "strategies": [],
+  "preset_strategies": [
+    {
+      "strategy_id": "preset_001",
+      "name": "强化市场调研",
+      "description": "针对缺乏市场数据的项目，引导学生进行深入的市场调研",
+      "trigger_conditions": {
+        "rule_ids": ["D001", "D002"],
+        "keywords": ["市场", "用户", "竞品"],
+        "score_threshold": 60
+      },
+      "strategy_parameters": {
+        "focus_area": "market_research",
+        "required_evidence": ["用户访谈", "竞品分析", "市场数据"],
+        "guidance_level": "moderate"
+      },
+      "category": "research",
+      "difficulty": "medium",
+      "expected_outcome": "收集至少3个用户访谈数据",
+      "created_by": "system",
+      "is_preset": true,
+      "created_at": "2026-01-01T00:00:00+08:00",
+      "updated_at": "2026-01-01T00:00:00+08:00"
+    },
+    {
+      "strategy_id": "preset_002",
+      "name": "商业模式优化",
+      "description": "针对商业模式不清晰的项目，引导优化盈利模式和成本结构",
+      "trigger_conditions": {
+        "rule_ids": ["D003", "D004"],
+        "keywords": ["盈利", "成本", "商业模式"],
+        "score_threshold": 50
+      },
+      "strategy_parameters": {
+        "focus_area": "business_model",
+        "required_evidence": ["盈利模式", "成本分析", "单位经济"],
+        "guidance_level": "intensive"
+      },
+      "category": "business",
+      "difficulty": "high",
+      "expected_outcome": "完成完整的商业模式画布",
+      "created_by": "system",
+      "is_preset": true,
+      "created_at": "2026-01-01T00:00:00+08:00",
+      "updated_at": "2026-01-01T00:00:00+08:00"
+    },
+    {
+      "strategy_id": "preset_003",
+      "name": "技术路径规划",
+      "description": "针对技术实现不明确的项目，引导制定清晰的技术路线",
+      "trigger_conditions": {
+        "rule_ids": ["D005", "D006"],
+        "keywords": ["技术", "实现", "开发"],
+        "score_threshold": 55
+      },
+      "strategy_parameters": {
+        "focus_area": "technology",
+        "required_evidence": ["技术架构", "开发计划", "技术难点"],
+        "guidance_level": "moderate"
+      },
+      "category": "technology",
+      "difficulty": "medium",
+      "expected_outcome": "输出技术架构图和开发里程碑",
+      "created_by": "system",
+      "is_preset": true,
+      "created_at": "2026-01-01T00:00:00+08:00",
+      "updated_at": "2026-01-01T00:00:00+08:00"
+    },
+    {
+      "strategy_id": "preset_004",
+      "name": "团队协作优化",
+      "description": "针对团队协作效率低的项目，提供团队管理建议",
+      "trigger_conditions": {
+        "rule_ids": [],
+        "keywords": ["团队", "分工", "协作"],
+        "score_threshold": 65
+      },
+      "strategy_parameters": {
+        "focus_area": "team",
+        "required_evidence": ["团队分工", "沟通机制", "协作工具"],
+        "guidance_level": "light"
+      },
+      "category": "team",
+      "difficulty": "low",
+      "expected_outcome": "建立明确的团队分工和沟通机制",
+      "created_by": "system",
+      "is_preset": true,
+      "created_at": "2026-01-01T00:00:00+08:00",
+      "updated_at": "2026-01-01T00:00:00+08:00"
+    },
+    {
+      "strategy_id": "preset_005",
+      "name": "财务模型构建",
+      "description": "针对财务规划不完善的项目，引导构建详细的财务模型",
+      "trigger_conditions": {
+        "rule_ids": ["D007", "D008"],
+        "keywords": ["财务", "资金", "融资"],
+        "score_threshold": 50
+      },
+      "strategy_parameters": {
+        "focus_area": "finance",
+        "required_evidence": ["财务预测", "现金流", "融资计划"],
+        "guidance_level": "intensive"
+      },
+      "category": "finance",
+      "difficulty": "high",
+      "expected_outcome": "完成3年财务预测和现金流分析",
+      "created_by": "system",
+      "is_preset": true,
+      "created_at": "2026-01-01T00:00:00+08:00",
+      "updated_at": "2026-01-01T00:00:00+08:00"
+    }
+  ]
+}

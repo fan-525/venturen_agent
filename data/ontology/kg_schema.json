@@ -1,0 +1,20 @@
+{
+  "node_types": {
+    "Concept": ["PMF", "TAM", "SAM", "SOM", "Value Proposition", "Moat", "Pricing", "Channel"],
+    "Method": ["Lean Canvas", "JTBD", "AARRR", "SWOT", "User Interview"],
+    "Task": ["User Interview", "Survey", "Competitor Analysis", "MVP Design"],
+    "Artifact": ["Business Plan", "Pitch Deck", "Market Report"],
+    "Metric": ["CAC", "LTV", "Conversion Rate", "Retention"],
+    "Case": ["Awarded Project", "Failed Project"],
+    "RubricItem": ["Problem Definition", "User Evidence", "Solution Feasibility"],
+    "Mistake": ["No Competitors", "Vague Customer", "Unverifiable Innovation"],
+    "Evidence": ["Interview Data", "Survey Result", "Competitor Table"],
+    "Project": [],
+    "UserProfile": []
+  },
+  "relation_types": [
+    "PREREQ", "USES", "PRODUCES", "MEASURED_BY",
+    "EVIDENCED_BY", "EVALUATED_BY", "COMMON_MISTAKE",
+    "FIX_STRATEGY", "EXEMPLIFIED_BY"
+  ]
+}

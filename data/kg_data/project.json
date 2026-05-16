@@ -1,0 +1,482 @@
+[
+  {
+    "name": "雁字成行数字表演全流程平台",
+    "evidence": "项目核心落地成果，为国内数字表演全流程平台唯一服务商",
+    "track": "科技类",
+    "source_file": "挑战杯 / 雁字成行.pdf"
+  },
+  {
+    "name": "京工智演数字表演产业化项目",
+    "evidence": "项目核心落地成果，为国内数字表演全流程解决方案领航者",
+    "track": "科技类",
+    "source_file": "挑战杯 / 京工智演.pdf"
+  },
+  {
+    "name": "云游灵境云交互空间项目",
+    "evidence": "项目核心落地成果，云交互空间实时生成技术引领者，打造全行业数字孪生生态",
+    "track": "数字技术",
+    "source_file": "挑战杯 / 云游灵境.pdf"
+  },
+  {
+    "name": "数艺星空数字文博展陈解决方案",
+    "evidence": "项目核心方案，仅完成初步设计无实际落地",
+    "track": "文化创意",
+    "source_file": "挑战杯 / 数艺星空.pdf"
+  },
+  {
+    "name": "智享文博非遗数字交互平台",
+    "evidence": "项目核心落地成果，完成技术研发和初步线上推广",
+    "track": "文化创意",
+    "source_file": "挑战杯 / 智享文博.pdf"
+  },
+  {
+    "name": "云展视界 - 线上会展数字交互平台项目",
+    "evidence": "项目核心落地成果，已实现技术验证和市场初步拓展",
+    "track": "文化创意",
+    "source_file": "挑战杯 / 云展视界.pdf"
+  },
+  {
+    "name": "文创数衍 - 文化 IP 数字衍生品平台",
+    "evidence": "项目核心方案，仅完成初步设计无实际落地",
+    "track": "文化文旅",
+    "source_file": "挑战杯/文创数衍/business_plan.txt",
+    "stage": "local_corpus",
+    "owner": "挑战杯",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "乡旅智导 - 乡村文旅数字导览平台",
+    "evidence": "项目核心方案，完成功能设计和初步市场对接",
+    "track": "农业/乡村振兴",
+    "source_file": "挑战杯/乡旅智导/business_plan.txt",
+    "stage": "local_corpus",
+    "owner": "挑战杯",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "精微智控——面向智能精密制造的电子动态闭环调控系统",
+    "evidence": "项目核心落地成果，面向国家制造强国战略需求",
+    "track": "工业制造",
+    "source_file": "精微智控.pdf"
+  },
+  {
+    "name": "银构芯生项目",
+    "evidence": "项目核心落地成果，3D异质集成高可靠封装互连材料技术",
+    "track": "工业制造",
+    "source_file": "挑战杯 / 银构芯生.pdf"
+  },
+  {
+    "name": "灵枢微创项目",
+    "evidence": "项目核心落地成果",
+    "track": "科技类",
+    "source_file": "挑战杯 / 灵枢微创.pdf"
+  },
+  {
+    "name": "医联农村，e路助农项目",
+    "evidence": "项目核心落地成果，全国规模调研+政策推动+试点应用",
+    "track": "农业/乡村振兴",
+    "source_file": "挑战杯/医联农村.pdf"
+  },
+  {
+    "name": "千钧问鼎项目",
+    "evidence": "项目核心落地成果，尖端超高功率激光器自主化研制项目",
+    "track": "工业制造",
+    "source_file": "挑战杯/千钧问鼎.pdf"
+  },
+  {
+    "name": "禾光智能激光除草机器人项目",
+    "evidence": "项目核心落地成果",
+    "track": "农业/乡村振兴",
+    "source_file": "禾光智能.pdf"
+  },
+  {
+    "name": "数湖启智数据湖智算项目",
+    "evidence": "项目核心落地成果",
+    "track": "数字技术",
+    "source_file": "数湖启智.pdf"
+  },
+  {
+    "name": "乡味直供·本地农产品助销工坊",
+    "track": "社区服务",
+    "stage": "local_corpus",
+    "owner": "互联网+",
+    "source_file": "互联网+/乡味直供·本地农产品助销工坊/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "匠造非遗·本地文创赋能工坊",
+    "track": "文化文旅",
+    "stage": "local_corpus",
+    "owner": "互联网+",
+    "source_file": "互联网+/匠造非遗·本地文创赋能工坊/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "宠伴家护",
+    "track": "社区服务",
+    "stage": "local_corpus",
+    "owner": "互联网+",
+    "source_file": "互联网+/宠伴家护/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "智慧校园二手书循环流转平台",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "互联网+",
+    "source_file": "互联网+/智慧校园二手书循环流转平台/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "智配兼职·本地灵活用工智能匹配平台",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "互联网+",
+    "source_file": "互联网+/智配兼职·本地灵活用工智能匹配平台/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "校园智能勤工俭学匹配平台",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "互联网+",
+    "source_file": "互联网+/校园智能勤工俭学匹配平台/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "校园智能取件与快递代寄平台",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "互联网+",
+    "source_file": "互联网+/校园智能取件与快递代寄平台/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "邻享便民·本地社区生活服务聚合平台",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "互联网+",
+    "source_file": "互联网+/邻享便民·本地社区生活服务聚合平台/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "青禾成长",
+    "track": "社区服务",
+    "stage": "local_corpus",
+    "owner": "互联网+",
+    "source_file": "互联网+/青禾成长/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "颐乐邻伴",
+    "track": "社区服务",
+    "stage": "local_corpus",
+    "owner": "互联网+",
+    "source_file": "互联网+/颐乐邻伴/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "宠伴便民",
+    "track": "社区服务",
+    "stage": "local_corpus",
+    "owner": "创新创业",
+    "source_file": "创新创业/宠伴便民/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "校园夜间取件助手",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "创新创业",
+    "source_file": "创新创业/校园夜间取件助手/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "绿居家政",
+    "track": "社区服务",
+    "stage": "local_corpus",
+    "owner": "创新创业",
+    "source_file": "创新创业/绿居家政/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "非遗手承",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "创新创业",
+    "source_file": "创新创业/非遗手承/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "鲜邻直达",
+    "track": "社区服务",
+    "stage": "local_corpus",
+    "owner": "创新创业",
+    "source_file": "创新创业/鲜邻直达/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "云展视界 - 线上会展数字交互平台",
+    "track": "文化文旅",
+    "stage": "local_corpus",
+    "owner": "挑战杯",
+    "source_file": "挑战杯/云展视界/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "云游灵境 - 云交互空间实时生成技术引领者",
+    "track": "文化文旅",
+    "stage": "local_corpus",
+    "owner": "挑战杯",
+    "source_file": "挑战杯/云游灵境/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "京工智演 —— 数字表演产业化的领航者",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "挑战杯",
+    "source_file": "挑战杯/京工智演/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "数艺星空 - 数字文博展陈智能解决方案",
+    "track": "文化文旅",
+    "stage": "local_corpus",
+    "owner": "挑战杯",
+    "source_file": "挑战杯/数艺星空/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "智享文博 - 非遗数字交互平台",
+    "track": "文化文旅",
+    "stage": "local_corpus",
+    "owner": "挑战杯",
+    "source_file": "挑战杯/智享文博/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "雁字成行：国内数字表演全流程平台",
+    "track": "文化文旅",
+    "stage": "local_corpus",
+    "owner": "挑战杯",
+    "source_file": "挑战杯/雁字成行/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "健复安邦——基层医用康复辅助监测系统",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "世纪杯",
+    "source_file": "世纪杯/健复安邦——基层医用康复辅助监测系统/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "安汇科测——AI水质智能监测与预警系统",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "世纪杯",
+    "source_file": "世纪杯/安汇科测——AI水质智能监测与预警系统/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "康泰恒测——基层医用体征智能监测系统",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "世纪杯",
+    "source_file": "世纪杯/康泰恒测——基层医用体征智能监测系统/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "慧诊启维——AI工业设备故障预警与运维系统",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "世纪杯",
+    "source_file": "世纪杯/慧诊启维——AI工业设备故障预警与运维系统/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "智修易携——智能社区维修辅助系统",
+    "track": "社区服务",
+    "stage": "local_corpus",
+    "owner": "世纪杯",
+    "source_file": "世纪杯/智修易携——智能社区维修辅助系统/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "智逃安护——智能校园应急逃生辅助系统",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "世纪杯",
+    "source_file": "世纪杯/智逃安护——智能校园应急逃生辅助系统/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "汇联优控——工业设备智能运维监测系统",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "世纪杯",
+    "source_file": "世纪杯/汇联优控——工业设备智能运维监测系统/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "安享伴老——中老年本地便民服务计划",
+    "track": "社区服务",
+    "stage": "local_corpus",
+    "owner": "创新创业",
+    "source_file": "创新创业/安享伴老——中老年本地便民服务计划/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "物焕新生",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "创新创业",
+    "source_file": "创新创业/物焕新生/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "青禾启智——青少年课后成长赋能计划",
+    "track": "社区服务",
+    "stage": "local_corpus",
+    "owner": "创新创业",
+    "source_file": "创新创业/青禾启智——青少年课后成长赋能计划/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "智学伴行——AI课堂专注度监测与学习辅助系统",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "世纪杯",
+    "source_file": "世纪杯/智学伴行——AI课堂专注度监测与学习辅助系统/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "校园技能交换平台",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "互联网+",
+    "source_file": "互联网+/校园技能交换平台/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "社区时间银行互助养老平台",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "互联网+",
+    "source_file": "互联网+/社区时间银行互助养老平台/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "校园共享厨房平台",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "创新创业",
+    "source_file": "创新创业/校园共享厨房平台/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "康行无忧——社区居家养老服务数字化管理平台",
+    "track": "社区服务",
+    "stage": "local_corpus",
+    "owner": "世纪杯",
+    "source_file": "世纪杯/康行无忧——社区居家养老服务数字化管理平台/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "智教优评——AI课堂教学质量智能评估系统",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "世纪杯",
+    "source_file": "世纪杯/智教优评——AI课堂教学质量智能评估系统/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "智汇农测——低成本农业环境智能监测终端",
+    "track": "农业/乡村振兴",
+    "stage": "local_corpus",
+    "owner": "世纪杯",
+    "source_file": "世纪杯/智汇农测——低成本农业环境智能监测终端/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "乡鲜直达——本地农产品社区团购平台",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "互联网+",
+    "source_file": "互联网+/乡鲜直达——本地农产品社区团购平台/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "智慧宿管——校园宿舍安全与能耗智能监测平台",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "互联网+",
+    "source_file": "互联网+/智慧宿管——校园宿舍安全与能耗智能监测平台/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "校园二手教材智能匹配与流转平台",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "互联网+",
+    "source_file": "互联网+/校园二手教材智能匹配与流转平台/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "悦读伴学——大学生经典共读与思辨社区",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "创新创业",
+    "source_file": "创新创业/悦读伴学——大学生经典共读与思辨社区/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "慧食优配——校园智能餐饮推荐与营养管理平台",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "创新创业",
+    "source_file": "创新创业/慧食优配——校园智能餐饮推荐与营养管理平台/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "益修匠心——社区家电便民维修服务站",
+    "track": "社区服务",
+    "stage": "local_corpus",
+    "owner": "创新创业",
+    "source_file": "创新创业/益修匠心——社区家电便民维修服务站/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "芳华工坊——大学生手作文创与非遗体验空间",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "创新创业",
+    "source_file": "创新创业/芳华工坊——大学生手作文创与非遗体验空间/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "乡村智播——AI农产品直播带货辅助系统",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "挑战杯",
+    "source_file": "挑战杯/乡村智播——AI农产品直播带货辅助系统/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "慧心护航——AI校园心理健康预警与辅导辅助系统",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "挑战杯",
+    "source_file": "挑战杯/慧心护航——AI校园心理健康预警与辅导辅助系统/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  },
+  {
+    "name": "青韵智绘——AI辅助非遗纹样生成与文创设计平台",
+    "track": "校园服务",
+    "stage": "local_corpus",
+    "owner": "挑战杯",
+    "source_file": "挑战杯/青韵智绘——AI辅助非遗纹样生成与文创设计平台/business_plan.txt",
+    "mapping_origin": "organized_local_text"
+  }
+]

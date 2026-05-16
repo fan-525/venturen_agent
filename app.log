@@ -1,0 +1,55 @@
+nohup: ignoring input
+INFO:     Started server process [2311149]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8110 (Press CTRL+C to quit)
+INFO:     36.110.14.243:5321 - "GET / HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5321 - "GET /teacher-workbench HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5321 - "GET / HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5321 - "GET /student-workbench HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5324 - "POST /public/validate_user HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5325 - "POST /public/validate_user HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5325 - "POST /public/validate_user HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5326 - "POST /public/validate_user HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5326 - "POST /public/validate_user HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5326 - "POST /public/validate_user HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5326 - "GET / HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5326 - "GET /admin/portal HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5979 - "GET /admin/users?actor_role=admin HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5979 - "GET /admin/portal/app?actor_role=admin&admin_user_id=admin01&admin_name=%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86%E5%91%98 HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5979 - "GET /admin/dashboard?actor_role=admin HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5979 - "GET /admin/users?actor_role=admin HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5979 - "GET /system/llm_status?probe=false HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5982 - "GET /admin/portal HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5982 - "GET / HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5982 - "GET /student-workbench HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5985 - "POST /public/validate_user HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5985 - "GET /student-workbench/app?student_name=test0001&student_id=111111 HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5985 - "GET /rubric/config HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5985 - "POST /public/validate_user HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5985 - "GET /projects/list HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5985 - "GET /notifications?audience=student&student_id=111111&limit=20 HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5985 - "GET /project_history/0c5ddb10-2853-11f1-b035-c32db357ea15 HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5985 - "GET /evidence/list/0c5ddb10-2853-11f1-b035-c32db357ea15?version=1 HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5985 - "GET /team/info_by_project/0c5ddb10-2853-11f1-b035-c32db357ea15 HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5985 - "GET /notifications?audience=student&student_id=111111&limit=20 HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5987 - "GET /team/info_by_project/0c5ddb10-2853-11f1-b035-c32db357ea15 HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5989 - "GET /notifications?audience=student&student_id=111111&limit=20 HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5990 - "GET /team/info_by_project/0c5ddb10-2853-11f1-b035-c32db357ea15 HTTP/1.1" 200 OK
+INFO:     36.110.14.243:5993 - "GET /team/info_by_project/0c5ddb10-2853-11f1-b035-c32db357ea15 HTTP/1.1" 200 OK
+INFO:     36.110.14.243:6008 - "GET /notifications?audience=student&student_id=111111&limit=20 HTTP/1.1" 200 OK
+INFO:     36.110.14.243:6007 - "GET /team/info_by_project/0c5ddb10-2853-11f1-b035-c32db357ea15 HTTP/1.1" 200 OK
+INFO:     36.110.14.243:6007 - "POST /project_coach/ask HTTP/1.1" 200 OK
+INFO:     36.110.14.243:13375 - "GET /team/info_by_project/0c5ddb10-2853-11f1-b035-c32db357ea15 HTTP/1.1" 200 OK
+INFO:     36.110.14.243:13382 - "GET /team/info_by_project/0c5ddb10-2853-11f1-b035-c32db357ea15 HTTP/1.1" 200 OK
+INFO:     36.110.14.243:13381 - "GET /notifications?audience=student&student_id=111111&limit=20 HTTP/1.1" 200 OK
+INFO:     36.110.14.243:13385 - "GET /student-workbench HTTP/1.1" 200 OK
+INFO:     36.110.14.243:13385 - "GET / HTTP/1.1" 200 OK
+INFO:     36.110.14.243:13385 - "GET /admin/portal HTTP/1.1" 200 OK
+INFO:     36.110.14.243:13385 - "GET / HTTP/1.1" 200 OK
+INFO:     36.110.14.243:13385 - "GET /teacher-workbench HTTP/1.1" 200 OK
+INFO:     36.110.14.243:13385 - "GET / HTTP/1.1" 200 OK
+INFO:     36.110.14.243:12234 - "GET /teacher-workbench HTTP/1.1" 200 OK
+INFO:     36.110.14.243:12234 - "GET / HTTP/1.1" 200 OK
+INFO:     36.110.14.243:12234 - "GET /student-workbench HTTP/1.1" 200 OK
+INFO:     36.110.14.243:12234 - "GET / HTTP/1.1" 200 OK

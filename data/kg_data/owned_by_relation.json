@@ -1,0 +1,65 @@
+[
+  {
+    "source_type": "ProjectProfile",
+    "source": "VisionGuard 工业视觉缺陷检测平台",
+    "target_type": "StudentProfile",
+    "target": "test0001（111111）",
+    "relation_type": "OWNED_BY",
+    "mapping_origin": "submission_runtime",
+    "source_file": "VisionGuard 工业视觉缺陷检测平台.txt"
+  },
+  {
+    "source_type": "ProjectProfile",
+    "source": "银龄帮帮站",
+    "target_type": "StudentProfile",
+    "target": "test0001（111111）",
+    "relation_type": "OWNED_BY",
+    "mapping_origin": "submission_runtime",
+    "source_file": "银龄帮帮站.txt"
+  },
+  {
+    "source_type": "ProjectProfile",
+    "source": "402012-精微智控",
+    "target_type": "StudentProfile",
+    "target": "wyf（110011001）",
+    "relation_type": "OWNED_BY",
+    "mapping_origin": "submission_runtime",
+    "source_file": "402012-精微智控--面向智能_环调控系统-论文_调研报告-8f106ef5.pdf"
+  },
+  {
+    "source_type": "ProjectProfile",
+    "source": "DroneFarm",
+    "target_type": "StudentProfile",
+    "target": "test0001（111111）",
+    "relation_type": "OWNED_BY",
+    "mapping_origin": "submission_runtime",
+    "source_file": "DroneFarm.txt"
+  },
+  {
+    "source_type": "ProjectProfile",
+    "source": "482648-医联农村，e路助农—_化路径研究",
+    "target_type": "StudentProfile",
+    "target": "dy（123）",
+    "relation_type": "OWNED_BY",
+    "mapping_origin": "submission_runtime",
+    "source_file": "482648-医联农村_e路助农__化路径研究-论文_调研报告-9448021f.pdf"
+  },
+  {
+    "source_type": "ProjectProfile",
+    "source": "482816-禾光智能",
+    "target_type": "StudentProfile",
+    "target": "wyf（110011001）",
+    "relation_type": "OWNED_BY",
+    "mapping_origin": "submission_runtime",
+    "source_file": "482816-禾光智能--精准制导_机器人系统-论文_调研报告-cb00df64.pdf"
+  },
+  {
+    "source_type": "ProjectProfile",
+    "source": "推荐家",
+    "target_type": "StudentProfile",
+    "target": "dy（123）",
+    "relation_type": "OWNED_BY",
+    "mapping_origin": "submission_runtime",
+    "source_file": "推送家2020Q2.pdf"
+  }
+]

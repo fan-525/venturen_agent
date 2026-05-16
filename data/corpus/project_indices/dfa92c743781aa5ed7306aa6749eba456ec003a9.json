@@ -1,0 +1,40 @@
+{
+  "content_hash": "dfa92c743781aa5ed7306aa6749eba456ec003a9",
+  "chunks": [
+    {
+      "label": "片段2",
+      "text": "## 项目一句话 为中小制造企业提供低成本视觉质检 SaaS，提升瑕疵识别准确率并降低人工复检成本。",
+      "page_start": 0,
+      "page_end": 0,
+      "chunk_type": "page"
+    },
+    {
+      "label": "片段3",
+      "text": "## 技术基础 - 缺陷检测主模型参考 ECCV 2024 中的轻量化目标检测思路 - 异常样本排序参考 KDD 2024 中的主动学习策略",
+      "page_start": 0,
+      "page_end": 0,
+      "chunk_type": "page"
+    },
+    {
+      "label": "片段4",
+      "text": "## 目标市场 - 首期聚焦华北与华东电子装配工厂 - 第二阶段考虑东南亚代工厂场景迁移",
+      "page_start": 0,
+      "page_end": 0,
+      "chunk_type": "page"
+    },
+    {
+      "label": "片段5",
+      "text": "## 合规风险 - 客户生产数据脱敏 - 工厂图像资料保密 - 算法误判带来的质量追责边界",
+      "page_start": 0,
+      "page_end": 0,
+      "chunk_type": "page"
+    },
+    {
+      "label": "片段6",
+      "text": "## 商业模式 - 年费订阅 + 按产线部署费 - 试点期低价，正式部署后按站点收费",
+      "page_start": 0,
+      "page_end": 0,
+      "chunk_type": "page"
+    }
+  ]
+}

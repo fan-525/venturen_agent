@@ -1,0 +1,252 @@
+[
+  {
+    "rule_id": "H1",
+    "name": "H1",
+    "severity": "高",
+    "track": "未分类",
+    "source_file": "挑战杯/智享文博.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "目标客户与价值主张不匹配",
+    "example": "面向老年人的产品却强调年轻化交互"
+  },
+  {
+    "rule_id": "H2",
+    "name": "H2",
+    "severity": "高",
+    "track": "未分类",
+    "source_file": "挑战杯/智享文博.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "获客渠道无法触达目标用户",
+    "example": "目标用户是校园学生却仅通过线下商圈获客"
+  },
+  {
+    "rule_id": "H3",
+    "name": "H3",
+    "severity": "中高",
+    "track": "未分类",
+    "source_file": "挑战杯/智享文博.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "定价策略缺乏支付意愿与价格测试支撑",
+    "example": "定价策略缺少支付意愿与价格测试支撑"
+  },
+  {
+    "rule_id": "H4",
+    "name": "TAM口径混乱",
+    "severity": "中高",
+    "track": "所有赛道",
+    "source_file": "kg_expansion",
+    "mapping_origin": "system_generated",
+    "description": "未区分整体市场与可触达市场",
+    "example": "未区分整体市场与可触达市场"
+  },
+  {
+    "rule_id": "H5",
+    "name": "H5",
+    "severity": "中高",
+    "track": "未分类",
+    "source_file": "挑战杯/智享文博.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "仅有主观判断，无行为数据和痛点强度统计",
+    "example": "仅有主观判断，无行为数据和痛点强度统计"
+  },
+  {
+    "rule_id": "H6",
+    "name": "H6",
+    "severity": "中",
+    "track": "未分类",
+    "source_file": "挑战杯/文创数衍.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "竞品不满足同价位/同场景/同用户",
+    "example": "竞品不满足同价位/同场景/同用户"
+  },
+  {
+    "rule_id": "H7",
+    "name": "H7",
+    "severity": "中",
+    "track": "未分类",
+    "source_file": "挑战杯/数艺星空.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "仅描述技术领先，缺少量化指标与验证方法",
+    "example": "仅描述技术领先，缺少量化指标与验证方法"
+  },
+  {
+    "rule_id": "H8",
+    "name": "单位经济不成立",
+    "severity": "高",
+    "track": "所有赛道",
+    "source_file": "kg_expansion",
+    "mapping_origin": "system_generated",
+    "description": "LTV低于CAC且缺少降本方案",
+    "example": "LTV低于CAC且缺少降本方案"
+  },
+  {
+    "rule_id": "H9",
+    "name": "H9",
+    "severity": "中",
+    "track": "未分类",
+    "source_file": "挑战杯/乡旅智导.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "快速增长目标缺少阶段漏斗设计",
+    "example": "快速增长目标缺少阶段漏斗设计"
+  },
+  {
+    "rule_id": "H10",
+    "name": "里程碑不可交付",
+    "severity": "中高",
+    "track": "所有赛道",
+    "source_file": "kg_expansion",
+    "mapping_origin": "system_generated",
+    "description": "时间计划激进且无资源/责任人绑定",
+    "example": "时间计划激进且无资源/责任人绑定"
+  },
+  {
+    "rule_id": "H11",
+    "name": "H11",
+    "severity": "中",
+    "track": "未分类",
+    "source_file": "挑战杯/文创数衍.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "涉及敏感数据但无合规策略",
+    "example": "涉及敏感数据但无合规策略"
+  },
+  {
+    "rule_id": "H12",
+    "name": "H12",
+    "severity": "中高",
+    "track": "未分类",
+    "source_file": "挑战杯/乡旅智导.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "高复杂技术方案但团队无对应能力",
+    "example": "高复杂技术方案但团队无对应能力"
+  },
+  {
+    "rule_id": "H13",
+    "name": "H13",
+    "severity": "中高",
+    "track": "未分类",
+    "source_file": "挑战杯/数艺星空.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "有实验声明但缺样本量和对照组",
+    "example": "有实验声明但缺样本量和对照组"
+  },
+  {
+    "rule_id": "H14",
+    "name": "H14",
+    "severity": "中",
+    "track": "未分类",
+    "source_file": "挑战杯/智享文博.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "只讲问题和方案，未形成商业闭环",
+    "example": "只讲问题和方案，未形成商业闭环"
+  },
+  {
+    "rule_id": "H15",
+    "name": "H15",
+    "severity": "中高",
+    "track": "未分类",
+    "source_file": "挑战杯/数艺星空.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "评分维度缺少可追溯证据链",
+    "example": "评分维度缺少可追溯证据链"
+  },
+  {
+    "rule_id": "H16",
+    "name": "H16",
+    "severity": "中",
+    "track": "未分类",
+    "source_file": "挑战杯/文创数衍.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "团队成员职责重叠或缺失",
+    "example": "多人负责同一模块，关键岗位无人负责"
+  },
+  {
+    "rule_id": "H17",
+    "name": "H17",
+    "severity": "中高",
+    "track": "未分类",
+    "source_file": "挑战杯/云展视界.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "缺少关键财务指标测算",
+    "example": "无收入预测、成本结构或现金流分析"
+  },
+  {
+    "rule_id": "H18",
+    "name": "H18",
+    "severity": "中",
+    "track": "未分类",
+    "source_file": "挑战杯/数艺星空.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "目标用户定义过于宽泛",
+    "example": "目标用户是所有人或年轻人等泛化描述"
+  },
+  {
+    "rule_id": "H19",
+    "name": "H19",
+    "severity": "中高",
+    "track": "未分类",
+    "source_file": "挑战杯/文创数衍.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "无明确的竞争护城河",
+    "example": "仅靠先发优势或价格战作为竞争策略"
+  },
+  {
+    "rule_id": "H20",
+    "name": "H20",
+    "severity": "中",
+    "track": "未分类",
+    "source_file": "挑战杯/云展视界.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "收入来源过于单一，风险集中",
+    "example": "仅依赖单一客户群体或单一付费模式"
+  },
+  {
+    "rule_id": "H21",
+    "name": "H21",
+    "severity": "高",
+    "track": "未分类",
+    "source_file": "挑战杯/云展视界.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "未规划现金流，回款周期与支出不匹配",
+    "example": "未规划现金流，回款周期与支出不匹配"
+  },
+  {
+    "rule_id": "H22",
+    "name": "H22",
+    "severity": "中高",
+    "track": "未分类",
+    "source_file": "挑战杯/云展视界.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "核心供应商单一，无备选方案",
+    "example": "核心供应商单一，无备选方案"
+  },
+  {
+    "rule_id": "H23",
+    "name": "H23",
+    "severity": "中",
+    "track": "未分类",
+    "source_file": "挑战杯/智享文博.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "仅依赖单一获客渠道，无渠道多元化策略",
+    "example": "仅依赖单一获客渠道，无渠道多元化策略"
+  },
+  {
+    "rule_id": "H24",
+    "name": "H24",
+    "severity": "中高",
+    "track": "未分类",
+    "source_file": "挑战杯/乡旅智导.pdf",
+    "mapping_origin": "manual_excel",
+    "description": "产品优化决策缺乏用户反馈或数据验证",
+    "example": "产品优化决策缺乏用户反馈或数据验证"
+  },
+  {
+    "rule_id": "H25",
+    "name": "客户服务缺失",
+    "severity": "中",
+    "track": "所有赛道",
+    "source_file": "kg_expansion",
+    "mapping_origin": "system_generated",
+    "description": "无客户服务机制或售后支持方案",
+    "example": "无客户服务机制或售后支持方案"
+  }
+]

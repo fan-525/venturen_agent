@@ -1,0 +1,27 @@
+[
+  {
+    "name": "李老师（teacher01）",
+    "user_id": "teacher01",
+    "user_name": "李老师",
+    "managed_classes": [
+      "创业1班",
+      "创业2班"
+    ],
+    "track": "所有赛道",
+    "summary": "教师用户：李老师",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "02（teacher）",
+    "user_id": "teacher",
+    "user_name": "02",
+    "managed_classes": [
+      "m"
+    ],
+    "track": "所有赛道",
+    "summary": "教师用户：02",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  }
+]

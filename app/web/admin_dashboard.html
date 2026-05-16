@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>管理员端全局大盘</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    :root{--bg:#f4f7fa;--panel:#fff;--line:#d9e2ec;--text:#162033;--muted:#64748b;--accent:#30485e;--accent-soft:#eef4f9;--ok:#0b7a46;--danger:#b42318;--shadow:0 14px 28px rgba(15,23,42,.07)}
+    *{box-sizing:border-box} body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(1100px 360px at 0 0,rgba(216,224,234,.82) 0,rgba(216,224,234,0) 68%),linear-gradient(180deg,#f5f7fa 0,#eef2f6 100%);color:var(--text)}
+    .shell{max-width:1500px;margin:0 auto;padding:24px}.metrics,.overview-grid,.overview-lower,.import-grid,.kg-grid,.field-grid,.stat-grid{display:grid;gap:16px}
+    .metrics{grid-template-columns:repeat(4,minmax(0,1fr))} .overview-grid{grid-template-columns:minmax(0,1fr)} .overview-lower{grid-template-columns:minmax(0,1fr)}.import-grid{grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr)}.kg-grid{grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr)}.field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .panel,.metric,.drawer,.top-strip,.kg-modal{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)} .top-strip,.panel,.metric{padding:18px}
+    .eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;color:#62758b;text-transform:uppercase}.note-grid,.pill-row,.tabs,.toolbar-actions,.panel-actions,.summary-pills,.row-actions{display:flex;flex-wrap:wrap;gap:8px}
+    .top-strip{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:16px;padding:14px 18px}
+    .top-strip-main{display:grid;gap:6px;min-width:260px;flex:1 1 520px}
+    .top-strip h1{margin:0;font-size:24px;color:var(--accent)}
+    .top-strip p{margin:0;color:var(--muted);line-height:1.7;font-size:13px}
+    .top-strip-side{display:grid;justify-items:end;gap:8px;flex:1 1 420px}
+    .top-strip-meta{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+    .top-strip-note{max-width:720px;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;text-align:right;color:var(--muted);font-size:12px;line-height:1.7}
+    .meta-divider{width:1px;height:16px;background:#d7e0ea}
+    .note{flex:1 1 180px;border:1px solid #e3ebf2;border-radius:16px;background:linear-gradient(180deg,#fff 0,#f8fbff 100%);padding:14px}.note strong{display:block;font-size:13px}.note span{display:block;margin-top:6px;color:var(--muted);font-size:12px;line-height:1.7}
+    .identity-name{font-size:24px;font-weight:800;color:#10233c}.muted,.tiny{color:var(--muted);font-size:12px;line-height:1.7}.pill,.badge,.llm-badge,.tiny-pill{display:inline-flex;align-items:center;min-height:28px;padding:4px 10px;border-radius:999px;border:1px solid #dbe5ef;background:#f3f7fb;color:#44586d;font-size:12px}
+    .badge{background:var(--accent-soft);color:var(--accent);font-weight:700}.llm-badge.ok{background:#eefbf3;color:var(--ok);border-color:#c9ebd4}.llm-badge.error{background:#fff4f2;color:var(--danger);border-color:#efc6c1}.tiny-pill{min-height:24px;padding:2px 8px;font-size:11px}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:16px 0 12px}.tabs{display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:6px;border-radius:999px;border:1px solid #dce5ee;background:rgba(255,255,255,.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)} .tab-btn{width:auto;flex:0 0 auto;border:0;border-radius:999px;padding:10px 18px;background:transparent;color:#44586d;cursor:pointer;font-size:13px;font-weight:700;white-space:nowrap}.tab-btn.active{background:linear-gradient(180deg,#30485e 0,#38516a 100%);color:#fff;box-shadow:0 6px 16px rgba(48,72,94,.18)}
+    .kg-subgraph-tabs{margin:0 0 12px;max-width:100%}.kg-original-chip{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:2px 8px;border-radius:999px;background:#edfdf3;border:1px solid #b7e3c8;color:#067647;font-size:11px;font-weight:700}.kg-original-text{white-space:pre-wrap;line-height:1.75;color:#26394d}
+    .status{min-height:20px;margin-bottom:12px;color:var(--muted);font-size:12px}.status.ok{color:var(--ok)}.status.error{color:var(--danger)}.hidden{display:none!important}.view.hidden{display:none!important}
+    .metric .k{font-size:12px;color:var(--muted)}.metric .v{margin-top:8px;font-size:30px;font-weight:800;color:#10233c}.metric .sub{margin-top:8px;font-size:12px;color:#415468}
+    .panel-head,.mini-top,.index-top,.llm-head,.drawer-head,.drawer-foot,.bar-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.panel-head{margin-bottom:14px}.title{font-size:16px;font-weight:800;color:#10233c}.sub{margin-top:4px;color:var(--muted);font-size:12px;line-height:1.7}
+    .stack,.card-list,.bar-list,.issue-list,.legend-list,.list-plain{display:grid;gap:10px}.mini-card,.index-card,.detail-stat,.import-box,.inspector-card,.list-item{border:1px solid #e4ecf3;border-radius:16px;background:linear-gradient(180deg,#fff 0,#fbfdff 100%);padding:14px}
+    .index-card{cursor:pointer}.index-card.active,.index-card:hover{border-color:#bfd0e1;transform:translateY(-1px)} .index-title,.mini-title{font-size:14px;font-weight:700;color:#10233c;line-height:1.55}
+    .empty{border:1px dashed #d8e2ec;border-radius:16px;background:#fbfdff;padding:22px 16px;text-align:center;color:var(--muted);line-height:1.8}
+    input,select,button,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--text);font:inherit;outline:none} input:focus,select:focus,textarea:focus{border-color:#a9c0d8;box-shadow:0 0 0 3px rgba(103,145,188,.12)}
+    button{cursor:pointer;background:linear-gradient(180deg,#30485e 0,#39536b 100%);border-color:#30485e;color:#fff;font-weight:700} button.secondary{background:#fff;color:var(--text)} button.danger{background:linear-gradient(180deg,#c2413b 0,#b42318 100%);border-color:#b42318}
+    .toolbar-actions button,.panel-actions button,.row-actions button,.drawer-foot button,.graph-actions button{width:auto}
+    .overview-grid>.stack,.overview-grid>.panel,.overview-lower>.panel{min-width:0}
+    .select-inline{width:auto;min-width:200px;flex:1 1 220px}.table-wrap{border:1px solid #e6edf5;border-radius:16px;overflow:auto;background:#fff} table{width:100%;border-collapse:collapse;min-width:980px;font-size:13px} th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf2f7;vertical-align:top} th{position:sticky;top:0;background:#f8fbff;color:#4e6073;font-weight:700}
+    .plot{min-height:320px}.issue-item{border:1px solid #f0d3cf;border-radius:14px;background:#fff8f7;padding:12px}.issue-item strong{color:#912018;font-size:13px}.issue-item span{display:block;margin-top:6px;color:#7a322d;font-size:12px;line-height:1.7}
+    .bar-track{width:100%;height:10px;border-radius:999px;background:#e8eef5;overflow:hidden}.bar-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,#30485e 0,#71a7d9 100%)}
+    .drawer-overlay{position:fixed;inset:0;z-index:120;background:rgba(15,23,42,.38);display:flex;justify-content:flex-end;padding:16px}.drawer{width:min(460px,100%);height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden}.drawer-head,.drawer-foot,.kg-modal-head,.kg-modal-foot{padding:18px 20px;border-bottom:1px solid #edf2f7}.drawer-foot,.kg-modal-foot{margin-top:auto;border-top:1px solid #edf2f7;border-bottom:0;justify-content:flex-end}.drawer-body,.kg-modal-body{padding:18px 20px;overflow:auto;display:grid;gap:14px}.field-span{grid-column:1/-1}
+    #kgModalOverlay{justify-content:center;align-items:center;padding:24px}
+    .graph-stage{border:1px solid #e2eaf2;border-radius:18px;background:linear-gradient(rgba(222,230,238,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(222,230,238,.35) 1px,transparent 1px),linear-gradient(180deg,#fbfdff 0,#f4f8fb 100%);background-size:28px 28px,28px 28px,auto;padding:12px;min-height:640px;overflow:auto}.graph-stage svg{width:100%;height:620px;display:block}
+    .graph-stage.expanded{min-height:calc(100vh - 260px)}
+    .graph-canvas{display:inline-block;min-width:100%}
+    .reasoning-visual-root{min-height:560px;position:relative;width:100%}
+    .reasoning-graph-inner{width:100%;display:flex;flex-direction:column;gap:10px;padding:14px;box-sizing:border-box;min-width:0}
+    .reasoning-visual-stage{width:100%;height:560px;min-height:560px;max-height:560px;border-radius:12px;background:#fff;overflow:hidden;max-width:100%;cursor:grab;user-select:none;overscroll-behavior:contain;touch-action:none;border:1px solid #eef3f8;position:relative}
+    .reasoning-visual-stage.dragging{cursor:grabbing}
+    .reasoning-visual-stage svg{display:block;position:absolute;top:0;left:0;user-select:none;-webkit-user-drag:none;will-change:transform}
+    .reasoning-visual-title{font-size:14px;font-weight:700;color:#122033;margin-bottom:2px}
+    .reasoning-visual-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .reasoning-zoom-controls{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .reasoning-zoom-btn{min-width:42px;height:34px;border-radius:10px;border:1px solid #dbe5f0;background:#fff;color:#122033;font-size:14px;font-weight:700;cursor:pointer}
+    .reasoning-zoom-label{font-size:13px;color:#475569;font-weight:600;min-width:54px;text-align:center}
+    .reasoning-graph-legend{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:2px 2px 0}
+    .reasoning-legend-item{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#334155;font-weight:500}
+    .reasoning-legend-square,.reasoning-legend-dot,.reasoning-legend-line{flex:0 0 auto;display:inline-block}
+    .reasoning-legend-square{width:14px;height:14px;border-radius:4px;background:#2f4b7c}
+    .reasoning-legend-dot{width:12px;height:12px;border-radius:50%}
+    .reasoning-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+    .reasoning-edge-card{border:1px solid #dbe5f0;border-radius:14px;background:linear-gradient(180deg,#fff 0%,#f8fbff 100%);padding:14px;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s,transform .18s,opacity .18s}
+    .reasoning-edge-card.is-focused{transform:translateY(-1px);box-shadow:0 12px 24px rgba(15,23,42,.08)}
+    .reasoning-edge-card.is-muted{opacity:.58}
+    .reasoning-edge-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+    .reasoning-edge-title{display:flex;align-items:center;gap:10px;min-width:0}
+    .reasoning-edge-icon{width:18px;height:18px;border-radius:5px;background:#2f4b7c;flex:0 0 auto}
+    .reasoning-edge-name{font-size:15px;font-weight:700;color:#122033;line-height:1.4}
+    .reasoning-node-cloud{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .reasoning-node-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:999px;background:#f8fbff;border:1px solid #dbe5f0;font-size:13px;color:#334155;line-height:1.2}
+    .reasoning-node-pill::before{content:"";width:10px;height:10px;border-radius:50%;background:#1f77b4;flex:0 0 auto}
+    .reasoning-node-pill.missing::before{background:#bdbdbd}
+    .reasoning-node-pill.abnormal::before{background:#d62728}
+    .reasoning-edge-meta{margin-top:10px;font-size:13px;color:#475569;line-height:1.6}
+    .reasoning-graph-edge,.reasoning-cluster-halo,.reasoning-hyperedge-node{transition:opacity .18s,fill .18s,stroke .18s}
+    .reasoning-hyperedge-node{cursor:pointer}
+    .reasoning-chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .reasoning-chip{display:inline-flex;align-items:center;min-height:24px;padding:3px 9px;border-radius:999px;background:#eef4fb;border:1px solid #d8e2ee;color:#334155;font-size:11px}
+    .reasoning-chip.alert{background:#fff1f1;border-color:#f1c5c5;color:#9f2d20}
+    .reasoning-chip.ok{background:#edfdf3;border-color:#b7e3c8;color:#067647}
+    .graph-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+    .graph-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .graph-edge{stroke:#b8c8d8;stroke-width:1.4;opacity:.56}.graph-edge.active{stroke:#30485e;stroke-width:2.2;opacity:.9}.graph-node{cursor:pointer}.graph-node circle{stroke:rgba(255,255,255,.96);stroke-width:2}.graph-node.selected circle{stroke:#10233c;stroke-width:3}.graph-node.preview circle{stroke:#c97064;stroke-width:3}.graph-node text,.graph-cluster-label{font-size:11px;fill:#13263e;font-weight:700;pointer-events:none}.graph-cluster{stroke-width:1.4}
+    .legend-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #e4ecf3;border-radius:12px;background:#fbfdff;padding:10px 12px;font-size:12px}.legend-left{display:inline-flex;align-items:center;gap:8px;min-width:0}.legend-dot{width:12px;height:12px;border-radius:50%}
+    .legend-btn{width:100%;border:1px solid #e4ecf3;border-radius:12px;background:#fbfdff;color:#13263e;font-weight:600;text-align:left;padding:10px 12px}.legend-btn.active{border-color:#9eb5c9;background:#eef5fb;box-shadow:0 4px 12px rgba(48,72,94,.08)}
+    .kg-main-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr);gap:16px;align-items:start}
+    .insight-grid{display:grid;gap:12px}
+    .summary-block{border:1px solid #e4ecf3;border-radius:16px;background:linear-gradient(180deg,#fff 0,#fbfdff 100%);padding:14px}
+    .kg-modal-shell{width:min(96vw,1680px);height:min(94vh,1100px);display:flex;flex-direction:column;overflow:hidden}
+    .kg-modal-body{grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr)}
+    .kg-inline-stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .kg-related-list{display:grid;gap:10px;max-height:360px;overflow:auto}
+    .kg-related-btn{width:100%;border:1px solid #dfe8f1;border-radius:14px;background:#fff;color:#13263e;padding:10px 12px;text-align:left;cursor:pointer}
+    .kg-related-btn:hover,.kg-related-btn.active{border-color:#9eb5c9;background:#eef5fb}
+    .portrait-grid{display:grid;grid-template-columns:minmax(320px,.82fr) minmax(0,1.18fr);gap:16px;align-items:start}
+    .text-flow{line-height:1.95;font-size:13px;color:#32465a}
+    @media (max-width:1280px){.overview-grid,.overview-lower,.metrics,.import-grid,.kg-grid,.kg-modal-body,.kg-main-grid,.portrait-grid{grid-template-columns:1fr}} @media (max-width:920px){.shell{padding:14px}.field-grid,.stat-grid{grid-template-columns:1fr}.drawer-overlay{padding:0}.drawer,.kg-modal-shell{width:100%;height:100vh;border-radius:0}.top-strip{padding:14px}#kgModalOverlay{padding:0}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="top-strip">
+      <div class="top-strip-main">
+        <div class="eyebrow">Admin Console</div>
+        <h1>管理员控制台</h1>
+      </div>
+      <div class="top-strip-side">
+        <div class="top-strip-meta">
+          <span class="tiny-pill">admin</span>
+          <strong class="mini-title" id="adminIdentityName">未识别管理员</strong>
+          <span class="tiny" id="adminIdChip">工号：-</span>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <span class="tiny">LLM</span>
+          <span class="llm-badge" id="llmStatusBadge">检测中</span>
+        </div>
+        <div class="top-strip-note"><span id="llmStatusMeta">刷新控制台时会自动探测。</span><span id="llmStatusMessage">等待探测结果...</span></div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs" role="tablist" aria-label="管理员视图切换">
+        <button class="tab-btn active" type="button" data-view="overview">全局态势</button>
+        <button class="tab-btn" type="button" data-view="users">用户治理</button>
+        <button class="tab-btn" type="button" data-view="kg">知识图谱</button>
+        <button class="tab-btn" type="button" data-view="hypergraph">超图评估</button>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" id="refreshBtn">刷新控制台</button>
+        <button type="button" id="openKgDiagnosisBtn" onclick="openKgDiagnosisModal()" style="background:linear-gradient(180deg,#059669 0%,#047857 100%);border-color:#059669;">📊 图谱诊断</button>
+        <button type="button" id="openKgSearchBtn" onclick="openKgSearchModal()" style="background:linear-gradient(180deg,#7c3aed 0%,#6d28d9 100%);border-color:#7c3aed;">🔍 知识搜索</button>
+        <button type="button" id="openHgDiagnosisBtn" onclick="openHgDiagnosisModal()" style="background:linear-gradient(180deg,#0891b2 0%,#0e7490 100%);border-color:#0891b2;">🔬 超图评估</button>
+      </div>
+    </div>
+
+    <div class="status" id="pageStatus"></div>
+
+    <section class="view" id="view-overview">
+      <div class="metrics">
+        <div class="metric"><div class="k">项目总数</div><div class="v" id="metricProjects">0</div><div class="sub">去重后的最新项目数</div></div>
+        <div class="metric"><div class="k">提交记录</div><div class="v" id="metricRecords">0</div><div class="sub">平台累计版本提交</div></div>
+        <div class="metric"><div class="k">平均分</div><div class="v" id="metricAvgScore">0</div><div class="sub">按当前评分结果聚合</div></div>
+        <div class="metric"><div class="k">总体健康度</div><div class="v" id="metricHealth">0</div><div class="sub">越高表示结构风险越低</div></div>
+      </div>
+      <div class="overview-grid">
+        <div class="stack">
+          <section class="panel">
+            <div class="panel-head"><div><div class="title">高频业务风险</div><div class="sub">先看规则层共性问题，再决定点进哪个项目核查。</div></div><span class="badge">风险聚焦</span></div>
+            <div class="card-list" id="topRisksList"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><div><div class="title">项目索引</div><div class="sub">点击项目卡片后，右侧直接加载对应项目详情。</div></div><span class="badge">项目入口</span></div>
+            <div class="card-list" id="projectIndexList"></div>
+          </section>
+        </div>
+        <section class="panel">
+          <div class="panel-head"><div><div class="title">项目详情</div><div class="sub">从全局态势直接点进某个项目后的最新版本画像。</div></div><span class="badge" id="projectDetailBadge">未选项目</span></div>
+          <div id="projectDetailBody" class="stack"></div>
+        </section>
+      </div>
+      <div class="overview-lower">
+        <section class="panel">
+          <div class="panel-head"><div><div class="title">学生能力画像</div><div class="sub">参考教师端能力维度，在管理员端按学生查看综合画像。</div></div><div class="panel-actions"><select class="select-inline" id="studentSelect"></select></div></div>
+          <div id="studentPortraitBody" class="stack"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><div><div class="title">教师画像</div><div class="sub">查看教师干预行为、负责班级和建议动作，并串联班级概况。</div></div><div class="panel-actions"><select class="select-inline" id="teacherSelect"></select><select class="select-inline" id="classSelect"></select></div></div>
+          <div id="teacherOverviewBody" class="stack"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-users">
+      <div class="stack">
+        <section class="panel">
+          <div class="panel-head"><div><div class="title">用户治理</div><div class="sub">批量导入已经并入这一页，统一做检索、编辑、创建和批量写入。</div></div><div class="panel-actions"><button class="secondary" type="button" id="refreshUsersBtn">刷新用户</button><button type="button" id="openAddUserBtn">新增用户</button></div></div>
+          <div class="summary-pills" id="userSummaryPills"></div>
+          <div class="field-grid" style="grid-template-columns:minmax(220px,1.3fr) minmax(150px,.7fr) auto">
+            <input id="userSearchInput" placeholder="搜索姓名 / 学号工号 / 班级 / 负责班级" />
+            <select id="userRoleFilter"><option value="">全部角色</option><option value="student">学生</option><option value="teacher">教师</option><option value="admin">管理员</option></select>
+            <button class="secondary" type="button" id="resetUserFilterBtn">重置筛选</button>
+          </div>
+          <div class="tiny" id="userFilterSummary">当前未加载用户列表。</div>
+          <div class="table-wrap" id="userTableWrap" style="margin-top:12px"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><div><div class="title">批量导入</div><div class="sub">统一在用户治理页内完成模板下载、预检和正式应用。</div></div><div class="panel-actions"><button class="secondary" type="button" id="downloadImportTemplateBtn">下载模板</button></div></div>
+          <div class="import-grid">
+            <div class="import-box">
+              <strong>上传文件</strong>
+              <div class="tiny">支持 `.csv / .xlsx / .xls`。建议先下载模板再上传。</div>
+              <input id="bulkImportFile" type="file" accept=".csv,.xlsx,.xls" />
+              <div class="panel-actions"><button type="button" id="previewImportBtn">开始预检</button><button class="secondary" type="button" id="applyImportBtn">确认应用</button></div>
+              <div class="tiny" id="importFileHint">尚未选择导入文件。</div>
+              <div class="tiny" id="bulkImportStatus"></div>
+            </div>
+            <div class="import-box"><strong>预检结果</strong><div id="bulkImportPreview"></div></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-kg">
+      <div class="metrics">
+        <div class="metric"><div class="k">节点总数</div><div class="v" id="kgMetricNodes">0</div><div class="sub">图谱去重后的唯一节点</div></div>
+        <div class="metric"><div class="k">关系总数</div><div class="v" id="kgMetricEdges">0</div><div class="sub">图谱去重后的唯一关系</div></div>
+        <div class="metric"><div class="k">节点类型</div><div class="v" id="kgMetricNodeTypes">0</div><div class="sub">图谱内节点类别数量</div></div>
+        <div class="metric"><div class="k">当前视图子图</div><div class="v" id="kgMetricSubgraph">0 / 0</div><div class="sub">当前绘制的节点 / 关系</div></div>
+      </div>
+      <section class="panel">
+        <div class="panel-head">
+          <div><div class="title" id="kgPanelTitle">知识图谱全局面貌</div><div class="sub" id="kgPanelSub">默认展示轻量预览，点击后会以弹窗方式打开全量节点并按簇查看。</div></div>
+          <div class="panel-actions">
+            <select class="select-inline" id="kgProjectScopeSelect">
+              <option value="">全部项目</option>
+            </select>
+            <button class="secondary" type="button" id="kgShowAllBtn">加载全部节点</button>
+          </div>
+        </div>
+        <div class="tabs kg-subgraph-tabs" id="kgSubgraphTabs" aria-label="知识图谱子图切换">
+          <button class="tab-btn active" type="button" data-kg-subgraph="">全部精简图谱</button>
+          <button class="tab-btn" type="button" data-kg-subgraph="idea">创意发现与评估</button>
+          <button class="tab-btn" type="button" data-kg-subgraph="business_model">商业模式构建</button>
+          <button class="tab-btn" type="button" data-kg-subgraph="pitch_stress">模拟路演与压力测试</button>
+        </div>
+        <div class="graph-toolbar">
+          <div class="tiny" id="kgGraphHint">当前为轻量预览。点击“加载全部节点”后，会在弹窗中查看完整簇结构。</div>
+          <div class="tabs hidden" id="kgClusterTabs" aria-label="图谱簇视图切换"></div>
+          <div class="graph-actions">
+            <span class="pill" id="kgZoomLabelInline">100%</span>
+            <button class="secondary" type="button" id="kgZoomOutBtn">缩小</button>
+            <button class="secondary" type="button" id="kgZoomResetBtn">重置</button>
+            <button class="secondary" type="button" id="kgZoomInBtn">放大</button>
+          </div>
+        </div>
+        <div class="kg-main-grid">
+          <div class="graph-stage" id="kgGraphStage"></div>
+          <div class="inspector-card"><strong>当前节点详情</strong><div id="kgInspectorBody" class="list-plain"></div></div>
+        </div>
+        <div class="stack" style="margin-top:16px">
+          <div class="inspector-card"><strong>节点类型分布</strong><div class="tiny" style="margin:8px 0 10px">点击卡片可高亮对应节点簇，再次点击可取消。</div><div class="legend-list" id="kgNodeTypeList"></div></div>
+          <div class="inspector-card"><strong>关系类型分布</strong><div class="tiny" style="margin:8px 0 10px">点击卡片可高亮对应关系边，再次点击可取消。</div><div class="legend-list" id="kgRelationTypeList"></div></div>
+          <div class="inspector-card"><strong>图谱规模</strong><div class="kg-inline-stats" id="kgInlineStats"></div></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="view hidden" id="view-hypergraph">
+      <div class="metrics">
+        <div class="metric"><div class="k">超边总数</div><div class="v" id="hgMetricHyperedges">0</div><div class="sub">超图中的超边数量</div></div>
+        <div class="metric"><div class="k">节点总数</div><div class="v" id="hgMetricNodes">0</div><div class="sub">超图中的节点数量</div></div>
+        <div class="metric"><div class="k">闭环率</div><div class="v" id="hgMetricClosureRate">0%</div><div class="sub">超边闭环比例</div></div>
+        <div class="metric"><div class="k">质量评分</div><div class="v" id="hgMetricScore">0</div><div class="sub">综合质量评分(0-100)</div></div>
+      </div>
+      <div class="overview-grid">
+        <div class="stack">
+          <section class="panel">
+            <div class="panel-head"><div><div class="title">超图可视化</div><div class="sub">项目超图逻辑视图</div></div><span class="badge" id="hgImageBadge">未选择项目</span></div>
+            <div id="hgImageContainer" style="padding:12px;text-align:center;min-height:200px">
+              <div class="empty" id="hgImageEmpty">请先选择一个项目，超图图像将自动加载。</div>
+              <div id="hgGraph" class="reasoning-visual-root" style="display:none;"></div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><div><div class="title">超边闭环状态</div><div class="sub">查看各类型超边的闭环/断裂状态</div></div><span class="badge" id="hgClosureBadge">-</span></div>
+            <div class="card-list" id="hgClosureList"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><div><div class="title">规则命中情况</div><div class="sub">按严重性分类的规则命中统计</div></div><span class="badge" id="hgRulesBadge">-</span></div>
+            <div class="card-list" id="hgRulesList"></div>
+          </section>
+        </div>
+        <section class="panel">
+          <div class="panel-head"><div><div class="title">超图质量诊断</div><div class="sub">综合评分与改进建议</div></div><div class="panel-actions"><button type="button" id="hgRefreshBtn" onclick="loadHypergraphData()">刷新</button></div></div>
+          <div id="hgDiagnosisContent"></div>
+        </section>
+      </div>
+      <div class="overview-lower">
+        <section class="panel">
+          <div class="panel-head"><div><div class="title">优先级改进建议</div><div class="sub">基于诊断结果的改进动作建议</div></div></div>
+          <div class="card-list" id="hgSuggestionsList"></div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <div class="drawer-overlay hidden" id="userDrawerOverlay">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="userDrawerTitle">
+      <div class="drawer-head"><div><div class="title" id="userDrawerTitle">编辑用户</div><div class="sub" id="userDrawerSub">修改角色与负责班级，不再把编辑项堆在表格行内。</div></div><button class="secondary" type="button" id="closeUserDrawerBtn">关闭</button></div>
+      <div class="drawer-body">
+        <div class="field-grid">
+          <div><label class="tiny" for="drawerUserName">姓名</label><input id="drawerUserName" placeholder="请输入姓名" /></div>
+          <div><label class="tiny" for="drawerUserId">学号 / 工号</label><input id="drawerUserId" placeholder="请输入学号或工号" /></div>
+          <div><label class="tiny" for="drawerUserRole">角色</label><select id="drawerUserRole"><option value="student">student</option><option value="teacher">teacher</option><option value="admin">admin</option></select></div>
+          <div id="drawerManagedWrap"><label class="tiny" for="drawerManagedClasses">教师负责班级</label><input id="drawerManagedClasses" placeholder="多个班级用逗号分隔" /></div>
+          <div class="field-span"><label class="tiny">当前档案信息</label><div class="import-box" id="drawerUserMeta">新建用户时，这里会显示来源和班级档案摘要。</div></div>
+        </div>
+        <div class="status" id="userDrawerStatus"></div>
+      </div>
+      <div class="drawer-foot"><button class="danger hidden" type="button" id="deleteDrawerUserBtn">删除用户</button><button type="button" id="saveUserDrawerBtn">保存</button></div>
+    </aside>
+  </div>
+
+  <div class="drawer-overlay hidden" id="kgModalOverlay">
+    <section class="kg-modal kg-modal-shell" role="dialog" aria-modal="true" aria-labelledby="kgModalTitle">
+      <div class="kg-modal-head">
+        <div>
+          <div class="title" id="kgModalTitle">知识图谱全量视图</div>
+          <div class="sub" id="kgModalSub">当前为全量节点弹窗视图。点击节点可锁定并居中，悬停节点可预览一跳关系，右侧关系清单可直接跳转到对应节点。</div>
+        </div>
+        <div class="graph-actions">
+          <select class="select-inline" id="kgModalRelationFilter" style="min-width:220px">
+            <option value="">全部关系</option>
+          </select>
+          <span class="pill" id="kgModalZoomLabel">100%</span>
+          <button class="secondary" type="button" id="kgModalZoomOutBtn">缩小</button>
+          <button class="secondary" type="button" id="kgModalZoomResetBtn">重置</button>
+          <button class="secondary" type="button" id="kgModalZoomInBtn">放大</button>
+          <button type="button" id="kgModalCloseBtn">关闭</button>
+        </div>
+      </div>
+      <div class="kg-modal-body">
+        <div class="graph-stage expanded" id="kgModalGraphStage"></div>
+        <div class="stack">
+          <div class="inspector-card"><strong>操作说明</strong><div class="tiny" id="kgModalGuide">点击图中节点：锁定并居中。悬停节点：临时预览其一跳关系。点击右侧关系项：跳到对应节点。</div></div>
+          <div class="inspector-card"><strong>图谱规模</strong><div class="kg-inline-stats" id="kgModalStats"></div></div>
+          <div class="inspector-card"><strong>当前节点详情</strong><div id="kgModalInspectorBody" class="list-plain"></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const state={currentView:"overview",sessionUser:null,dashboard:null,llmStatus:null,users:[],teachers:[],kg:null,kgFull:null,selectedProjectId:"",selectedStudentId:"",selectedClassName:"",selectedTeacherId:"",selectedProjectRecord:null,studentProfile:null,classInsights:null,teacherProfile:null,bulkImportPreviewId:"",bulkImportPreview:null,lastImportFileName:"",userDrawerOpen:false,userDrawerMode:"create",selectedUserId:"",kgScopeType:"",kgScopeValue:"",kgSubgraph:"",kgSelectedNodeId:"",kgModalSelectedNodeId:"",kgModalHoveredNodeId:"",kgZoomFull:1,kgModalZoom:1,kgAllLoaded:false,kgFocusedNodeType:"",kgFocusedRelationType:"",kgClusterMode:"type",kgModalOpen:false,kgModalShouldCenter:false};
+    function $(id){return document.getElementById(id)} function text(v){return v==null?"":String(v)} function esc(v){return text(v).replace(/[&<>\"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]))}
+    function setStatus(msg,type=""){const el=$("pageStatus");el.className=`status ${type}`.trim();el.textContent=text(msg)} function setDrawerStatus(msg,type=""){const el=$("userDrawerStatus");el.className=`status ${type}`.trim();el.textContent=text(msg)}
+    function num(v,d=2){const n=Number(v||0);return Number.isFinite(n)?n.toFixed(d):"0"} function short(v,n=80){const s=text(v).replace(/\s+/g," ").trim();return s.length<=n?s:s.slice(0,Math.max(0,n-1)).trimEnd()+"…"} function uniq(arr){const seen=new Set(),out=[];(Array.isArray(arr)?arr:[]).forEach(i=>{const v=text(i).trim();if(!v||seen.has(v))return;seen.add(v);out.push(v)});return out}
+    function clamp(v,min,max){return Math.min(max,Math.max(min,v))}
+    function roleZh(role){const v=text(role).trim();if(v==="student")return"学生";if(v==="teacher")return"教师";if(v==="admin")return"管理员";return v||"-"} function currentActorRole(){return"admin"} function currentActorId(){return text(((state.sessionUser||{}).user_id)||"").trim()||"admin01"}
+    async function api(path,method="GET",payload=null){const options={method,credentials:"same-origin"};let url=path;if(method==="GET"&&payload&&typeof payload==="object"){const params=new URLSearchParams();Object.entries(payload).forEach(([k,v])=>{const s=text(v).trim();if(s)params.set(k,s)});const q=params.toString();if(q)url+=(url.includes("?")?"&":"?")+q}else if(payload instanceof FormData){options.body=payload}else if(payload!=null){options.headers={"Content-Type":"application/json"};options.body=JSON.stringify(payload)}const resp=await fetch(url,options);return await resp.json().catch(()=>({code:resp.status||500,msg:"响应解析失败"}))}
+    function managedInput(raw){return uniq(text(raw||"").split(/[,，、\n]/).map(i=>text(i).trim()))}
+    async function fetchSession(){const res=await api("/web/session/me","GET");return res.code===200?((res.data||{}).user||null):null}
+    function renderIdentity(){const u=state.sessionUser||{};$("adminIdentityName").textContent=text(u.user_name||"系统管理员").trim()||"系统管理员";$("adminIdChip").textContent=`工号：${text(u.user_id||"admin01").trim()||"admin01"}`}
+    function setView(view){const v=["overview","users","kg","hypergraph"].includes(text(view).trim())?text(view).trim():"overview";state.currentView=v;document.querySelectorAll("[data-view]").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===v));$("view-overview").classList.toggle("hidden",v!=="overview");$("view-users").classList.toggle("hidden",v!=="users");$("view-kg").classList.toggle("hidden",v!=="kg");$("view-hypergraph").classList.toggle("hidden",v!=="hypergraph");if(v==="kg"){renderKgScopeSelect();renderKgView()}if(v==="hypergraph"){loadHypergraphData(state.selectedProjectRecord?state.selectedProjectRecord.project_id:"")}}
+    function llmCls(s){if(!s)return"";if(!s.configured||s.reachable===false)return"error";if(s.reachable===true)return"ok";return""}
+    function renderLlm(){const s=state.llmStatus,b=$("llmStatusBadge");b.className=`llm-badge ${llmCls(s)}`.trim();if(!s){b.textContent="未知";$("llmStatusMeta").textContent="尚未取得系统探测结果。";$("llmStatusMessage").textContent="等待探测结果...";return}b.textContent=!s.configured?"未配置":s.reachable===true?"已连通":s.reachable===false?"探测失败":"已配置";$("llmStatusMeta").textContent=`Provider：${text(s.provider||"-")} | Model：${text(s.model||"-")}${text(s.checked_at||"").trim()?` | 最近探测：${text(s.checked_at||"")}`:""}`;$("llmStatusMessage").textContent=text(s.message||"").trim()||"暂无探测消息"}
+    function renderMetrics(){const o=((state.dashboard||{}).overview)||{};$("metricProjects").textContent=text(o.total_projects||0);$("metricRecords").textContent=text(o.total_records||0);$("metricAvgScore").textContent=num(o.average_score_100||0,2);$("metricHealth").textContent=num(o.overall_health_score||0,2)}
+    function renderRisks(){const rows=Array.isArray((state.dashboard||{}).top_3_business_risks)?state.dashboard.top_3_business_risks:[];const host=$("topRisksList");host.innerHTML=rows.length?rows.map((it,idx)=>`<div class="mini-card"><div class="mini-top"><div><div class="mini-title">${idx+1}. ${esc(text(it.name||it.rule_id||""))}</div><div class="tiny">规则 ID：${esc(text(it.rule_id||"-"))}</div></div><span class="badge">命中 ${esc(text(it.count||0))}</span></div></div>`).join(""):`<div class="empty">暂无足够规则命中记录。</div>`}
+    function normalizeGraphHexColor(raw,fallback="#2f4b7c"){const value=text(raw).trim();if(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value)){if(value.length===4){return`#${value.slice(1).split("").map(part=>part+part).join("")}`}return value;}return fallback}
+    function getRecordHypergraphView(record){const output=((record||{}).system_output)||{};return(output.hypergraph_view&&typeof output.hypergraph_view==="object")?output.hypergraph_view:{} }
+    function compactGraphLabel(label,size){size=size||4;var raw=text(label).trim();if(!raw)return[];var chars=Array.from(raw),lines=[];for(var i=0;i<chars.length;i+=size)lines.push(chars.slice(i,i+size).join(""));return lines}
+    function buildCapsulePath(lx,ty,rx,by){var l=Math.min(lx,rx),r=Math.max(lx,rx),t=Math.min(ty,by),b=Math.max(ty,by),cX=Math.min(40,Math.max(24,(r-l)*.18)),cY=Math.min(34,Math.max(18,(b-t)*.24));return"M "+(l+cX).toFixed(2)+" "+t.toFixed(2)+" C "+(l+cX*.28).toFixed(2)+" "+t.toFixed(2)+", "+l.toFixed(2)+" "+(t+cY*.36).toFixed(2)+", "+l.toFixed(2)+" "+(t+cY).toFixed(2)+" L "+l.toFixed(2)+" "+(b-cY).toFixed(2)+" C "+l.toFixed(2)+" "+(b-cY*.36).toFixed(2)+", "+(l+cX*.28).toFixed(2)+" "+b.toFixed(2)+", "+(l+cX).toFixed(2)+" "+b.toFixed(2)+" L "+(r-cX).toFixed(2)+" "+b.toFixed(2)+" C "+(r-cX*.28).toFixed(2)+" "+b.toFixed(2)+", "+r.toFixed(2)+" "+(b-cY*.36).toFixed(2)+", "+r.toFixed(2)+" "+(b-cY).toFixed(2)+" L "+r.toFixed(2)+" "+(t+cY).toFixed(2)+" C "+r.toFixed(2)+" "+(t+cY*.36).toFixed(2)+", "+(r-cX*.28).toFixed(2)+" "+t.toFixed(2)+", "+(r-cX).toFixed(2)+" "+t.toFixed(2)+" Z"}
+    function adjustReasoningGraphZoom(cid,delta){var n=$(cid);if(!n)return;n.dataset.zoom=String(Math.min(1.9,Math.max(0.5,Number(n.dataset.zoom||.88)+Number(delta||0))));renderReasoningGraph(cid,getRecordHypergraphView(state.selectedProjectRecord))}
+    function resetReasoningGraphZoom(cid){var n=$(cid);if(!n)return;n.dataset.zoom="0.88";n.dataset.panX="0";n.dataset.panY="0";renderReasoningGraph(cid,getRecordHypergraphView(state.selectedProjectRecord))}
+    function clampRGPan(root,px,py){var st=root.querySelector(".reasoning-visual-stage");if(!st)return{panX:px,panY:py};var z=Number(root.dataset.zoom||.7)||.7,bw=Number(root.dataset.baseWidth||1180)||1180,bh=Number(root.dataset.baseHeight||560)||560,vw=st.clientWidth||0,vh=st.clientHeight||0,cw=bw*z,ch=bh*z,nx=Number(px||0),ny=Number(py||0);if(cw<=vw)nx=(vw-cw)/2;else nx=Math.min(24,Math.max(vw-cw-24,nx));if(ch<=vh)ny=(vh-ch)/2;else ny=Math.min(24,Math.max(vh-ch-24,ny));return{panX:nx,panY:ny}}
+    function applyRGTransform(cid){var root=$(cid);if(!root)return;var st=root.querySelector(".reasoning-visual-stage"),svg=st?st.querySelector("svg"):null;if(!st||!svg)return;var z=Number(root.dataset.zoom||.7)||.7,cl=clampRGPan(root,Number(root.dataset.panX||0)||0,Number(root.dataset.panY||0)||0);root.dataset.panX=String(cl.panX);root.dataset.panY=String(cl.panY);svg.style.transformOrigin="top left";svg.style.transform="translate("+cl.panX+"px,"+cl.panY+"px) scale("+z+")"}
+    function bindRGPan(cid){var root=$(cid);if(!root)return;var st=root.querySelector(".reasoning-visual-stage");if(!st)return;var svg=st.querySelector("svg");if(!svg)return;var drag=false,sx=0,sy=0,bpx=0,bpy=0;function stop(){drag=false;st.classList.remove("dragging")}st.addEventListener("pointerdown",function(e){if(e.button!==0)return;drag=true;sx=e.clientX;sy=e.clientY;bpx=Number(root.dataset.panX||0)||0;bpy=Number(root.dataset.panY||0)||0;st.classList.add("dragging");try{st.setPointerCapture(e.pointerId)}catch(_e){}e.preventDefault()});st.addEventListener("pointermove",function(e){if(!drag)return;root.dataset.panX=String(bpx+e.clientX-sx);root.dataset.panY=String(bpy+e.clientY-sy);applyRGTransform(cid);e.preventDefault()});st.addEventListener("pointerup",stop);st.addEventListener("pointercancel",stop);st.addEventListener("dragstart",function(e){e.preventDefault()});applyRGTransform(cid)}
+    function applyRGFocus(cid,en){var root=$(cid);if(!root)return;var ae=text(en).trim();root.querySelectorAll(".reasoning-edge-card[data-edge-name]").forEach(function(card){var m=text(card.dataset.edgeName).trim()===ae,col=text(card.dataset.edgeColor).trim()||"#2f4b7c";card.classList.toggle("is-focused",Boolean(ae)&&m);card.classList.toggle("is-muted",Boolean(ae)&&!m);card.style.borderColor=(ae&&m)?graphRgba(col,.38):"";card.style.background=(ae&&m)?"linear-gradient(180deg,"+graphRgba(col,.14)+" 0%,rgba(255,255,255,0.98) 100%)":""});root.querySelectorAll(".reasoning-cluster-halo[data-edge-name]").forEach(function(s){s.style.opacity=(ae&&text(s.dataset.edgeName).trim()===ae)?"1":"0"});root.querySelectorAll(".reasoning-graph-edge[data-edge-name]").forEach(function(l){var m=text(l.dataset.edgeName).trim()===ae;l.style.opacity=ae?(m?"1":"0.16"):"1"});root.querySelectorAll(".reasoning-hyperedge-node[data-edge-name]").forEach(function(b){var m=text(b.dataset.edgeName).trim()===ae,col=text(b.dataset.edgeColor).trim()||"#2f4b7c";b.style.fill=(ae&&m)?col:"#2f4b7c";b.style.stroke=(ae&&m)?graphRgba(col,.28):"#fff";b.style.strokeWidth=(ae&&m)?"2.8":"1.6";b.style.opacity=ae?(m?"1":"0.52"):"1"})}
+    function bindRGFocus(cid){var root=$(cid);if(!root)return;function tf(en){if(text(root.dataset.pinnedEdge||"").trim())return;applyRGFocus(cid,en)}function tp(en){var t=text(en).trim(),cur=text(root.dataset.pinnedEdge||"").trim();root.dataset.pinnedEdge=cur===t?"":t;applyRGFocus(cid,root.dataset.pinnedEdge||"")}root.querySelectorAll(".reasoning-edge-card[data-edge-name],.reasoning-hyperedge-hit[data-edge-name]").forEach(function(tgt){var en=text(tgt.dataset.edgeName).trim();if(!en)return;tgt.addEventListener("mouseenter",function(){tf(en)});tgt.addEventListener("mouseleave",function(){tf("")});tgt.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();tp(en)})})}
+    function getECol(hyperedges,edgeColorMap,en){var d=edgeColorMap[en],nc=null;for(var i=0;i<hyperedges.length;i++){if(text(hyperedges[i].label||hyperedges[i].edge_type||"").trim()===en){nc=hyperedges[i].color;break}}return normalizeGraphHexColor(d||nc,"#2f4b7c")}
+    function renderReasoningGraph(containerId,view){var node=$(containerId);if(!node)return;var graph=(view&&typeof view==="object")?view:{};var nodes=Array.isArray(graph.nodes)?graph.nodes:[];var edges=Array.isArray(graph.edges)?graph.edges:[];var closureRows=Array.isArray(graph.closure)?graph.closure:[];var legendMap=(graph.legend&&typeof graph.legend==="object")?graph.legend:{};if(!nodes.length){node.innerHTML='<div class="empty">暂无图谱数据</div>';return}var cleanNodes=nodes.filter(function(i){return i&&typeof i==="object"});var nodeMap=new Map(cleanNodes.map(function(i){return[String(i.id||""),i]}));var hyperedges=cleanNodes.filter(function(i){return text(i.kind||"").trim()==="hyperedge"});var zoom=Math.min(1.9,Math.max(0.5,Number(node.dataset.zoom||.88)));node.dataset.zoom=String(zoom);var closureMap=new Map(closureRows.filter(function(i){return i&&typeof i==="object"}).map(function(i){return[text(i.hyperedge_type||"").trim(),i]}));var edgeNodeMap=new Map(),edgeMemberMap=new Map();var edgeColorMap=(legendMap.hyperedge_color&&typeof legendMap.hyperedge_color==="object")?legendMap.hyperedge_color:{};edges.forEach(function(edge){var source=text((edge||{}).source||"").trim(),target=text((edge||{}).target||"").trim();if(!source.startsWith("edge::"))return;var en=source.replace(/^edge::/,""),ni=nodeMap.get(target);if(!ni)return;if(!edgeNodeMap.has(en))edgeNodeMap.set(en,[]);if(!edgeMemberMap.has(en))edgeMemberMap.set(en,[]);edgeNodeMap.get(en).push({label:text(ni.node_name||ni.label||"").trim()||"未命名",status:text((edge||{}).status||ni.status||"").trim()==="missing"?"missing":"present",abnormal:Boolean(ni.abnormal)});edgeMemberMap.get(en).push(ni)});var W=1180,H=560,pX=88,pY=76;var xs=cleanNodes.map(function(i){return Number(i.x||0)}),ys=cleanNodes.map(function(i){return Number(i.y||0)});var mnX=Math.min.apply(null,xs.concat([-5])),mxX=Math.max.apply(null,xs.concat([5])),mnY=Math.min.apply(null,ys.concat([-5])),mxY=Math.max.apply(null,ys.concat([5]));var spX=Math.max(1,mxX-mnX),spY=Math.max(1,mxY-mnY);function toX(v){return pX+((Number(v||0)-mnX)/spX)*(W-pX*2)}function toY(v){return H-pY-((Number(v||0)-mnY)/spY)*(H-pY*2)}
+    var edgeSvg=edges.map(function(edge){var src=nodeMap.get(String((edge||{}).source||"")),tgt=nodeMap.get(String((edge||{}).target||""));if(!src||!tgt)return"";var missing=text((edge||{}).status||"").trim()==="missing";var en=text((edge||{}).edge_type||text(src.edge_type||src.label||"").trim()).trim();return'<line class="reasoning-graph-edge" data-edge-name="'+esc(en)+'" x1="'+toX(src.x).toFixed(2)+'" y1="'+toY(src.y).toFixed(2)+'" x2="'+toX(tgt.x).toFixed(2)+'" y2="'+toY(tgt.y).toFixed(2)+'" stroke="'+(missing?"#cbd5e1":"#9ecae1")+'" stroke-width="'+(missing?"1.8":"2.2")+'" '+(missing?'stroke-dasharray="6 6"':"")+' />'}).join("");
+    var clusterSvg=hyperedges.map(function(en){var name=text(en.label||en.edge_type||"").trim();var members=[en].concat(edgeMemberMap.get(name)||[]);if(!members.length)return"";var pxs=members.map(function(i){return toX(i.x)}),pys=members.map(function(i){return toY(i.y)});var col=getECol(hyperedges,edgeColorMap,name);var rX=Math.max(12,Math.min.apply(null,pxs)-54),rX2=Math.min(W-12,Math.max.apply(null,pxs)+54),rY=Math.max(12,Math.min.apply(null,pys)-48),rY2=Math.min(H-12,Math.max.apply(null,pys)+52);return'<path class="reasoning-cluster-halo" data-edge-name="'+esc(name)+'" d="'+buildCapsulePath(rX,rY,rX2,rY2)+'" fill="'+graphRgba(col,.11)+'" stroke="'+graphRgba(col,.32)+'" stroke-width="1.4" stroke-dasharray="8 8" opacity="0" pointer-events="none"></path>'}).join("");
+    var nodeSvg=cleanNodes.map(function(item){var kind=text(item.kind||"").trim();var x=toX(item.x).toFixed(2),y=toY(item.y).toFixed(2);var label=text(item.label||item.node_name||"").trim()||"未命名";if(kind==="hyperedge"){var en=text(item.edge_type||item.label||"").trim(),ec=getECol(hyperedges,edgeColorMap,en);var lines=compactGraphLabel(label,4);var ts=lines.map(function(l,i){return'<tspan x="'+x+'" dy="'+(i===0?0:14)+'">'+esc(l)+'</tspan>'}).join("");return'<g class="reasoning-hyperedge-hit" data-edge-name="'+esc(en)+'" style="cursor:pointer"><rect class="reasoning-hyperedge-node" data-edge-name="'+esc(en)+'" data-edge-color="'+esc(ec)+'" x="'+(Number(x)-18).toFixed(2)+'" y="'+(Number(y)-18).toFixed(2)+'" width="36" height="36" rx="8" fill="'+esc(ec)+'" stroke="#ffffff" stroke-width="1.6"></rect><text x="'+x+'" y="'+(Number(y)-30).toFixed(2)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">'+ts+'</text></g>'}var fill=item.abnormal?"#d62728":(text(item.status||"").trim()==="missing"?"#bdbdbd":"#1f77b4");var r=item.abnormal?9.5:7.5;return'<g><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="#ffffff" stroke-width="1.4"></circle></g>'}).join("");
+    var cards=hyperedges.map(function(en){var name=text(en.label||en.edge_type||"").trim(),ec=getECol(hyperedges,edgeColorMap,name);var cl=closureMap.get(name)||{};var es=text(cl.status||en.status||"").trim(),isCl=es==="closed";var rules=Array.isArray(cl.rules)?cl.rules.map(function(v){return text(v).trim()}).filter(Boolean):[];var nrs=(edgeNodeMap.get(name)||[]).sort(function(a,b){function rk(r){return r.abnormal?0:(r.status==="missing"?1:2)}return rk(a)-rk(b)});var nc=nrs.length?nrs.map(function(r){return'<span class="reasoning-node-pill '+(r.abnormal?"abnormal":(r.status==="missing"?"missing":""))+'">'+esc(r.label)+'</span>'}).join(""):'<span style="color:#94a3b8">暂无节点</span>';var meta=["闭环状态："+(isCl?"已闭环":"存在断裂"),rules.length?"关联规则："+rules.join("、"):""].filter(Boolean).join("<br/>");return'<div class="reasoning-edge-card" data-edge-name="'+esc(name)+'" data-edge-color="'+esc(ec)+'" tabindex="0"><div class="reasoning-edge-head"><div class="reasoning-edge-title"><span class="reasoning-edge-icon" style="background:'+esc(ec)+';box-shadow:0 0 0 3px '+esc(graphRgba(ec,.08))+'"></span><div class="reasoning-edge-name">'+esc(name||"未命名超边")+'</div></div><span class="reasoning-chip '+(isCl?"ok":"alert")+'">'+(isCl?"已闭环":"存在断裂")+'</span></div><div class="reasoning-node-cloud">'+nc+'</div><div class="reasoning-edge-meta">'+(meta||"暂无补充说明")+'</div></div>'}).join("");
+    var svgW=Math.round(W*zoom),svgH=Math.round(H*zoom);
+    node.innerHTML='<div class="reasoning-graph-inner"><div class="reasoning-visual-toolbar"><div class="reasoning-visual-title">图形视图</div><div class="reasoning-zoom-controls"><button type="button" class="reasoning-zoom-btn" onclick="adjustReasoningGraphZoom(\''+containerId+'\',-0.12)">-</button><span class="reasoning-zoom-label">'+Math.round(zoom*100)+'%</span><button type="button" class="reasoning-zoom-btn" onclick="adjustReasoningGraphZoom(\''+containerId+'\',0.12)">+</button><button type="button" class="reasoning-zoom-btn" onclick="resetReasoningGraphZoom(\''+containerId+'\')">重置</button></div></div><div class="reasoning-graph-legend"><span class="reasoning-legend-item"><span class="reasoning-legend-square"></span>超边</span><span class="reasoning-legend-item"><span class="reasoning-legend-dot" style="background:#1f77b4"></span>已识别节点</span><span class="reasoning-legend-item"><span class="reasoning-legend-dot" style="background:#bdbdbd"></span>缺失节点</span><span class="reasoning-legend-item"><span class="reasoning-legend-dot" style="background:#d62728"></span>异常节点</span></div><div class="reasoning-visual-stage"><svg viewBox="0 0 '+W+' '+H+'" width="'+svgW+'" height="'+svgH+'" role="img" style="display:block;width:'+svgW+'px;height:'+svgH+'px;background:#fff"><rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#ffffff"></rect><g>'+clusterSvg+'</g><g>'+edgeSvg+'</g><g>'+nodeSvg+'</g></svg></div><div class="reasoning-map">'+(cards||'<div class="empty">暂无图谱数据</div>')+'</div></div>';
+    node.dataset.baseWidth=String(W);node.dataset.baseHeight=String(H);if(!node.dataset.panX)node.dataset.panX="0";if(!node.dataset.panY)node.dataset.panY="0";bindRGPan(containerId);bindRGFocus(containerId);applyRGFocus(containerId,node.dataset.pinnedEdge||"")}
+    function renderProjects(){const rows=Array.isArray((state.dashboard||{}).project_index)?state.dashboard.project_index:[];const host=$("projectIndexList");host.innerHTML=rows.length?rows.slice(0,12).map(it=>`<article class="index-card ${state.selectedProjectId===text(it.project_id).trim()?"active":""}" data-project-open="${esc(text(it.project_id||""))}" role="button" tabindex="0"><div class="index-top"><div><div class="index-title">${esc(text(it.project_name||it.project_id||"未命名项目"))}</div><div class="tiny">${esc(text(it.student_name||"-"))}${text(it.class_name||"").trim()?` · ${esc(text(it.class_name||""))}`:""}${text(it.project_type_label||"").trim()?` · ${esc(text(it.project_type_label||""))}`:""}</div></div><span class="badge">${esc(num(it.score_total_100||0,2))}</span></div><div class="pill-row" style="margin-top:10px"><span class="tiny-pill">类型 ${esc(text(it.project_type_label||"未标注"))}</span><span class="tiny-pill">风险 ${esc(num(it.risk_index||0,2))}</span><span class="tiny-pill">高风险 ${esc(text(it.high_issue_count||0))}</span><span class="tiny-pill">问题 ${esc(text(it.issue_count||0))}</span><span class="tiny-pill">V${esc(text(it.version||0))}</span></div></article>`).join(""):`<div class="empty">当前没有可浏览的项目。</div>`}
+    function latestRecord(rows){const list=Array.isArray(rows)?rows.slice():[];if(!list.length)return null;list.sort((a,b)=>{const av=Number(((a.artifact_info||{}).version)||0),bv=Number(((b.artifact_info||{}).version)||0);if(av!==bv)return bv-av;return text((b.artifact_info||{}).submit_time||"").localeCompare(text((a.artifact_info||{}).submit_time||""))});return list[0]||null}
+    function dimMap(record){const raw=(((((record||{}).system_output||{}).initial_score)||{}).dimension_scores)||{};return raw&&typeof raw==="object"?raw:{}}
+    function issues(record){const out=((record||{}).system_output)||{};return Array.isArray(out.consistency_issues_top3)&&out.consistency_issues_top3.length?out.consistency_issues_top3:(Array.isArray(out.consistency_issues)?out.consistency_issues:[])}
+    function radar(id,map,title,max=10){const host=$(id),entries=Object.entries(map||{}).filter(([k])=>text(k).trim());if(!host)return;if(!entries.length){host.innerHTML=`<div class="empty">暂无可绘制雷达图的数据。</div>`;return}if(typeof Plotly==="undefined"){host.innerHTML=`<div class="empty">${esc(title)}</div>`;return}try{Plotly.purge(host)}catch(_e){}host.innerHTML="";const labels=entries.map(([k])=>k),vals=entries.map(([,v])=>Number(v||0));Plotly.react(host,[{type:"scatterpolar",theta:labels.concat(labels[0]),r:vals.concat(vals[0]),fill:"toself",line:{color:"#2f4b63",width:2.5},fillcolor:"rgba(75,124,173,.22)",marker:{color:"#2f4b63",size:6},hovertemplate:"%{theta}: %{r:.2f}<extra></extra>"}],{title:{text:title,font:{size:14,color:"#13263e"}},paper_bgcolor:"rgba(255,255,255,0)",plot_bgcolor:"rgba(255,255,255,0)",margin:{l:28,r:28,t:54,b:24},polar:{bgcolor:"rgba(255,255,255,0)",radialaxis:{range:[0,max],tickfont:{size:10,color:"#6b7b8c"},gridcolor:"#dce7f2",linecolor:"#dce7f2"},angularaxis:{tickfont:{size:11,color:"#3b4e62"},gridcolor:"#edf3f8",linecolor:"#edf3f8"}}},{displayModeBar:false,responsive:true})}
+    function emptyProject(msg){$("projectDetailBadge").textContent="未选项目";$("projectDetailBody").innerHTML=`<div class="empty">${esc(text(msg||"请选择左侧项目卡片"))}</div>`}
+    function syncFromProject(record,silent=false){if(!record)return;const stu=((record||{}).student_info)||{},sid=text(stu.student_id||"").trim(),cls=text(stu.class||"").trim();if(sid)state.selectedStudentId=sid;if(cls)state.selectedClassName=cls;renderStudentSelect();renderClassSelect();if(!silent){if(state.selectedStudentId)loadStudent(state.selectedStudentId);if(state.selectedClassName)loadClass(state.selectedClassName)}}
+    function renderProject(record){if(!record){emptyProject("当前项目详情未加载。");return}state.selectedProjectRecord=record;const art=(record.artifact_info||{}),stu=(record.student_info||{}),score=((((record.system_output||{}).initial_score)||{})),total=Number(score.weighted_total_100||0),list=issues(record),projectId=text(record.project_id||"").trim();$("projectDetailBadge").textContent=text(art.project_name||record.project_id||"项目详情");$("projectDetailBody").innerHTML=`<div class="stat-grid"><div class="detail-stat"><div class="tiny">项目总分</div><div class="identity-name" style="font-size:22px">${esc(num(total,2))}</div></div><div class="detail-stat"><div class="tiny">当前版本</div><div class="identity-name" style="font-size:22px">V${esc(text(art.version||0))}</div></div><div class="detail-stat"><div class="tiny">问题数量</div><div class="identity-name" style="font-size:22px">${esc(text(list.length))}</div></div></div><div class="mini-card"><div class="mini-title">${esc(text(art.project_name||record.project_id||"未命名项目"))}</div><div class="tiny">项目类型：${esc(text(art.project_type_label||"未标注"))}</div><div class="tiny">学生：${esc(text(stu.name||"-"))}${text(stu.student_id||"").trim()?`（${esc(text(stu.student_id||""))}）`:""}</div><div class="tiny">班级：${esc(text(stu.class||"-"))}</div><div class="tiny">提交时间：${esc(text(art.submit_time||"-"))}</div><div class="panel-actions" style="margin-top:12px"><button class="secondary" type="button" data-open-hypergraph="true">🔬 超图质量评估</button></div></div><div class="plot" id="projectRadar"></div><div><div class="mini-title">高风险问题</div><div class="issue-list" id="projectIssueList" style="margin-top:10px"></div></div>`;radar("projectRadar",dimMap(record),`项目评分雷达图：${text(art.project_name||record.project_id||"")}`,10);$("projectIssueList").innerHTML=list.length?list.slice(0,4).map(it=>`<div class="issue-item"><strong>${esc(text(it.rule_id||"-"))} ${esc(text(it.name||""))}</strong><span>${esc(text(it.reason||it.description||it.llm_reason||"暂无说明"))}</span></div>`).join(""):`<div class="empty">当前版本暂无高风险规则命中。</div>`}
+    function kgProjectOptions(){const rows=Array.isArray((state.dashboard||{}).project_index)?state.dashboard.project_index:[],map=new Map();rows.forEach(it=>{const value=text(it.project_id||"").trim();if(!value||map.has(value))return;const name=text(it.project_name||value).trim()||value;map.set(value,{scope_type:"project",scope_value:value,name,label:name})});return Array.from(map.values())}
+    function kgCaseCategory(item){const category=text(item&&item.category||"").trim();if(category)return category;const source=text(item&&item.source_file||item&&item.scope_value||"").replace(/\\/g,"/").trim();const head=source.split("/")[0].trim();if(["世纪杯","互联网+","创新创业","挑战杯"].includes(head))return head;return"其他案例"}
+    function kgScopeCatalog(){const payload=state.kg||{},catalog=payload&&payload.scope_catalog&&typeof payload.scope_catalog==="object"?payload.scope_catalog:{},projects=Array.isArray(catalog.projects)&&catalog.projects.length?catalog.projects:kgProjectOptions(),cases=(Array.isArray(catalog.cases)?catalog.cases:[]).map(item=>({...item,category:kgCaseCategory(item)}));return{projects,cases}}
+    function renderKgScopeSelect(){const host=$("kgProjectScopeSelect");if(!host)return;const catalog=kgScopeCatalog(),projects=Array.isArray(catalog.projects)?catalog.projects:[],cases=Array.isArray(catalog.cases)?catalog.cases:[],exists=[...projects,...cases].some(item=>text(item.scope_type||"").trim()===state.kgScopeType&&text(item.scope_value||"").trim()===state.kgScopeValue);if((state.kgScopeType||state.kgScopeValue)&&!exists){state.kgScopeType="";state.kgScopeValue=""}const projectHtml=projects.map(item=>{const value=text(item.scope_value||"").trim(),label=text(item.name||value).trim()||value;return`<option value="${esc(value)}" data-scope-type="project" ${state.kgScopeType==="project"&&value===state.kgScopeValue?"selected":""}>${esc(label)}</option>`}).join(""),caseOrder=["世纪杯","互联网+","创新创业","挑战杯","其他案例"],casesByCategory=new Map();cases.forEach(item=>{const category=kgCaseCategory(item);if(!casesByCategory.has(category))casesByCategory.set(category,[]);casesByCategory.get(category).push(item)});const orderedCaseCategories=[...caseOrder.filter(category=>casesByCategory.has(category)),...Array.from(casesByCategory.keys()).filter(category=>!caseOrder.includes(category)).sort((a,b)=>a.localeCompare(b,"zh-CN"))],caseHtml=orderedCaseCategories.map(category=>`<optgroup label="${esc(category)}">${(casesByCategory.get(category)||[]).map(item=>{const value=text(item.scope_value||"").trim(),label=text(item.name||value).trim()||value;return`<option value="${esc(value)}" data-scope-type="case" ${state.kgScopeType==="case"&&value===state.kgScopeValue?"selected":""}>${esc(label)}</option>`}).join("")}</optgroup>`).join("");host.innerHTML=`<option value="" ${!state.kgScopeType&&!state.kgScopeValue?"selected":""}>全部项目 / 案例</option>${projectHtml?`<optgroup label="学生提交项目">${projectHtml}</optgroup>`:""}${caseHtml}`}
+    function studentOptions(){const projectRows=Array.isArray((state.dashboard||{}).project_index)?state.dashboard.project_index:[],users=Array.isArray(state.users)?state.users:[],map=new Map();projectRows.forEach(i=>{const value=text(i.student_id||"").trim();if(!value||map.has(value))return;map.set(value,{value,label:`${text(i.student_name||value).trim()}${text(i.class_name||"").trim()?` · ${text(i.class_name||"").trim()}`:""}`})});if(map.size)return Array.from(map.values());users.filter(i=>text(i.role||"").trim()==="student").forEach(i=>{const value=text(i.user_id||i.student_id||"").trim();if(!value||map.has(value))return;map.set(value,{value,label:`${text(i.user_name||value).trim()}${text(i.class_name||"").trim()?` · ${text(i.class_name||"").trim()}`:""}`})});return Array.from(map.values())}
+    function classOptions(){const classRows=Array.isArray((state.dashboard||{}).class_index)?state.dashboard.class_index:[],classMap=new Map();classRows.forEach(i=>{const name=text(i.class_name||"").trim();if(!name||classMap.has(name))return;classMap.set(name,{projectCount:Number(i.project_count||0),studentCount:Number(i.student_count||0)})});const teacher=(Array.isArray(state.teachers)?state.teachers:[]).find(i=>text(i.user_id||"").trim()===state.selectedTeacherId)||{},managed=uniq(Array.isArray(teacher.managed_classes)?teacher.managed_classes:[]),preferred=managed.length?managed.filter(name=>classMap.has(name)):Array.from(classMap.keys());const names=preferred.length?preferred:managed;return names.filter(Boolean).map(name=>{const meta=classMap.get(name)||null;return{value:name,label:meta?`${name} · ${meta.projectCount}个项目`:name}})}
+    function renderStudentSelect(){const host=$("studentSelect"),opts=studentOptions();if(!opts.length)state.selectedStudentId="";else if(!opts.some(o=>o.value===state.selectedStudentId))state.selectedStudentId=opts[0].value;host.innerHTML=opts.length?opts.map(o=>`<option value="${esc(o.value)}" ${o.value===state.selectedStudentId?"selected":""}>${esc(o.label)}</option>`).join(""):`<option value="">暂无学生</option>`}
+    function renderClassSelect(){const host=$("classSelect"),opts=classOptions();if(!opts.length)state.selectedClassName="";else if(!opts.some(o=>o.value===state.selectedClassName))state.selectedClassName=opts[0].value;host.innerHTML=opts.length?opts.map(o=>`<option value="${esc(o.value)}" ${o.value===state.selectedClassName?"selected":""}>${esc(o.label)}</option>`).join(""):`<option value="">暂无班级</option>`}
+    function renderTeacherSelect(){const host=$("teacherSelect"),rows=Array.isArray(state.teachers)?state.teachers:[];if(!rows.some(i=>text(i.user_id||"").trim()===state.selectedTeacherId)&&rows.length)state.selectedTeacherId=text(rows[0].user_id||"").trim();host.innerHTML=rows.length?rows.map(i=>{const v=text(i.user_id||"").trim(),name=text(i.user_name||v).trim()||v,label=name===v?name:`${name}（${v}）`;return`<option value="${esc(v)}" ${v===state.selectedTeacherId?"selected":""}>${esc(label)}</option>`}).join(""):`<option value="">暂无教师账号</option>`}
+    function resolvePortraitTypeBreakdown(mix, explicitBreakdown){
+      const source=mix&&typeof mix==="object"?mix:{};
+      const segments=(Array.isArray(source.segments)?source.segments:[]).filter(it=>it&&typeof it==="object");
+      if(segments.some(it=>text(it.mode_dimension_label||"").trim()))return segments;
+      return (Array.isArray(explicitBreakdown)?explicitBreakdown:[]).filter(it=>it&&typeof it==="object");
+    }
+    function renderPortraitTypeBreakdownCards(items,emptyText="暂无类型分轨数据。"){
+      const rows=(Array.isArray(items)?items:[]).filter(it=>it&&typeof it==="object");
+      if(!rows.length)return`<div class="empty">${esc(emptyText)}</div>`;
+      return`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">${rows.map(it=>{const label=text(it.label||"").trim()||"项目类型",modeLabel=text(it.mode_dimension_label||"").trim(),modeScore=Number(it.mode_dimension_score_10||0),projectCount=Number(it.project_count||0),versionCount=Number(it.version_count||0),avgTotal=Number(it.avg_total_score_100||0),summary=text(it.summary||"").trim(),weakest=(Array.isArray(it.weakest_dimensions)?it.weakest_dimensions:[]).map(row=>`${text((row||{}).dimension||"").trim()} ${num((row||{}).avg_score_10||0,2)}`).filter(Boolean).join("、"),samples=(Array.isArray(it.sample_projects)?it.sample_projects:[]).map(row=>text(row||"").trim()).filter(Boolean).slice(0,2);return`<div class="list-item"><div class="mini-top"><div><div class="mini-title">${esc(label)}</div><div class="tiny">项目 ${esc(String(projectCount))} 个 · 版本 ${esc(String(versionCount))} 个 · 最近项目均分 ${esc(num(avgTotal,2))}</div></div>${modeLabel?`<span class="tiny-pill">${esc(modeLabel)} ${esc(num(modeScore,2))}/10</span>`:``}</div>${summary?`<div class="text-flow" style="margin-top:8px">${esc(summary)}</div>`:``}${weakest?`<div class="tiny" style="margin-top:8px">优先补位：${esc(weakest)}</div>`:``}${samples.length?`<div class="tiny" style="margin-top:6px">样本：${esc(samples.join("；"))}</div>`:``}</div>`}).join("")}</div>`;
+    }
+    function buildClassOverviewMarkup(data){
+      if(!data)return`<div class="empty">请选择班级后查看洞察。</div>`;
+      const st=data.statistics||{},cover=Array.isArray(data.coverage_summary)?data.coverage_summary:[],mist=Array.isArray(data.top_5_common_mistakes)?data.top_5_common_mistakes:[],risk=Array.isArray(data.high_risk_projects)?data.high_risk_projects:[],mix=data.project_type_mix&&typeof data.project_type_mix==="object"?data.project_type_mix:{},mixSeg=Array.isArray(mix.segments)?mix.segments:[],mixSummary=text(mix.summary||"").trim(),typeBreakdown=resolvePortraitTypeBreakdown(mix,data.type_specific_breakdown);
+      return`${mixSummary?`<div class="summary-block"><div class="mini-title">项目类型口径</div><div class="text-flow" style="margin-top:8px">${esc(mixSummary)}</div><div class="pill-row" style="margin-top:10px">${mixSeg.map(it=>`<span class="tiny-pill">${esc(text(it.label||"").trim()||"项目类型")} ${esc(text(it.project_count||0))} 项</span>`).join("")||`<span class="tiny-pill">暂无类型分布</span>`}</div></div>`:""}${typeBreakdown.length?`<div class="summary-block"><div class="mini-title">类型分轨</div><div class="text-flow" style="margin-top:8px">班级画像会先分别判断商业项目与公益项目，再做全班聚合，不会用单一口径覆盖所有项目。</div><div style="margin-top:12px">${renderPortraitTypeBreakdownCards(typeBreakdown)}</div></div>`:""}<div class="stat-grid"><div class="detail-stat"><div class="tiny">班级</div><div class="identity-name" style="font-size:20px">${esc(text(data.class_name||state.selectedClassName||"-"))}</div></div><div class="detail-stat"><div class="tiny">项目数</div><div class="identity-name" style="font-size:20px">${esc(text(st.total_projects||0))}</div></div><div class="detail-stat"><div class="tiny">班级平均分</div><div class="identity-name" style="font-size:20px">${esc(num(st.average_total_score_100||0,2))}</div></div></div><div class="summary-block"><div class="mini-title">维度掌握率</div><div class="bar-list" style="margin-top:10px">${cover.slice(0,5).map(it=>`<div><div class="bar-meta"><span>${esc(text(it.dimension||""))}</span><strong>${esc(num(it.mastery_rate||0,2))}%</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(0,Math.min(100,Number(it.mastery_rate||0)))}%"></div></div></div>`).join("")||`<div class="empty">暂无维度数据</div>`}</div></div><div class="summary-block"><div class="mini-title">共性问题</div><div class="card-list" style="margin-top:10px">${mist.slice(0,5).map(it=>`<div class="list-item">${esc(text(it.rule_id||"-"))} · ${esc(text(it.mistake_name||""))} · 命中 ${esc(text(it.count||0))}</div>`).join("")||`<div class="empty">暂无共性问题</div>`}</div></div><div class="summary-block"><div class="mini-title">高风险项目</div><div class="card-list" style="margin-top:10px">${risk.slice(0,4).map(it=>`<div class="list-item"><strong>${esc(text(it.project_name||it.project_id||"项目"))}</strong><br/>学生：${esc(text(it.student_name||"-"))} · 风险 ${esc(num(it.risk_index||0,2))}<br/>${esc((Array.isArray(it.reasons)?it.reasons:[]).slice(0,2).join("；")||"暂无原因")}</div>`).join("")||`<div class="empty">暂无高风险项目</div>`}</div></div>`;
+    }
+    function renderStudent(){
+      const data=state.studentProfile||null,profile=((data||{}).profile)||{},host=$("studentPortraitBody");
+      if(!host)return;
+      if(!profile||!Array.isArray(profile.labels)||!profile.labels.length){
+        host.innerHTML=`<div class="empty">当前没有可展示的学生画像。管理员端现只展示已有项目记录的学生；如果刚产生新记录，请刷新控制台后重试。</div>`;
+        return;
+      }
+      const map={},explain=profile.explain_map&&typeof profile.explain_map==="object"?profile.explain_map:{},narrative=profile.narrative&&typeof profile.narrative==="object"?profile.narrative:{},evidence=Array.isArray(profile.quoted_evidence)?profile.quoted_evidence:[],projectTypeMix=data&&data.project_type_mix&&typeof data.project_type_mix==="object"?data.project_type_mix:(profile.project_type_mix&&typeof profile.project_type_mix==="object"?profile.project_type_mix:{}),mixSummary=text(projectTypeMix.summary||"").trim(),typeBreakdown=resolvePortraitTypeBreakdown(projectTypeMix,profile.type_specific_breakdown),storyParts=[text(narrative.overall||"").trim(),...(Array.isArray(narrative.strengths)?narrative.strengths:[]),...(Array.isArray(narrative.risks)?narrative.risks:[]),...(Array.isArray(narrative.next_actions)?narrative.next_actions:[])].map(v=>text(v).trim()).filter(Boolean),storyText=storyParts.join(" ")||profile.labels.map((label,idx)=>`${text(label)}${num((profile.values||[])[idx]||0,2)}分，${text((explain[label]||{}).reason||((profile.reasons||[])[idx]||"暂无说明"))}`).join(" ");
+      profile.labels.forEach((label,idx)=>map[label]=Number((profile.values||[])[idx]||0));
+      host.innerHTML=`<div class="portrait-grid"><div class="summary-block"><div class="mini-top"><div><div class="mini-title">${esc(text((data||{}).student_name||state.selectedStudentId||"学生"))}画像总览</div><div class="tiny">画像基于项目版本表现与对话证据综合生成。</div></div><span class="badge">${esc(text(profile.narrative_source==="llm"?"LLM分析":"规则分析"))}</span></div><div class="plot" id="studentRadar" style="min-height:300px;margin-top:8px"></div><div class="pill-row" style="margin-top:10px">${profile.labels.map((label,idx)=>`<span class="tiny-pill">${esc(text(label||""))} ${esc(num((profile.values||[])[idx]||0,2))}</span>`).join("")}</div></div><div class="summary-block"><div class="mini-top"><div class="mini-title">连贯评价</div><span class="tiny-pill">版本 ${esc(text((data||{}).version_count||0))}</span></div>${mixSummary?`<div class="text-flow" style="margin-top:10px">${esc(mixSummary)}</div>`:``}<div class="text-flow" style="margin-top:${mixSummary?8:10}px">${esc(storyText)}</div><div class="pill-row" style="margin-top:12px"><span class="tiny-pill">平均总分 ${esc(num(profile.avg_total_100||0,2))}</span><span class="tiny-pill">最近得分 ${esc(num(profile.latest_total_100||0,2))}</span><span class="tiny-pill">平均能力 ${esc(num(profile.avg_ability_10||0,2))}/10</span><span class="tiny-pill">有效对话 ${esc(text(profile.conversation_turns||0))}</span></div>${typeBreakdown.length?`<div style="margin-top:14px"><div class="mini-title">类型分轨</div><div class="tiny" style="margin-top:4px">同一名学生同时存在商业项目和公益项目时，会先分类型计算，再汇总为个人画像。</div><div style="margin-top:10px">${renderPortraitTypeBreakdownCards(typeBreakdown)}</div></div>`:``}${evidence.length?`<div class="summary-block" style="margin-top:14px;padding:12px"><div class="mini-title">对话证据摘录</div><div class="card-list" style="margin-top:10px">${evidence.slice(0,3).map(it=>`<div class="list-item"><strong>${esc(text(it.round||"对话片段"))}</strong><br/>${esc(short(it.quote||"",120))}</div>`).join("")}</div></div>`:``}</div></div><div class="summary-block"><div class="mini-title">能力拆解</div><div class="card-list" style="margin-top:12px">${profile.labels.map((label,idx)=>{const item=explain[label]||{};return`<div class="list-item"><strong>${esc(text(label||""))} ${esc(num((profile.values||[])[idx]||0,2))}</strong><br/>${esc(text(item.reason||((profile.reasons||[])[idx]||"暂无说明")))}<br/><span class="tiny">项目侧 ${esc(num(item.score_based_score||0,2))} / 对话侧 ${esc(num(item.conversation_based_score||0,2))}</span></div>`}).join("")}</div></div>`;
+      radar("studentRadar",map,`学生能力雷达图：${text((data||{}).student_name||"")}`,10);
+    }
+    function teacherDimZh(key){const map={instructional_design:"教学设计",diagnostic_assessment:"诊断评估",intervention_execution:"干预执行",feedback_quality:"反馈质量",adaptive_learning:"自适应教学"};const raw=text(key||"").trim();return map[raw]||raw}
+    function renderClass(){if(state.teacherProfile)renderTeacher()}
+    function renderTeacher(){const data=state.teacherProfile||null,host=$("teacherOverviewBody");if(!data){host.innerHTML=`<div class="empty">请选择教师后查看画像。</div>`;return}const teacher=(Array.isArray(state.teachers)?state.teachers:[]).find(i=>text(i.user_id||"").trim()===state.selectedTeacherId)||{},scores=data.dimension_scores||{},diag=data.behavior_diagnosis||{},recs=Array.isArray(data.teaching_recommendations)?data.teaching_recommendations:[],managed=(Array.isArray(teacher.managed_classes)?teacher.managed_classes:[]).join("、")||"未配置";host.innerHTML=`<div class="mini-card"><div class="mini-title">${esc(text(data.teacher_name||teacher.user_name||state.selectedTeacherId||"教师"))}</div><div class="tiny">负责班级：${esc(managed)}</div></div><div class="summary-block"><div class="mini-title">教师能力维度</div><div class="bar-list" style="margin-top:10px">${Object.entries(scores).map(([k,v])=>`<div><div class="bar-meta"><span>${esc(teacherDimZh(k))}</span><strong>${esc(num(v||0,1))}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(0,Math.min(100,Number(v||0)))}%"></div></div></div>`).join("")||`<div class="empty">暂无画像维度</div>`}</div></div><div class="summary-block"><div class="mini-title">行为诊断</div><div class="tiny" style="margin-top:8px">干预总数：${esc(text(diag.total_interventions||0))}</div><div class="tiny">干预成功率：${esc(num(diag.intervention_success_rate||0,2))}%</div><div class="tiny">最常用类别：${esc((Array.isArray(diag.most_used_categories)?diag.most_used_categories.map(i=>`${i.category}(${i.count})`):[]).join("、")||"暂无")}</div><div class="tiny">最少使用类别：${esc((Array.isArray(diag.least_used_categories)?diag.least_used_categories.map(i=>`${i.category}(${i.count})`):[]).join("、")||"暂无")}</div></div><div class="summary-block"><div class="mini-title">建议动作</div><div class="card-list" style="margin-top:10px">${recs.map(it=>`<div class="list-item">${esc(text(it||""))}</div>`).join("")||`<div class="empty">当前没有额外建议。</div>`}</div></div><div class="summary-block"><div class="mini-top"><div class="mini-title">班级概况</div><span class="badge">${esc(text(state.selectedClassName||"未选班级"))}</span></div><div class="tiny" style="margin-top:8px">先选教师，再选该教师负责的班级，查看班级画像与共性问题。</div><div class="insight-grid" style="margin-top:12px">${buildClassOverviewMarkup(state.classInsights)}</div></div>`}
+    function renderUsers(){const users=Array.isArray(state.users)?state.users:[],cnt={student:0,teacher:0,admin:0};users.forEach(i=>{const r=text(i.role||"").trim();if(cnt[r]!=null)cnt[r]+=1});$("userSummaryPills").innerHTML=`<span class="pill">总用户 ${users.length}</span><span class="pill">学生 ${cnt.student}</span><span class="pill">教师 ${cnt.teacher}</span><span class="pill">管理员 ${cnt.admin}</span>`;const keyword=text($("userSearchInput").value||"").trim().toLowerCase(),rf=text($("userRoleFilter").value||"").trim();const filtered=users.filter(i=>{const r=text(i.role||"").trim();if(rf&&r!==rf)return false;if(!keyword)return true;const hay=[i.user_name,i.user_id,i.class_name,...(Array.isArray(i.managed_classes)?i.managed_classes:[])].map(v=>text(v).toLowerCase()).join(" ");return hay.includes(keyword)});$("userFilterSummary").textContent=`当前共 ${filtered.length} 条记录${keyword?`，关键词：${keyword}`:""}${rf?`，角色：${roleZh(rf)}`:""}`;$("userTableWrap").innerHTML=filtered.length?`<table><thead><tr><th>账号</th><th>姓名</th><th>角色</th><th>学生班级</th><th>负责班级</th><th>来源</th><th>更新时间</th><th>操作</th></tr></thead><tbody>${filtered.map(i=>`<tr><td>${esc(text(i.user_id||""))}</td><td>${esc(text(i.user_name||""))}</td><td>${esc(roleZh(i.role||""))}</td><td>${esc(text(i.class_name||"-"))}</td><td>${esc((Array.isArray(i.managed_classes)?i.managed_classes:[]).join("、")||"-")}</td><td>${esc(text(i.source||"-"))}</td><td>${esc(text(i.updated_at||i.created_at||"-"))}</td><td><div class="row-actions"><button class="secondary" type="button" data-user-open="${esc(text(i.user_id||""))}">编辑</button></div></td></tr>`).join("")}</tbody></table>`:`<div class="empty">当前筛选条件下没有匹配用户。</div>`}
+    function renderImport(){const file=$("bulkImportFile").files[0];$("importFileHint").textContent=file?`已选择文件：${file.name}`:(state.lastImportFileName?`最近文件：${state.lastImportFileName}`:"尚未选择导入文件。");const p=state.bulkImportPreview||null,host=$("bulkImportPreview");if(!p||!state.bulkImportPreviewId){host.innerHTML=`<div class="empty">先上传文件并执行预检，这里会显示拟写入结果。</div>`;return}const s=p.summary||{},rows=Array.isArray(p.rows)?p.rows:[],errs=Array.isArray(p.errors)?p.errors:[];host.innerHTML=`<div class="mini-card"><div class="mini-title">预检摘要</div><div class="tiny" style="margin-top:8px">文件：${esc(text(p.file_name||state.lastImportFileName||"-"))}</div><div class="tiny">有效行：${esc(text(s.valid_rows||0))} | 新建：${esc(text(s.create_count||0))} | 覆盖：${esc(text(s.update_count||0))}</div><div class="tiny">学生：${esc(text((((s.role_counter||{}).student)||0)))} | 教师：${esc(text((((s.role_counter||{}).teacher)||0)))} | 管理员：${esc(text((((s.role_counter||{}).admin)||0)))}</div>${errs.length?`<div class="tiny" style="color:#b42318;margin-top:8px">错误：${esc(errs.join("；"))}</div>`:`<div class="tiny" style="color:#0b7a46;margin-top:8px">预检通过，可继续应用。</div>`}</div><div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>行号</th><th>账号</th><th>姓名</th><th>角色</th><th>班级</th><th>负责班级</th><th>操作</th></tr></thead><tbody>${rows.length?rows.map(r=>`<tr><td>${esc(text(r.row_no||"-"))}</td><td>${esc(text(r.user_id||""))}</td><td>${esc(text(r.user_name||""))}</td><td>${esc(text(r.role||""))}</td><td>${esc(text(r.class_name||"-"))}</td><td>${esc((Array.isArray(r.managed_classes)?r.managed_classes:[]).join("、")||"-")}</td><td>${esc(text(r.operation||"-"))}</td></tr>`).join(""):`<tr><td colspan="7">暂无可导入数据</td></tr>`}</tbody></table></div>`}
+    function findUser(id){return(Array.isArray(state.users)?state.users:[]).find(i=>text(i.user_id||"").trim()===text(id||"").trim())||null}
+    function renderDrawerMeta(user=null){const host=$("drawerUserMeta");if(!user){const role=text($("drawerUserRole").value||"student").trim()||"student";host.textContent=role==="teacher"?"教师账号创建后需要补写负责班级，多个班级请用逗号分隔。":"学生和管理员账号可以直接创建；学生班级档案建议和批量导入一起维护。";return}host.innerHTML=`<div class="tiny">来源：${esc(text(user.source||"-"))}</div><div class="tiny">学生班级：${esc(text(user.class_name||"-"))}</div><div class="tiny">教师负责班级：${esc((Array.isArray(user.managed_classes)?user.managed_classes:[]).join("、")||"-")}</div><div class="tiny">最近更新时间：${esc(text(user.updated_at||user.created_at||"-"))}</div>`}
+    function renderDrawerRole(){const role=text($("drawerUserRole").value||"student").trim()||"student";$("drawerManagedWrap").classList.toggle("hidden",role!=="teacher");if(state.userDrawerMode==="create")renderDrawerMeta(null)}
+    function openDrawer(id=""){const ex=text(id||"").trim()?findUser(id):null;state.userDrawerMode=ex?"edit":"create";state.selectedUserId=ex?text(ex.user_id||"").trim():"";state.userDrawerOpen=true;$("userDrawerTitle").textContent=ex?"编辑用户":"新增用户";$("userDrawerSub").textContent=ex?"在这里集中修改角色、班级和负责范围。":"先创建基础账号，再按角色补齐信息。";$("drawerUserName").value=ex?text(ex.user_name||ex.user_id||""):"";$("drawerUserId").value=ex?text(ex.user_id||""):"";$("drawerUserId").readOnly=!!ex;$("drawerUserRole").value=ex?text(ex.role||"student").trim()||"student":"student";$("drawerManagedClasses").value=ex?(Array.isArray(ex.managed_classes)?ex.managed_classes.join(", "):text(ex.managed_classes||"")):"";$("deleteDrawerUserBtn").classList.toggle("hidden",!ex);$("saveUserDrawerBtn").textContent=ex?"保存变更":"创建用户";setDrawerStatus(ex?`当前正在编辑 ${text(ex.user_id||"")}`:"填写账号信息后保存。");renderDrawerMeta(ex);renderDrawerRole();$("userDrawerOverlay").classList.remove("hidden")}
+    function closeDrawer(){state.userDrawerOpen=false;state.userDrawerMode="create";state.selectedUserId="";$("drawerUserName").value="";$("drawerUserId").value="";$("drawerUserId").readOnly=false;$("drawerUserRole").value="student";$("drawerManagedClasses").value="";$("deleteDrawerUserBtn").classList.add("hidden");$("saveUserDrawerBtn").textContent="保存";$("userDrawerOverlay").classList.add("hidden");setDrawerStatus("");renderDrawerRole()}
+    async function saveDrawer(){const mode=state.userDrawerMode,userName=text($("drawerUserName").value).trim(),userId=text((mode==="edit"?state.selectedUserId:$("drawerUserId").value)||"").trim(),role=text($("drawerUserRole").value||"student").trim()||"student",managed=managedInput($("drawerManagedClasses").value||"");if(!userName||!userId){setDrawerStatus("姓名和学号/工号不能为空","error");return}if(!["student","teacher","admin"].includes(role)){setDrawerStatus("角色只能是 student / teacher / admin","error");return}if(mode==="create"){setDrawerStatus("正在创建用户...");const createRes=await api("/admin/users/create","POST",{actor_role:currentActorRole(),user_id:userId,user_name:userName,role});if(createRes.code!==200){setDrawerStatus(text(createRes.msg||"创建失败"),"error");return}if(role==="teacher"){const teacherRes=await api("/admin/users/update_role","POST",{actor_role:currentActorRole(),user_id:userId,user_name:userName,role,managed_classes:managed});if(teacherRes.code!==200){setDrawerStatus(`用户已创建，但教师负责班级保存失败：${text(teacherRes.msg||"请重试")}`,"error");await loadUsers(false);return}}}else{setDrawerStatus("正在保存用户...");const res=await api("/admin/users/update_role","POST",{actor_role:currentActorRole(),user_id:userId,user_name:userName,role,managed_classes:role==="teacher"?managed:""});if(res.code!==200){setDrawerStatus(text(res.msg||"更新失败"),"error");return}}await loadUsers(false);closeDrawer();setStatus(`用户 ${userId} 已保存`,"ok")}
+    async function deleteUser(){const userId=text(state.selectedUserId||$("drawerUserId").value||"").trim();if(!userId){setDrawerStatus("当前没有可删除的用户","error");return}if(!window.confirm(`确认删除用户 ${userId} 吗？这会同步清理关联数据。`))return;setDrawerStatus("正在删除用户...");const res=await api("/admin/users/delete","POST",{actor_role:currentActorRole(),user_id:userId});if(res.code!==200){setDrawerStatus(text(res.msg||"删除失败"),"error");return}closeDrawer();await refreshAll();setStatus(`用户 ${userId} 已删除`,"ok")}
+    function color(type){const p=["#355c7d","#6c8fb7","#8aa1b9","#c97064","#7d9d65","#b38a45","#7d6ba6","#4f8f8b","#9a5f80","#4d6c8a"];const raw=text(type).trim().toLowerCase();let h=0;for(let i=0;i<raw.length;i+=1)h=((h*31)+raw.charCodeAt(i))>>>0;return p[h%p.length]}
+    function nodeColor(node){const type=text(node&&node.type||"").trim().toLowerCase(),presence=text(node&&node.presence||"").trim(),status=text(node&&node.status||"").trim();if(type==="hypernode"&&presence==="missing")return"#cfd7de";if(type==="hyperedge"&&status==="broken")return"#d59a6f";return color(type||text(node&&node.theme_cluster||node&&node.case_cluster||""))}
+    function kgPayload(){return state.kg||{}}
+    function kgSelectedId(){return state.kgSelectedNodeId}
+    function setKgSelectedId(id){state.kgSelectedNodeId=text(id||"").trim()}
+    function setKgZoom(value){state.kgZoomFull=clamp(Number(value||1)||1,.55,2.2);$("kgZoomLabelInline").textContent=`${Math.round((Number(state.kgZoomFull||1)||1)*100)}%`;renderKgGraph()}
+    function setKgModalZoom(value){state.kgModalZoom=clamp(Number(value||1)||1,.55,2.2);if(state.kgModalOpen)renderKgModal()}
+    function kgModalActiveNodeId(){return text(state.kgModalHoveredNodeId||state.kgModalSelectedNodeId||"").trim()}
+    function setKgModalSelectedId(id,opt={}){const next=text(id||"").trim();if(!next)return;state.kgModalSelectedNodeId=next;state.kgModalHoveredNodeId="";state.kgModalShouldCenter=opt.center!==false;if(state.kgModalOpen)renderKgModal()}
+    function setKgModalHoveredId(id){const next=text(id||"").trim();if(state.kgModalHoveredNodeId===next)return;state.kgModalHoveredNodeId=next;if(state.kgModalOpen)renderKgModal()}
+    function centerKgModalNode(pos,id,zoom){const key=text(id||"").trim(),point=pos&&pos[key],stage=$("kgModalGraphStage");if(!point||!stage)return;const scale=Number(zoom||1)||1;window.requestAnimationFrame(()=>{const left=Math.max(0,(point.x*scale)-(stage.clientWidth/2)),top=Math.max(0,(point.y*scale)-(stage.clientHeight/2));stage.scrollLeft=left;stage.scrollTop=top})}
+    function kgClusterMode(scope){const current=text(state.kgClusterMode||"type").trim();if(text(scope&&scope.mode||"").trim()==="case"&&["type","case_cluster","theme_cluster"].includes(current))return current;return"type"}
+    function renderKgClusterTabs(scope){const host=$("kgClusterTabs");if(!host)return;const mode=kgClusterMode(scope);if(text(scope&&scope.mode||"").trim()!=="case"){state.kgClusterMode="type";host.classList.add("hidden");host.innerHTML="";return}const tabs=[{value:"type",label:"结构簇",tip:"按节点结构分组，主要看案例锚点、超图节点、闭环判断、章节和证据块之间的结构层次。"},{value:"case_cluster",label:"案例簇",tip:"按案例材料分组，主要看商业计划书、路演PPT、调研报告等材料内部如何承载节点与证据。"},{value:"theme_cluster",label:"主题簇",tip:"按语义主题分组，主要看用户与场景、市场与增长、商业与财务、验证与证据等主题如何聚合。"}];state.kgClusterMode=mode;host.classList.remove("hidden");host.innerHTML=tabs.map(item=>`<button class="tab-btn ${mode===item.value?"active":""}" type="button" title="${esc(item.tip)}" aria-label="${esc(`${item.label}：${item.tip}`)}" data-kg-cluster-mode="${esc(item.value)}">${esc(item.label)}</button>`).join("")}
+    function setKgNodeTypeFocus(type){const next=text(type||"").trim();state.kgFocusedNodeType=state.kgFocusedNodeType===next?"":next;if(state.kgFocusedNodeType)state.kgFocusedRelationType="";const nodes=Array.isArray((((state.kg||{}).graph||{}).nodes))?((state.kg||{}).graph||{}).nodes:[];const target=nodes.find(n=>text(n.type||"").trim()===state.kgFocusedNodeType);if(target){const id=text(target.id||"").trim();setKgSelectedId(id);setKgModalSelectedId(id)}renderKgView();if(state.kgModalOpen)renderKgModal()}
+    function setKgRelationTypeFocus(type){const next=text(type||"").trim();state.kgFocusedRelationType=state.kgFocusedRelationType===next?"":next;const edges=Array.isArray((((state.kg||{}).graph||{}).edges))?((state.kg||{}).graph||{}).edges:[];const target=edges.find(e=>text(e.relation_type||"").trim()===state.kgFocusedRelationType);if(target){const id=text(target.source||"").trim();setKgSelectedId(id);setKgModalSelectedId(id)}renderKgView();if(state.kgModalOpen)renderKgModal()}
+    function renderKgModalRelationFilter(){const host=$("kgModalRelationFilter");if(!host)return;const rows=Array.isArray(((state.kgFull||state.kg||{}).relation_type_summary))?((state.kgFull||state.kg||{}).relation_type_summary):[];host.innerHTML=`<option value="">全部关系</option>${rows.map(i=>{const v=text(i.type||"").trim();return`<option value="${esc(v)}" ${v===state.kgFocusedRelationType?"selected":""}>${esc(v)}${text(i.count||"").trim()?` · ${esc(text(i.count||0))}`:""}</option>`}).join("")}`}
+    function renderNodeTypes(){const payload=kgPayload(),rows=Array.isArray(payload.node_type_summary)?payload.node_type_summary:[],host=$("kgNodeTypeList");host.innerHTML=rows.length?rows.map(i=>`<button class="legend-btn ${state.kgFocusedNodeType===text(i.type||"").trim()?"active":""}" type="button" data-kg-node-type="${esc(text(i.type||""))}"><div class="legend-row" style="border:0;padding:0;background:transparent"><div class="legend-left"><span class="legend-dot" style="background:${esc(color(i.type||""))}"></span><span>${esc(text(i.type||""))}</span></div><strong>${esc(text(i.count||0))}</strong></div></button>`).join(""):`<div class="empty">暂无节点类型数据。</div>`}
+    function renderRelTypes(){const payload=kgPayload(),rows=Array.isArray(payload.relation_type_summary)?payload.relation_type_summary:[],host=$("kgRelationTypeList");host.innerHTML=rows.length?rows.map(i=>`<button class="legend-btn ${state.kgFocusedRelationType===text(i.type||"").trim()?"active":""}" type="button" data-kg-rel-type="${esc(text(i.type||""))}"><div class="legend-row" style="border:0;padding:0;background:transparent"><div class="legend-left"><span>${esc(text(i.type||""))}</span></div><strong>${esc(text(i.count||0))}</strong></div></button>`).join(""):`<div class="empty">暂无关系类型数据。</div>`}
+    function kgScopeInfo(payload){return payload&&typeof payload==="object"&&payload.scope&&typeof payload.scope==="object"?payload.scope:{}}
+    function kgScopeName(scope){return text(scope.display_name||scope.case_name||scope.project_name||scope.project_id||scope.scope_value||"当前范围").trim()||"当前范围"}
+    function kgSubgraphInfo(payload){return payload&&typeof payload==="object"&&payload.subgraph&&typeof payload.subgraph==="object"?payload.subgraph:{}}
+    function kgSubgraphLabel(info){return text(info.label||"").trim()||"全局精简图谱"}
+    function renderKgSubgraphTabs(){const host=$("kgSubgraphTabs");if(!host)return;host.querySelectorAll("[data-kg-subgraph]").forEach(btn=>btn.classList.toggle("active",text(btn.dataset.kgSubgraph||"").trim()===text(state.kgSubgraph||"").trim()))}
+    function kgNodeOriginalText(node){return text((node||{}).source_excerpt||(node||{}).content||(node||{}).evidence_anchor||"").trim()}
+    function nodeProjectNames(node){return uniq([text(node&&node.project_name||"").trim(),...(Array.isArray(node&&node.project_names)?node.project_names:[]).map(i=>text(i).trim())].filter(Boolean))}
+    function nodeSourceFiles(node){return uniq([text(node&&node.source_file||"").trim(),...(Array.isArray(node&&node.source_files)?node.source_files:[]).map(i=>text(i).trim())].filter(Boolean))}
+    function layoutKg(nodes,mode="type"){const total=Math.max(1,(Array.isArray(nodes)?nodes:[]).length),expanded=total>160,width=expanded?Math.max(1800,Math.min(4400,1260+Math.round(total*1.25))):1180,height=expanded?Math.max(980,Math.min(2800,820+Math.round(total*.92))):680,cx=width/2,cy=height/2,groups={},pos={},clusters=[];const groupKey=node=>{if(mode==="case_cluster")return text(node&&node.case_cluster||node&&node.material_label||node&&node.type||"其他节点").trim()||"其他节点";if(mode==="theme_cluster")return text(node&&node.theme_cluster||node&&node.cluster_theme||node&&node.type||"案例总览").trim()||"案例总览";return text(node&&node.type||"unknown").trim()||"unknown"};(Array.isArray(nodes)?nodes:[]).forEach(n=>{const t=groupKey(n);if(!groups[t])groups[t]=[];groups[t].push(n)});const types=Object.keys(groups).sort((a,b)=>(groups[b]||[]).length-(groups[a]||[]).length||a.localeCompare(b,"zh-CN")),perRing=expanded?6:5,baseRadius=Math.min(width,height)*.18,ringGap=expanded?260:210;types.forEach((t,idx)=>{const items=groups[t]||[],ringIndex=Math.floor(idx/perRing),slot=idx%perRing,angle=(Math.PI*2*slot/Math.max(1,perRing))-(Math.PI/2),ringRadius=baseRadius+(ringIndex*ringGap),gx=cx+Math.cos(angle)*ringRadius,gy=cy+Math.sin(angle)*((ringRadius*.72)+(ringIndex*35)),spread=expanded?Math.max(86,Math.min(340,48+Math.sqrt(items.length)*28)):Math.max(54,Math.min(150,32+Math.sqrt(items.length)*18)),ring=Math.max(1,Math.ceil(Math.sqrt(items.length)));clusters.push({key:t,label:t,x:gx,y:gy,rx:spread+(ring*(expanded?22:16)),ry:(spread+(ring*(expanded?22:16)))*.72,count:items.length});items.forEach((n,j)=>{const localRing=Math.floor(j/Math.max(1,ring*2)),localIndex=j%(Math.max(1,ring*2)),localAngle=Math.PI*2*localIndex/Math.max(1,ring*2),rr=(spread*.32)+(localRing*(expanded?30:20));pos[text(n.id||"").trim()]={x:gx+Math.cos(localAngle)*rr,y:gy+Math.sin(localAngle)*(rr*.82)}})});return{width,height,pos,clusters}}
+    function renderKgInspector(){const payload=kgPayload(),graph=(payload.graph)||{},scope=kgScopeInfo(payload),nodes=Array.isArray(graph.nodes)?graph.nodes:[],edges=Array.isArray(graph.edges)?graph.edges:[],sid=kgSelectedId()||((nodes[0]||{}).id||""),sel=nodes.find(n=>text(n.id||"").trim()===text(sid).trim())||null,host=$("kgInspectorBody"),isScoped=scope.mode!=="global"&&text(scope.scope_value||scope.project_id||"").trim();if(!sel){host.innerHTML=`<div class="empty">${isScoped?`当前范围图谱尚未生成可视化节点。`:`点击图中的节点后，这里会显示节点解释和关系情况。`}</div>`;return}const related=edges.filter(e=>text(e.source||"").trim()===sid||text(e.target||"").trim()===sid),focusText=[state.kgFocusedNodeType?`节点类型：${state.kgFocusedNodeType}`:"",state.kgFocusedRelationType?`关系类型：${state.kgFocusedRelationType}`:""].filter(Boolean).join(" ｜ "),projectNames=nodeProjectNames(sel),sourceFiles=nodeSourceFiles(sel),meta=[text(sel.semantic_label||"").trim()?`语义标签：${text(sel.semantic_label||"").trim()}`:"",text(sel.edge_type||"").trim()?`闭环类型：${text(sel.edge_type||"").trim()}`:"",text(sel.material_label||"").trim()?`材料来源：${text(sel.material_label||"").trim()}`:"",text(sel.section_label||"").trim()?`章节：${text(sel.section_label||"").trim()}`:"",text(sel.case_cluster||"").trim()?`案例簇：${text(sel.case_cluster||"").trim()}`:"",text(sel.theme_cluster||"").trim()?`主题簇：${text(sel.theme_cluster||"").trim()}`:"",text(sel.quality_tier||"").trim()?`质量态：${text(sel.quality_tier||"").trim()}`:""].filter(Boolean),evidenceAnchor=text(sel.evidence_anchor||"").trim(),originalText=kgNodeOriginalText(sel);host.innerHTML=`<div class="list-item"><strong>节点名</strong>${sel.is_original_leaf?`<span class="kg-original-chip">原文叶子</span>`:""}<br/>${esc(text(sel.name||sel.id||""))}</div><div class="list-item"><strong>节点类型</strong><br/>${esc(text(sel.type||"-"))}</div><div class="list-item"><strong>赛道</strong><br/>${esc(text(sel.track||"未标注"))}</div>${meta.length?`<div class="list-item"><strong>结构标记</strong><br/>${esc(meta.slice(0,5).join(" ｜ "))}</div>`:""}${projectNames.length?`<div class="list-item"><strong>关联项目</strong><br/>${esc(projectNames.slice(0,6).join("、"))}</div>`:""}${sourceFiles.length?`<div class="list-item"><strong>来源文件</strong><br/>${esc(sourceFiles.slice(0,3).join("、"))}</div>`:""}${evidenceAnchor?`<div class="list-item"><strong>命中依据</strong><br/>${esc(evidenceAnchor)}</div>`:""}${originalText?`<div class="list-item"><strong>原文内容</strong><br/><div class="kg-original-text">${esc(originalText)}</div></div>`:""}<div class="list-item"><strong>图谱说明</strong><br/>${esc(text(sel.summary||"当前节点暂无附加说明"))}</div><div class="list-item"><strong>连通关系</strong><br/>${esc(text(related.length))} 条</div><div class="list-item"><strong>关联节点</strong><br/>${esc(uniq(related.map(e=>text(e.source||"").trim()===sid?e.target:e.source)).slice(0,10).join("、")||"暂无")}</div>${focusText?`<div class="list-item"><strong>当前高亮</strong><br/>${esc(focusText)}</div>`:""}`}
+    function renderKgGraph(){const payload=kgPayload(),scope=kgScopeInfo(payload),graph=(payload.graph)||{},nodes=Array.isArray(graph.nodes)?graph.nodes:[],edges=Array.isArray(graph.edges)?graph.edges:[],host=$("kgGraphStage"),isScoped=scope.mode!=="global"&&text(scope.scope_value||scope.project_id||"").trim();if(!nodes.length){host.innerHTML=`<div class="empty">${isScoped?`当前范围图谱暂无可绘制节点。`:`当前图谱缓存为空，无法绘制全局视图。`}</div>`;return}if(!kgSelectedId())setKgSelectedId(text((nodes[0]||{}).id||"").trim());const sid=kgSelectedId(),clusterMode=kgClusterMode(scope),{width,height,pos,clusters}=layoutKg(nodes,clusterMode),expanded=nodes.length>160,zoom=Number(state.kgZoomFull||1)||1,nodeFocus=text(state.kgFocusedNodeType||"").trim(),relFocus=text(state.kgFocusedRelationType||"").trim(),nodeById={};nodes.forEach(n=>nodeById[text(n.id||"").trim()]=n);const highlightedNodes=new Set([sid]);edges.forEach(e=>{const s=text(e.source||"").trim(),t=text(e.target||"").trim(),rel=text(e.relation_type||"").trim();if((!relFocus||rel===relFocus)&&(s===sid||t===sid)){highlightedNodes.add(s);highlightedNodes.add(t)}if(relFocus&&rel===relFocus){highlightedNodes.add(s);highlightedNodes.add(t)}});const baseRadius=expanded?(nodes.length>1500?4:nodes.length>700?5.2:6.1):10,svgStyle=` style="width:${Math.round(width*zoom)}px;height:${Math.round(height*zoom)}px"`;host.innerHTML=`<div class="graph-canvas"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(isScoped?`图谱范围：${kgScopeName(scope)}`:"知识图谱全局面貌")}"${svgStyle}>${clusters.map(c=>{const active=!nodeFocus||clusterMode!=="type"||text(c.key||"").trim()===nodeFocus,fill=color(c.key||c.label||"");return`<g><ellipse class="graph-cluster" cx="${c.x}" cy="${c.y}" rx="${c.rx}" ry="${c.ry}" style="fill:${fill};stroke:${fill};opacity:${active?.14:.05}"></ellipse><text class="graph-cluster-label" x="${c.x}" y="${c.y-c.ry-10}" text-anchor="middle" style="opacity:${active?.92:.45}">${esc(short(`${c.label} · ${c.count}`,18))}</text></g>`}).join("")}${edges.map(e=>{const s=text(e.source||"").trim(),t=text(e.target||"").trim(),rel=text(e.relation_type||"").trim(),sp=pos[s],tp=pos[t],sourceNode=nodeById[s]||{},targetNode=nodeById[t]||{};if(!sp||!tp)return"";const matchNode=!nodeFocus||text(sourceNode.type||"").trim()===nodeFocus||text(targetNode.type||"").trim()===nodeFocus,matchRel=!relFocus||rel===relFocus,active=matchNode&&matchRel&&(s===sid||t===sid),opacity=matchNode&&matchRel?(active?.92:(expanded?.22:.48)):.04,stroke=relFocus&&matchRel?"#c97064":active?"#30485e":"#b8c8d8",widthLine=active?2.3:(relFocus&&matchRel?1.8:1.35);return`<line class="graph-edge ${active?"active":""}" x1="${sp.x}" y1="${sp.y}" x2="${tp.x}" y2="${tp.y}" style="opacity:${opacity};stroke:${stroke};stroke-width:${widthLine}"></line>`}).join("")}${nodes.map(n=>{const id=text(n.id||"").trim(),p=pos[id];if(!p)return"";const selected=id===sid,isTypeMatch=!nodeFocus||text(n.type||"").trim()===nodeFocus,isRelMatch=!relFocus||highlightedNodes.has(id),isVisible=isTypeMatch&&isRelMatch,isRelated=highlightedNodes.has(id),r=selected?(expanded?12:15):isRelated?(expanded?7.8:12):baseRadius,showLabel=selected||isRelated||(nodeFocus&&isTypeMatch)||(!expanded&&isVisible),opacity=selected?1:(isVisible?(isRelated?.98:(expanded?.82:.76)):.1);return`<g class="graph-node ${selected?"selected":""}" data-kg-node="${esc(id)}" transform="translate(${p.x}, ${p.y})" style="opacity:${opacity}"><title>${esc(text(n.name||id))} [${esc(text(n.type||""))}]</title><circle r="${r}" fill="${nodeColor(n)}"></circle>${showLabel?`<text x="0" y="${r+16}" text-anchor="middle">${esc(short(n.name||id,expanded?14:10))}</text>`:""}</g>`}).join("")}</svg></div>`}
+    function renderKgModalInspector(){const payload=(state.kgFull||{}),graph=(payload.graph)||{},nodes=Array.isArray(graph.nodes)?graph.nodes:[],edges=Array.isArray(graph.edges)?graph.edges:[],sid=kgModalActiveNodeId()||text((nodes[0]||{}).id||"").trim(),selectedId=text(state.kgModalSelectedNodeId||sid).trim(),relFocus=text(state.kgFocusedRelationType||"").trim(),sel=nodes.find(n=>text(n.id||"").trim()===sid)||null,host=$("kgModalInspectorBody"),nodeById={};nodes.forEach(n=>nodeById[text(n.id||"").trim()]=n);if(!sel){host.innerHTML=`<div class="empty">点击图中的节点后，这里会显示节点说明。</div>`;return}const allRelated=edges.filter(e=>text(e.source||"").trim()===sid||text(e.target||"").trim()===sid),related=allRelated.filter(e=>!relFocus||text(e.relation_type||"").trim()===relFocus).map(e=>{const sourceId=text(e.source||"").trim(),targetId=text(e.target||"").trim(),otherId=sourceId===sid?targetId:sourceId,other=nodeById[otherId]||{};return{sourceId,targetId,otherId,relation:text(e.relation_type||"未标注关系").trim()||"未标注关系",otherName:text(other.name||otherId||"未命名节点").trim()||otherId,otherType:text(other.type||"-").trim()||"-"}}),projectNames=nodeProjectNames(sel),sourceFiles=nodeSourceFiles(sel),meta=[text(sel.semantic_label||"").trim()?`语义标签：${text(sel.semantic_label||"").trim()}`:"",text(sel.edge_type||"").trim()?`闭环类型：${text(sel.edge_type||"").trim()}`:"",text(sel.material_label||"").trim()?`材料来源：${text(sel.material_label||"").trim()}`:"",text(sel.section_label||"").trim()?`章节：${text(sel.section_label||"").trim()}`:"",text(sel.case_cluster||"").trim()?`案例簇：${text(sel.case_cluster||"").trim()}`:"",text(sel.theme_cluster||"").trim()?`主题簇：${text(sel.theme_cluster||"").trim()}`:"",text(sel.quality_tier||"").trim()?`质量态：${text(sel.quality_tier||"").trim()}`:""].filter(Boolean),evidenceAnchor=text(sel.evidence_anchor||"").trim(),originalText=kgNodeOriginalText(sel);host.innerHTML=`<div class="list-item"><strong>当前节点</strong>${sel.is_original_leaf?`<span class="kg-original-chip">原文叶子</span>`:""}<br/>${esc(text(sel.name||sel.id||""))}${sid!==selectedId?`<br/><span class="tiny">当前为悬停预览，已锁定节点：${esc(text((nodeById[selectedId]||{}).name||selectedId||""))}</span>`:""}</div><div class="list-item"><strong>节点类型</strong><br/>${esc(text(sel.type||"-"))}</div><div class="list-item"><strong>赛道</strong><br/>${esc(text(sel.track||"未标注"))}</div>${meta.length?`<div class="list-item"><strong>结构标记</strong><br/>${esc(meta.slice(0,6).join(" ｜ "))}</div>`:""}${projectNames.length?`<div class="list-item"><strong>关联项目</strong><br/>${esc(projectNames.slice(0,6).join("、"))}</div>`:""}${sourceFiles.length?`<div class="list-item"><strong>来源文件</strong><br/>${esc(sourceFiles.slice(0,4).join("、"))}</div>`:""}${evidenceAnchor?`<div class="list-item"><strong>命中依据</strong><br/>${esc(evidenceAnchor)}</div>`:""}${originalText?`<div class="list-item"><strong>原文内容</strong><br/><div class="kg-original-text">${esc(originalText)}</div></div>`:""}<div class="list-item"><strong>图谱说明</strong><br/>${esc(text(sel.summary||"当前节点暂无附加说明"))}</div><div class="list-item"><strong>连通关系</strong><br/>总计 ${esc(text(allRelated.length))} 条${relFocus?`，当前筛选后 ${esc(text(related.length))} 条`:""}<br/><span class="tiny">灰色深线表示当前节点的一跳关系。点击下方关系项可直接跳转到目标节点。</span></div>${related.length?`<div class="list-item"><strong>关系清单${relFocus?`（${esc(relFocus)}）`:""}</strong><div class="kg-related-list" style="margin-top:10px">${related.slice(0,36).map(item=>`<button class="kg-related-btn ${item.otherId===selectedId?"active":""}" type="button" data-kg-modal-related-target="${esc(item.otherId)}"><strong>${esc(item.relation)}</strong><br/><span class="tiny">${esc(item.otherName)} · ${esc(item.otherType)}</span></button>`).join("")}${related.length>36?`<div class="tiny">其余 ${esc(text(related.length-36))} 条关系暂未展开，请继续点击图中节点查看。</div>`:""}</div></div>`:`<div class="list-item"><strong>关系清单</strong><br/>${relFocus?`当前筛选关系类型“${esc(relFocus)}”下暂无可展示的一跳关系。`:"暂无可展示的一跳关系。"}</div>`}`}
+    function renderKgModalGraph(){const payload=(state.kgFull||{}),scope=kgScopeInfo(payload),graph=(payload.graph)||{},nodes=Array.isArray(graph.nodes)?graph.nodes:[],edges=Array.isArray(graph.edges)?graph.edges:[],host=$("kgModalGraphStage"),isScoped=scope.mode!=="global"&&text(scope.scope_value||scope.project_id||"").trim();if(!nodes.length){host.innerHTML=`<div class="empty">${isScoped?`当前范围图谱暂无可展示的全量节点。`:`当前没有可展示的全量图谱。`}</div>`;return}if(!state.kgModalSelectedNodeId)state.kgModalSelectedNodeId=text((nodes[0]||{}).id||"").trim();const selectedId=text(state.kgModalSelectedNodeId||"").trim(),activeId=kgModalActiveNodeId()||selectedId,clusterMode=kgClusterMode(scope),{width,height,pos,clusters}=layoutKg(nodes,clusterMode),zoom=Number(state.kgModalZoom||1)||1,nodeFocus=text(state.kgFocusedNodeType||"").trim(),relFocus=text(state.kgFocusedRelationType||"").trim(),nodeById={};nodes.forEach(n=>nodeById[text(n.id||"").trim()]=n);const highlightedNodes=new Set([activeId]);edges.forEach(e=>{const s=text(e.source||"").trim(),t=text(e.target||"").trim(),rel=text(e.relation_type||"").trim();if((!relFocus||rel===relFocus)&&(s===activeId||t===activeId)){highlightedNodes.add(s);highlightedNodes.add(t)}if(relFocus&&rel===relFocus){highlightedNodes.add(s);highlightedNodes.add(t)}});const baseRadius=nodes.length>1500?4:nodes.length>700?5.2:6.1,svgStyle=` style="width:${Math.round(width*zoom)}px;height:${Math.round(height*zoom)}px"`;host.innerHTML=`<div class="graph-canvas"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(isScoped?`图谱范围全量视图：${kgScopeName(scope)}`:"知识图谱全量视图")}"${svgStyle}>${clusters.map(c=>{const active=!nodeFocus||clusterMode!=="type"||text(c.key||"").trim()===nodeFocus,fill=color(c.key||c.label||"");return`<g><ellipse class="graph-cluster" cx="${c.x}" cy="${c.y}" rx="${c.rx}" ry="${c.ry}" style="fill:${fill};stroke:${fill};opacity:${active?.14:.05}"></ellipse><text class="graph-cluster-label" x="${c.x}" y="${c.y-c.ry-10}" text-anchor="middle" style="opacity:${active?.92:.45}">${esc(short(`${c.label} · ${c.count}`,18))}</text></g>`}).join("")}${edges.map(e=>{const s=text(e.source||"").trim(),t=text(e.target||"").trim(),rel=text(e.relation_type||"").trim(),sp=pos[s],tp=pos[t],sourceNode=nodeById[s]||{},targetNode=nodeById[t]||{};if(!sp||!tp)return"";const matchNode=!nodeFocus||text(sourceNode.type||"").trim()===nodeFocus||text(targetNode.type||"").trim()===nodeFocus,matchRel=!relFocus||rel===relFocus,active=matchNode&&matchRel&&(s===activeId||t===activeId),opacity=matchNode&&matchRel?(active?.96:.1):.02,stroke=active?"#7f8c99":"#b8c8d8",widthLine=active?2.6:(relFocus&&matchRel?1.65:1.1);return`<line class="graph-edge ${active?"active":""}" x1="${sp.x}" y1="${sp.y}" x2="${tp.x}" y2="${tp.y}" style="opacity:${opacity};stroke:${stroke};stroke-width:${widthLine}"></line>`}).join("")}${nodes.map(n=>{const id=text(n.id||"").trim(),p=pos[id];if(!p)return"";const selected=id===selectedId,preview=id===activeId&&activeId!==selectedId,isTypeMatch=!nodeFocus||text(n.type||"").trim()===nodeFocus,isRelMatch=!relFocus||highlightedNodes.has(id),isVisible=isTypeMatch&&isRelMatch,isRelated=highlightedNodes.has(id),r=selected?13:preview?11:isRelated?8.4:baseRadius,showLabel=selected||preview||isRelated||(nodeFocus&&isTypeMatch),opacity=selected||preview?1:(isVisible?(isRelated?.98:.72):.08);return`<g class="graph-node ${selected?"selected":""} ${preview?"preview":""}" data-kg-modal-node="${esc(id)}" transform="translate(${p.x}, ${p.y})" style="opacity:${opacity}"><title>${esc(text(n.name||id))} [${esc(text(n.type||""))}]</title><circle r="${r}" fill="${nodeColor(n)}" style="${preview?`stroke:#7f8c99;stroke-width:3;`:``}"></circle>${showLabel?`<text x="0" y="${r+16}" text-anchor="middle">${esc(short(n.name||id,14))}</text>`:""}</g>`}).join("")}</svg></div>`;if(state.kgModalShouldCenter){state.kgModalShouldCenter=false;centerKgModalNode(pos,selectedId,zoom)}}
+    function renderKgModal(){if(!state.kgModalOpen)return;const payload=(state.kgFull||{}),o=(payload.overview)||{},scope=kgScopeInfo(payload),subgraph=kgSubgraphInfo(payload),subgraphLabel=kgSubgraphLabel(subgraph),subgraphDesc=text(subgraph.description||"").trim(),isScoped=scope.mode!=="global"&&text(scope.scope_value||scope.project_id||"").trim(),clusterLabel=kgClusterMode(scope)==="theme_cluster"?"主题簇":kgClusterMode(scope)==="case_cluster"?"案例簇":"结构簇",scopeText=isScoped?`当前为范围图谱弹窗：${kgScopeName(scope)}。当前采用${clusterLabel}视图；点击节点可锁定并居中，悬停节点可预览一跳关系。`:`当前为${subgraphLabel}全量弹窗视图。点击节点可锁定并居中，悬停节点可预览一跳关系，右侧关系清单可直接跳转到对应节点。`,activeId=kgModalActiveNodeId()||text(state.kgModalSelectedNodeId||"").trim();$("kgModalTitle").textContent=isScoped?`图谱范围：${kgScopeName(scope)}｜${subgraphLabel}`:`${subgraphLabel}全量视图`;$("kgModalSub").textContent=`${scopeText}${subgraphDesc?` ${subgraphDesc}`:""}`;$("kgModalZoomLabel").textContent=`${Math.round((Number(state.kgModalZoom||1)||1)*100)}%`;$("kgModalStats").innerHTML=`<span class="pill">范围 ${esc(isScoped?kgScopeName(scope):"全局")}</span><span class="pill">子图 ${esc(subgraphLabel)}</span><span class="pill">视图 ${esc(clusterLabel)}</span><span class="pill">节点 ${esc(text(o.total_nodes||0))}</span><span class="pill">关系 ${esc(text(o.total_relations||0))}</span><span class="pill">节点类型 ${esc(text(o.total_node_types||0))}</span><span class="pill">关系类型 ${esc(text(o.total_relation_types||0))}</span>${activeId?`<span class="pill">当前节点 ${esc(short(activeId,18))}</span>`:""}`;renderKgModalRelationFilter();renderKgModalGraph();renderKgModalInspector()}
+    function renderKgView(){const payload=(state.kg||{}),o=(payload.overview)||{},scope=kgScopeInfo(payload),subgraph=kgSubgraphInfo(payload),subgraphLabel=kgSubgraphLabel(subgraph),subgraphDesc=text(subgraph.description||"").trim(),subgraphKeywords=Array.isArray(subgraph.keywords)?subgraph.keywords.map(i=>text(i).trim()).filter(Boolean):[],isScoped=scope.mode!=="global"&&text(scope.scope_value||scope.project_id||"").trim(),scopeName=kgScopeName(scope),scopeLabel=scope.mode==="case"?"案例":"项目",clusterMode=kgClusterMode(scope),clusterLabel=clusterMode==="theme_cluster"?"主题簇":clusterMode==="case_cluster"?"案例簇":"结构簇",scopeHint=isScoped?(scope.found===false?`当前${scopeLabel}“${scopeName}”尚未在图谱缓存中命中。`:`当前仅展示${scopeLabel}“${scopeName}”的结构化子图，包含该范围内节点及其直接关联。`):"默认展示轻量预览，已过滤无边孤点，并优先保留可回链原文的节点。",panelHint=`${scopeHint}${subgraphDesc?` ${subgraphDesc}`:""}`;$("kgPanelTitle").textContent=isScoped?`图谱范围：${scopeName}｜${subgraphLabel}`:subgraphLabel;$("kgPanelSub").textContent=panelHint;$("kgMetricNodes").textContent=text(o.total_nodes||0);$("kgMetricEdges").textContent=text(o.total_relations||0);$("kgMetricNodeTypes").textContent=text(o.total_node_types||0);$("kgMetricSubgraph").textContent=`${text(o.graph_nodes||0)} / ${text(o.graph_edges||0)}`;$("kgInlineStats").innerHTML=`<span class="pill">范围 ${esc(isScoped?scopeName:"全局")}</span><span class="pill">子图 ${esc(subgraphLabel)}</span><span class="pill">视图 ${esc(clusterLabel)}</span><span class="pill">节点 ${esc(text(o.total_nodes||0))}</span><span class="pill">关系 ${esc(text(o.total_relations||0))}</span><span class="pill">节点类型 ${esc(text(o.total_node_types||0))}</span><span class="pill">关系类型 ${esc(text(o.total_relation_types||0))}</span>${subgraphKeywords.slice(0,5).map(k=>`<span class="pill">关键词 ${esc(k)}</span>`).join("")}${text(scope.category||"").trim()?`<span class="pill">案例分类 ${esc(text(scope.category||""))}</span>`:""}${text(scope.source_file||"").trim()?`<span class="pill">来源 ${esc(short(text(scope.source_file||""),26))}</span>`:""}`;$("kgZoomLabelInline").textContent=`${Math.round((Number(state.kgZoomFull||1)||1)*100)}%`;$("kgGraphHint").textContent=`${panelHint}${text(scope.mode||"").trim()==="case"?` 当前采用${clusterLabel}布局。`:""}${state.kgFocusedNodeType?` 当前节点簇：${state.kgFocusedNodeType}。`:""}${state.kgFocusedRelationType?` 当前关系：${state.kgFocusedRelationType}。`:""}`;$("kgShowAllBtn").textContent="加载全部节点";renderKgScopeSelect();renderKgSubgraphTabs();renderKgClusterTabs(scope);renderNodeTypes();renderRelTypes();renderKgGraph();renderKgInspector()}
+    async function loadDashboard(notify=true){const res=await api("/admin/dashboard","GET",{actor_role:currentActorRole()});if(res.code!==200){state.dashboard=null;renderMetrics();renderRisks();renderProjects();renderKgScopeSelect();emptyProject(text(res.msg||"读取管理员大盘失败"));if(notify)setStatus(text(res.msg||"读取管理员大盘失败"),"error");return false}state.dashboard=res.data||{};renderMetrics();renderRisks();renderProjects();renderKgScopeSelect();renderStudentSelect();renderClassSelect();return true}
+    async function loadUsers(notify=true){const res=await api("/admin/users","GET",{actor_role:currentActorRole()});if(res.code!==200){state.users=[];renderUsers();renderStudentSelect();renderClassSelect();if(notify)setStatus(text(res.msg||"读取用户列表失败"),"error");return false}state.users=Array.isArray((res.data||{}).users)?res.data.users:[];renderUsers();renderStudentSelect();renderClassSelect();if(state.userDrawerOpen&&state.userDrawerMode==="edit"&&state.selectedUserId)renderDrawerMeta(findUser(state.selectedUserId));return true}
+    async function loadTeachers(notify=true){const res=await api("/teacher/accounts","GET");if(res.code!==200){state.teachers=[];renderTeacherSelect();renderClassSelect();if(notify)setStatus(text(res.msg||"读取教师账号失败"),"error");return false}state.teachers=Array.isArray((res.data||{}).teachers)?res.data.teachers:[];renderTeacherSelect();renderClassSelect();return true}
+    async function loadLlm(notify=false){const res=await api("/system/llm_status","GET",{probe:"true"});if(res.code!==200){state.llmStatus=null;renderLlm();if(notify)setStatus(text(res.msg||"读取 LLM 状态失败"),"error");return false}state.llmStatus=res.data||{};renderLlm();return true}
+    async function loadKg(notify=false,opt={}){const hasScopeType=Object.prototype.hasOwnProperty.call(opt,"scopeType"),hasScopeValue=Object.prototype.hasOwnProperty.call(opt,"scopeValue"),hasSubgraph=Object.prototype.hasOwnProperty.call(opt,"subgraph"),scopeType=text(hasScopeType?opt.scopeType:state.kgScopeType).trim(),scopeValue=text(hasScopeValue?opt.scopeValue:state.kgScopeValue).trim(),subgraph=text(hasSubgraph?opt.subgraph:state.kgSubgraph).trim(),projectId=scopeType==="project"?scopeValue:"",limit=text(opt.limit||"").trim()||(scopeType?"240":"72"),res=await api("/admin/kg_overview","GET",{actor_role:currentActorRole(),limit,project_id:projectId,scope_type:scopeType,scope_value:scopeValue,subgraph});if(res.code!==200){state.kg=null;renderKgView();if(notify)setStatus(text(res.msg||"读取知识图谱概览失败"),"error");return false}state.kg=res.data||{};state.kgScopeType=scopeType;state.kgScopeValue=scopeValue;state.kgSubgraph=subgraph;state.kgFull=null;state.kgAllLoaded=false;state.kgSelectedNodeId=text((((state.kg||{}).graph||{}).nodes||[])[0]?.id||"").trim();if(!state.kgModalOpen)state.kgModalSelectedNodeId=state.kgSelectedNodeId;renderKgView();return true}
+    async function loadKgFull(notify=false){const scopeType=text(state.kgScopeType||"").trim(),scopeValue=text(state.kgScopeValue||"").trim(),subgraph=text(state.kgSubgraph||"").trim(),projectId=scopeType==="project"?scopeValue:"",res=await api("/admin/kg_overview","GET",{actor_role:currentActorRole(),limit:"5000",project_id:projectId,scope_type:scopeType,scope_value:scopeValue,subgraph});if(res.code!==200){state.kgFull=null;if(notify)setStatus(text(res.msg||"读取全量知识图谱失败"),"error");return false}state.kgFull=res.data||{};state.kgAllLoaded=true;if(!state.kgModalSelectedNodeId)state.kgModalSelectedNodeId=text((((state.kgFull||{}).graph||{}).nodes||[])[0]?.id||"").trim();state.kgModalShouldCenter=true;renderKgModal();return true}
+    async function openKgFullModal(){state.kgModalOpen=true;state.kgModalHoveredNodeId="";state.kgModalShouldCenter=true;$("kgModalOverlay").classList.remove("hidden");$("kgModalGraphStage").innerHTML=`<div class="empty">正在加载全部节点，请稍候...</div>`;$("kgModalInspectorBody").innerHTML=`<div class="empty">加载完成后可点击节点查看详情。</div>`;$("kgModalStats").innerHTML=`<span class="pill">正在加载全部节点...</span>`;if(!state.kgFull||!Array.isArray((((state.kgFull||{}).graph)||{}).nodes)||!(((state.kgFull||{}).graph)||{}).nodes.length){await loadKgFull(true);return}renderKgModal()}
+    function closeKgModal(){state.kgModalOpen=false;state.kgModalHoveredNodeId="";$("kgModalOverlay").classList.add("hidden")}
+    async function openProjectKg(projectId){const pid=text(projectId||state.selectedProjectId||"").trim();if(!pid)return;state.kgScopeType="project";state.kgScopeValue=pid;state.kgFocusedNodeType="";state.kgFocusedRelationType="";state.kgSelectedNodeId="";state.kgModalSelectedNodeId="";state.kgModalHoveredNodeId="";state.kgFull=null;if(state.kgModalOpen)closeKgModal();renderKgScopeSelect();setView("kg");setStatus("正在加载当前项目图谱...");const ok=await loadKg(false,{scopeType:"project",scopeValue:pid});setStatus(ok?`已切换到图谱范围：${kgScopeName(kgScopeInfo(state.kg||{}))}`:"项目图谱读取失败",ok?"ok":"error")}
+    async function loadProject(id,opt={}){const pid=text(id||"").trim();if(!pid){emptyProject("请选择左侧项目卡片。");return false}state.selectedProjectId=pid;renderProjects();const res=await api(`/project_history/${encodeURIComponent(pid)}`,"GET");if(res.code!==200){emptyProject(text(res.msg||"项目详情读取失败"));if(!opt.silent)setStatus(text(res.msg||"项目详情读取失败"),"error");return false}const rows=Array.isArray(res.data)?res.data:(Array.isArray((res.data||{}).rows)?res.data.rows:[]),row=latestRecord(rows);if(!row){emptyProject("该项目暂无可展示版本。");return false}renderProject(row);syncFromProject(row,true);return true}
+    async function loadStudent(id,notify=false){const sid=text(id||"").trim();if(!sid){state.studentProfile=null;renderStudent();return false}state.selectedStudentId=sid;renderStudentSelect();let res=await api("/student_ability_profile","GET",{student_id:sid});if(res.code!==200){const rows=Array.isArray((state.dashboard||{}).project_index)?state.dashboard.project_index:[],matched=rows.find(i=>text(i.student_id||"").trim()===sid)||((Array.isArray(state.users)?state.users:[]).find(i=>text(i.user_id||"").trim()===sid)||{}),studentName=text(matched.student_name||matched.user_name||"").trim();if(studentName)res=await api("/student_ability_profile","GET",{student_name:studentName})}if(res.code!==200){state.studentProfile=null;renderStudent();if(notify)setStatus(text(res.msg||"学生画像读取失败"),"error");return false}state.studentProfile=res.data||{};renderStudent();return true}
+    async function loadClass(name,notify=false){const cls=text(name||"").trim();if(!cls){state.classInsights=null;renderClass();return false}state.selectedClassName=cls;renderClassSelect();const res=await api("/teacher/class_insights","GET",{actor_role:currentActorRole(),actor_user_id:currentActorId(),class_name:cls});if(res.code!==200){state.classInsights=null;renderClass();if(notify)setStatus(text(res.msg||"班级洞察读取失败"),"error");return false}state.classInsights=res.data||{};renderClass();return true}
+    async function loadTeacher(id,notify=false){const tid=text(id||"").trim();if(!tid){state.teacherProfile=null;renderTeacher();return false}state.selectedTeacherId=tid;renderTeacherSelect();renderClassSelect();const res=await api(`/intervention/teacher/${encodeURIComponent(tid)}/profile`,"GET",{actor_role:currentActorRole()});if(res.code!==200){state.teacherProfile=null;renderTeacher();if(notify)setStatus(text(res.msg||"教师画像读取失败"),"error");return false}state.teacherProfile=res.data||{};renderTeacher();if(state.selectedClassName)await loadClass(state.selectedClassName,false);return true}
+    function ensureDefaults(){const projects=Array.isArray((state.dashboard||{}).project_index)?state.dashboard.project_index:[];if(!state.selectedProjectId&&projects.length)state.selectedProjectId=text(projects[0].project_id||"").trim();const stu=studentOptions();if(!state.selectedStudentId&&stu.length)state.selectedStudentId=text(stu[0].value||"").trim();const tea=Array.isArray(state.teachers)?state.teachers:[];if(!state.selectedTeacherId&&tea.length)state.selectedTeacherId=text(tea[0].user_id||"").trim();const cls=classOptions();if(!state.selectedClassName&&cls.length)state.selectedClassName=text(cls[0].value||"").trim();renderProjects();renderStudentSelect();renderTeacherSelect();renderClassSelect()}
+    async function downloadTpl(){window.open(`/admin/users/import_template?actor_role=${encodeURIComponent(currentActorRole())}`,"_blank")}
+    async function previewImport(){const file=$("bulkImportFile").files[0];if(!file){$("bulkImportStatus").textContent="请先选择 CSV 或 Excel 文件";return}const fd=new FormData();fd.append("actor_role",currentActorRole());fd.append("file",file);state.bulkImportPreviewId="";state.bulkImportPreview=null;state.lastImportFileName=file.name;$("bulkImportStatus").textContent="导入预检中...";renderImport();const res=await api("/admin/users/import_preview","POST",fd);if(res.code!==200){$("bulkImportStatus").textContent=text(res.msg||"导入预检失败");return}state.bulkImportPreviewId=text((res.data||{}).preview_id||"");state.bulkImportPreview=res.data||null;state.lastImportFileName=text(((res.data||{}).file_name)||file.name).trim();const errs=Array.isArray(((res.data||{}).errors))?res.data.errors:[];$("bulkImportStatus").textContent=errs.length?`预检完成，存在 ${errs.length} 条错误，请确认后再应用。`:"预检完成，可直接应用。";renderImport()}
+    async function applyImport(){if(!state.bulkImportPreviewId){$("bulkImportStatus").textContent="请先完成导入预检";return}if(!window.confirm("确认应用本次批量导入结果吗？"))return;$("bulkImportStatus").textContent="正在写入用户目录...";const res=await api("/admin/users/import_apply","POST",{actor_role:currentActorRole(),preview_id:state.bulkImportPreviewId});if(res.code!==200){$("bulkImportStatus").textContent=text(res.msg||"批量导入失败");return}state.bulkImportPreviewId="";state.bulkImportPreview=null;$("bulkImportFile").value="";$("bulkImportStatus").textContent=`导入完成：共 ${text((res.data||{}).applied||0)} 条，新建 ${text((res.data||{}).created||0)} 条，更新 ${text((res.data||{}).updated||0)} 条`;renderImport();await refreshAll()}
+    async function refreshAll(){setStatus("正在刷新管理员控制台...");const dashboardOk=await loadDashboard(false);const base=await Promise.all([loadUsers(false),loadTeachers(false),loadLlm(false)]);const kgOk=await loadKg(false,{scopeType:state.kgScopeType,scopeValue:state.kgScopeValue});ensureDefaults();const more=await Promise.all([state.selectedProjectId?loadProject(state.selectedProjectId,{silent:true}):Promise.resolve(false),state.selectedStudentId?loadStudent(state.selectedStudentId,false):Promise.resolve(false),state.selectedClassName?loadClass(state.selectedClassName,false):Promise.resolve(false),state.selectedTeacherId?loadTeacher(state.selectedTeacherId,false):Promise.resolve(false)]);if(state.kgModalOpen)await loadKgFull(false);const ok=[dashboardOk,kgOk,...base].every(Boolean)&&more.some(Boolean);setStatus(ok?"管理员控制台已刷新，LLM 探测结果和画像面板已同步更新。":"部分数据刷新失败，请检查对应面板。",ok?"ok":"error")}
+    function bind(){
+      document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>setView(btn.dataset.view||"")));
+      $("refreshBtn").addEventListener("click",refreshAll);
+      $("refreshUsersBtn").addEventListener("click",async()=>{setStatus("正在刷新用户目录...");const ok=await loadUsers(false);setStatus(ok?"用户目录已刷新":"用户目录刷新失败",ok?"ok":"error")});
+      $("openAddUserBtn").addEventListener("click",()=>openDrawer(""));
+      $("closeUserDrawerBtn").addEventListener("click",closeDrawer);
+      $("saveUserDrawerBtn").addEventListener("click",saveDrawer);
+      $("deleteDrawerUserBtn").addEventListener("click",deleteUser);
+      $("drawerUserRole").addEventListener("change",renderDrawerRole);
+      $("userSearchInput").addEventListener("input",renderUsers);
+      $("userRoleFilter").addEventListener("change",renderUsers);
+      $("resetUserFilterBtn").addEventListener("click",()=>{$("userSearchInput").value="";$("userRoleFilter").value="";renderUsers()});
+      $("downloadImportTemplateBtn").addEventListener("click",downloadTpl);
+      $("previewImportBtn").addEventListener("click",previewImport);
+      $("applyImportBtn").addEventListener("click",applyImport);
+      $("bulkImportFile").addEventListener("change",()=>{state.bulkImportPreviewId="";state.bulkImportPreview=null;const f=$("bulkImportFile").files[0];state.lastImportFileName=f?f.name:state.lastImportFileName;$("bulkImportStatus").textContent=f?"文件已选择，请执行预检。":"";renderImport()});
+      $("studentSelect").addEventListener("change",e=>loadStudent(e.target.value,true));
+      $("classSelect").addEventListener("change",e=>loadClass(e.target.value,true));
+      $("teacherSelect").addEventListener("change",e=>loadTeacher(e.target.value,true));
+      $("projectIndexList").addEventListener("click",async e=>{const card=e.target.closest("[data-project-open]");if(!card)return;const ok=await loadProject(card.dataset.projectOpen||"",{silent:false});if(ok&&state.selectedProjectRecord)syncFromProject(state.selectedProjectRecord)});
+      $("projectIndexList").addEventListener("keydown",async e=>{if(e.key!=="Enter"&&e.key!==" ")return;const card=e.target.closest("[data-project-open]");if(!card)return;e.preventDefault();const ok=await loadProject(card.dataset.projectOpen||"",{silent:false});if(ok&&state.selectedProjectRecord)syncFromProject(state.selectedProjectRecord)});
+      $("projectDetailBody").addEventListener("click",e=>{const btn=e.target.closest("[data-open-project-kg]");if(btn)openProjectKg(btn.dataset.openProjectKg||"");const hgBtn=e.target.closest("[data-open-hypergraph]");if(hgBtn)openHgDiagnosisModal(state.selectedProjectRecord?state.selectedProjectRecord.project_id:"")});
+      $("userTableWrap").addEventListener("click",e=>{const btn=e.target.closest("[data-user-open]");if(btn)openDrawer(btn.dataset.userOpen||"")});
+      $("kgProjectScopeSelect").addEventListener("change",async e=>{const selected=(e.target.selectedOptions&&e.target.selectedOptions[0])||null;state.kgScopeType=text(selected&&selected.dataset?selected.dataset.scopeType:"").trim();state.kgScopeValue=text(e.target.value||"").trim();state.kgFocusedNodeType="";state.kgFocusedRelationType="";state.kgSelectedNodeId="";state.kgModalSelectedNodeId="";state.kgModalHoveredNodeId="";state.kgFull=null;if(state.kgModalOpen)closeKgModal();setStatus(state.kgScopeType?`正在切换${state.kgScopeType==="case"?"案例":"项目"}图谱...`:"正在切换全局图谱...");const ok=await loadKg(false,{scopeType:state.kgScopeType,scopeValue:state.kgScopeValue});setStatus(ok?(state.kgScopeType?`已切换到图谱范围：${kgScopeName(kgScopeInfo(state.kg||{}))}`:"已切换到全局知识图谱"):"知识图谱读取失败",ok?"ok":"error")});
+      $("kgSubgraphTabs").addEventListener("click",async e=>{const btn=e.target.closest("[data-kg-subgraph]");if(!btn)return;const next=text(btn.dataset.kgSubgraph||"").trim();if(next===text(state.kgSubgraph||"").trim())return;state.kgSubgraph=next;state.kgFocusedNodeType="";state.kgFocusedRelationType="";state.kgSelectedNodeId="";state.kgModalSelectedNodeId="";state.kgModalHoveredNodeId="";state.kgFull=null;if(state.kgModalOpen)closeKgModal();renderKgSubgraphTabs();setStatus(next?"正在切换知识图谱子图...":"正在切换全局精简图谱...");const ok=await loadKg(false,{scopeType:state.kgScopeType,scopeValue:state.kgScopeValue,subgraph:next});setStatus(ok?`已切换到${kgSubgraphLabel(kgSubgraphInfo(state.kg||{}))}`:"知识图谱子图读取失败",ok?"ok":"error")});
+      $("kgGraphStage").addEventListener("click",e=>{const node=e.target.closest("[data-kg-node]");if(!node)return;setKgSelectedId(node.dataset.kgNode||"");renderKgGraph();renderKgInspector()});
+      $("kgModalGraphStage").addEventListener("click",e=>{const node=e.target.closest("[data-kg-modal-node]");if(!node)return;setKgModalSelectedId(node.dataset.kgModalNode||"")});
+      $("kgModalGraphStage").addEventListener("mousemove",e=>{const node=e.target.closest("[data-kg-modal-node]");setKgModalHoveredId(node?node.dataset.kgModalNode||"":"")});
+      $("kgModalGraphStage").addEventListener("mouseleave",()=>setKgModalHoveredId(""));
+      $("kgModalInspectorBody").addEventListener("click",e=>{const btn=e.target.closest("[data-kg-modal-related-target]");if(btn)setKgModalSelectedId(btn.dataset.kgModalRelatedTarget||"")});
+      $("kgModalInspectorBody").addEventListener("mousemove",e=>{const btn=e.target.closest("[data-kg-modal-related-target]");if(btn){setKgModalHoveredId(btn.dataset.kgModalRelatedTarget||"");return}if(state.kgModalHoveredNodeId)setKgModalHoveredId("")});
+      $("kgModalInspectorBody").addEventListener("mouseleave",()=>setKgModalHoveredId(""));
+      $("kgNodeTypeList").addEventListener("click",e=>{const btn=e.target.closest("[data-kg-node-type]");if(btn)setKgNodeTypeFocus(btn.dataset.kgNodeType||"")});
+      $("kgRelationTypeList").addEventListener("click",e=>{const btn=e.target.closest("[data-kg-rel-type]");if(btn)setKgRelationTypeFocus(btn.dataset.kgRelType||"")});
+      $("kgClusterTabs").addEventListener("click",e=>{const btn=e.target.closest("[data-kg-cluster-mode]");if(!btn)return;state.kgClusterMode=text(btn.dataset.kgClusterMode||"type").trim()||"type";renderKgView();if(state.kgModalOpen)renderKgModal()});
+      $("kgModalRelationFilter").addEventListener("change",e=>setKgRelationTypeFocus(e.target.value||""));
+      $("kgShowAllBtn").addEventListener("click",openKgFullModal);
+      $("kgZoomOutBtn").addEventListener("click",()=>setKgZoom((Number(state.kgZoomFull||1)||1)-.2));
+      $("kgZoomResetBtn").addEventListener("click",()=>setKgZoom(1));
+      $("kgZoomInBtn").addEventListener("click",()=>setKgZoom((Number(state.kgZoomFull||1)||1)+.2));
+      $("kgModalZoomOutBtn").addEventListener("click",()=>setKgModalZoom((Number(state.kgModalZoom||1)||1)-.2));
+      $("kgModalZoomResetBtn").addEventListener("click",()=>{state.kgModalShouldCenter=true;setKgModalZoom(1)});
+      $("kgModalZoomInBtn").addEventListener("click",()=>setKgModalZoom((Number(state.kgModalZoom||1)||1)+.2));
+      $("kgModalCloseBtn").addEventListener("click",closeKgModal);
+      $("userDrawerOverlay").addEventListener("click",e=>{if(e.target===$("userDrawerOverlay"))closeDrawer()});
+      $("kgModalOverlay").addEventListener("click",e=>{if(e.target===$("kgModalOverlay"))closeKgModal()});
+      document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(state.userDrawerOpen)closeDrawer();if(state.kgModalOpen)closeKgModal()});
+      window.addEventListener("resize",()=>{if(typeof Plotly!=="undefined"){["projectRadar","studentRadar"].forEach(id=>{const el=$(id);if(el&&el.children.length)try{Plotly.Plots.resize(el)}catch(_e){}});if(state.currentView==="kg")renderKgView();if(state.kgModalOpen){state.kgModalShouldCenter=true;renderKgModal()}}})
+    }
+    async function boot(){bind();renderIdentity();renderLlm();renderMetrics();renderRisks();renderProjects();renderUsers();renderImport();renderStudentSelect();renderClassSelect();renderTeacherSelect();renderStudent();renderClass();renderTeacher();emptyProject("正在加载项目详情...");renderKgView();const user=await fetchSession();if(!user){setStatus("管理员登录态不存在或已失效，正在返回管理员登录页。","error");window.setTimeout(()=>{window.location.href="/admin/login"},900);return}state.sessionUser=user;renderIdentity();await refreshAll();initKgEnhance()}
+    boot()
+    
+    // 知识图谱增强功能
+    var kgDiagnosisReport=null;var kgSearchResults=null;
+    function initKgEnhance(){
+      injectKgEnhanceStyles();
+      injectKgDiagnosisModal();
+      injectKgSearchModal();
+    }
+    function injectKgEnhanceStyles(){
+      if(document.getElementById('kgEnhanceStyles'))return;
+      var s=document.createElement('style');s.id='kgEnhanceStyles';
+      s.textContent='.kg-emodal{position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;padding:20px}.kg-emodal.hidden{display:none}.kg-e-shell{background:#fff;border-radius:20px;width:min(900px,100%);max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 40px rgba(15,23,42,.2)}.kg-e-head{padding:16px 20px;border-bottom:1px solid #edf2f7;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#f8fafc 0%,#f1f5f9 100%)}.kg-e-head h2{margin:0;font-size:18px;color:#10233c}.kg-e-close{background:none;border:none;font-size:24px;cursor:pointer;color:#64748b;padding:4px 8px}.kg-e-close:hover{color:#10233c}.kg-e-body{padding:20px;overflow:auto;flex:1}.kg-e-section{margin-bottom:20px}.kg-e-section h3{font-size:14px;color:#10233c;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid #e2e8f0}.kg-score-badge{display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:50%;font-size:28px;font-weight:800;color:#fff;margin:10px 0}.kg-score-excellent{background:linear-gradient(135deg,#059669,#047857)}.kg-score-good{background:linear-gradient(135deg,#0891b2,#0e7490)}.kg-score-warning{background:linear-gradient(135deg,#d97706,#b45309)}.kg-score-danger{background:linear-gradient(135deg,#dc2626,#b91c1c)}.kg-issue-item{padding:12px;margin:8px 0;border-radius:10px;border-left:4px solid}.kg-issue-medium{background:#fffbeb;border-color:#d97706}.kg-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0}.kg-stat-card{background:#f8fafc;border-radius:10px;padding:12px;text-align:center}.kg-stat-card .value{font-size:24px;font-weight:700;color:#10233c}.kg-stat-card .label{font-size:12px;color:#64748b;margin-top:4px}.kg-search-bar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}.kg-search-bar input{flex:1;min-width:200px;padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px}.kg-search-bar select{padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;min-width:120px}.kg-search-bar button{padding:10px 20px;background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer}.kg-result-item{padding:12px;margin:8px 0;background:#f8fafc;border-radius:10px;cursor:pointer;transition:all .2s}.kg-result-item:hover{background:#eef2f7;transform:translateX(4px)}.kg-result-item strong{color:#10233c;font-size:14px}.kg-result-item .type-tag{display:inline-block;padding:2px 8px;background:#e0e7ff;color:#4338ca;border-radius:4px;font-size:11px;margin-left:8px}.kg-result-item p{margin:6px 0 0;font-size:12px;color:#64748b}.kg-empty{text-align:center;padding:40px;color:#64748b}.kg-loading{text-align:center;padding:40px;color:#64748b}.kg-action-btn{padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;border:none}.kg-action-btn.primary{background:#059669;color:#fff}.kg-action-btn.secondary{background:#e2e8f0;color:#475569}.kg-suggestion-item{padding:10px;margin:6px 0;background:#f0fdf4;border-radius:8px;border-left:3px solid #22c55e}.kg-coverage-bar{margin:8px 0}.kg-coverage-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}.kg-coverage-track{height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden}.kg-coverage-fill{height:100%;border-radius:4px;transition:width .3s}';
+      document.head.appendChild(s);
+    }
+    function injectKgDiagnosisModal(){
+      if(document.getElementById('kgDiagnosisModal'))return;
+      var m=document.createElement('div');m.id='kgDiagnosisModal';m.className='kg-emodal hidden';
+      m.innerHTML='<div class="kg-e-shell"><div class="kg-e-head"><h2>📊 图谱质量诊断报告</h2><button class="kg-e-close" onclick="closeKgDiagnosisModal()">×</button></div><div class="kg-e-body" id="kgDiagnosisBody"><div class="kg-loading">正在加载诊断报告...</div></div></div>';
+      document.body.appendChild(m);
+    }
+    function injectKgSearchModal(){
+      if(document.getElementById('kgSearchModal'))return;
+      var m=document.createElement('div');m.id='kgSearchModal';m.className='kg-emodal hidden';
+      m.innerHTML='<div class="kg-e-shell"><div class="kg-e-head"><h2>🔍 知识节点搜索</h2><button class="kg-e-close" onclick="closeKgSearchModal()">×</button></div><div class="kg-e-body"><div class="kg-search-bar"><input type="text" id="kgSearchInput" placeholder="输入关键词搜索..." onkeypress="if(event.key===\'Enter\')performKgSearch()"><select id="kgSearchTypeSelect"><option value="">全部类型</option><option value="concept">概念</option><option value="method">方法</option><option value="case">案例</option><option value="evidence">证据</option></select><button onclick="performKgSearch()">搜索</button></div><div id="kgSearchResults" class="kg-search-results"><div class="kg-empty">请输入关键词进行搜索</div></div></div></div>';
+      document.body.appendChild(m);
+    }
+    window.openKgDiagnosisModal=async function(){
+      var modal=document.getElementById('kgDiagnosisModal'),body=document.getElementById('kgDiagnosisBody');
+      if(!modal||!body)return;
+      modal.classList.remove('hidden');body.innerHTML='<div class="kg-loading">正在加载诊断报告...</div>';
+      try{var res=await fetch('/admin/kg_quality/report?actor_role=admin'),data=await res.json();
+        if(data.code!==200){body.innerHTML='<div class="kg-empty">诊断失败: '+(data.msg||'未知错误')+'</div>';return;}
+        kgDiagnosisReport=data.data||{};renderDiagnosisReport(kgDiagnosisReport);
+      }catch(e){body.innerHTML='<div class="kg-empty">加载失败: '+e.message+'</div>';}
+    };
+    window.closeKgDiagnosisModal=function(){
+      var modal=document.getElementById('kgDiagnosisModal');
+      if(modal)modal.classList.add('hidden');
+    };
+    window.openKgSearchModal=function(){
+      var modal=document.getElementById('kgSearchModal');
+      if(modal)modal.classList.remove('hidden');
+    };
+    window.closeKgSearchModal=function(){
+      var modal=document.getElementById('kgSearchModal');
+      if(modal)modal.classList.add('hidden');
+    };
+    window.performKgSearch=async function(){
+      var input=document.getElementById('kgSearchInput'),typeSelect=document.getElementById('kgSearchTypeSelect'),resultsDiv=document.getElementById('kgSearchResults');
+      if(!input||!resultsDiv)return;
+      var keyword=input.value.trim(),nodeType=typeSelect?typeSelect.value:'';
+      if(!keyword){resultsDiv.innerHTML='<div class="kg-empty">请输入关键词进行搜索</div>';return;}
+      resultsDiv.innerHTML='<div class="kg-loading">正在搜索...</div>';
+      try{var params=new URLSearchParams({keyword,actor_role:'admin'});if(nodeType)params.set('node_type',nodeType);
+        var res=await fetch('/admin/kg_search/nodes?'+params),data=await res.json();
+        if(data.code!==200){resultsDiv.innerHTML='<div class="kg-empty">搜索失败</div>';return;}
+        kgSearchResults=data.data||{};renderSearchResults(kgSearchResults);
+      }catch(e){resultsDiv.innerHTML='<div class="kg-empty">搜索失败: '+e.message+'</div>';}
+    };
+    function renderDiagnosisReport(report){
+      var body=document.getElementById('kgDiagnosisBody');
+      if(!body||!report)return;
+      var score=report.quality_score||0,scoreClass='kg-score-danger',scoreLabel='危险';
+      if(score>=80){scoreClass='kg-score-excellent';scoreLabel='优秀';}
+      else if(score>=60){scoreClass='kg-score-good';scoreLabel='良好';}
+      else if(score>=40){scoreClass='kg-score-warning';scoreLabel='警告';}
+      var suggestions=Array.isArray(report.suggestions)?report.suggestions:[];
+      var coverage=Array.isArray(report.coverage)?report.coverage:[];
+      var orphans=Array.isArray(report.orphan_nodes)?report.orphan_nodes:[];
+      var relations=report.relation_stats||{};
+      var html='<div class="kg-e-section"><h3>综合质量评分</h3><div style="text-align:center"><div class="kg-score-badge '+scoreClass+'">'+score.toFixed(0)+'</div><div style="font-size:14px;color:#64748b">'+scoreLabel+'</div><p style="font-size:12px;color:#64748b;margin-top:8px">'+(report.summary||'图谱整体运行正常')+'</p></div></div>';
+      html+='<div class="kg-e-section"><h3>图谱规模统计</h3><div class="kg-stat-grid"><div class="kg-stat-card"><div class="value">'+(report.total_nodes||0)+'</div><div class="label">节点总数</div></div><div class="kg-stat-card"><div class="value">'+(report.total_relations||0)+'</div><div class="label">关系总数</div></div><div class="kg-stat-card"><div class="value">'+(report.total_node_types||0)+'</div><div class="label">节点类型</div></div></div><div class="kg-stat-grid"><div class="kg-stat-card"><div class="value">'+(relations.avg_degree||0)+'</div><div class="label">平均度数</div></div><div class="kg-stat-card"><div class="value">'+(relations.relation_types||0)+'</div><div class="label">关系类型</div></div><div class="kg-stat-card"><div class="value">'+(report.coverage_issues||0)+'</div><div class="label">覆盖问题</div></div></div></div>';
+      if(coverage.length){html+='<div class="kg-e-section"><h3>节点类型覆盖率</h3>';coverage.forEach(function(item){var pct=((item.coverage||0)*100).toFixed(1),color=item.coverage>=0.7?'#22c55e':item.coverage>=0.4?'#f59e0b':'#ef4444';html+='<div class="kg-coverage-bar"><div class="kg-coverage-label"><span>'+(item.type||'未知')+'</span><span>'+pct+'%</span></div><div class="kg-coverage-track"><div class="kg-coverage-fill" style="width:'+pct+'%;background:'+color+'"></div></div></div>';});html+='</div>';}
+      if(orphans.length){html+='<div class="kg-e-section"><h3>孤立节点('+orphans.length+'个)</h3>';orphans.slice(0,5).forEach(function(n){html+='<div class="kg-issue-item kg-issue-medium"><strong>'+(n.name||n.id||'未命名')+'</strong><p>类型:'+(n.type||'未知')+'</p></div>';});html+='</div>';}
+      if(suggestions.length){html+='<div class="kg-e-section"><h3>改进建议</h3>';suggestions.forEach(function(s){html+='<div class="kg-suggestion-item"><strong>'+(s.priority||'建议')+'</strong><p>'+(s.suggestion||s.message||'')+'</p></div>';});html+='</div>';}
+      html+='<div style="margin-top:20px"><button class="kg-action-btn secondary" onclick="exportDiagnosisReport()">📥 导出报告</button> <button class="kg-action-btn secondary" onclick="openKgDiagnosisModal()">🔄 刷新</button> <button class="kg-action-btn primary" onclick="closeKgDiagnosisModal()">关闭</button></div>';
+      body.innerHTML=html;
+    }
+    function renderSearchResults(results){
+      var resultsDiv=document.getElementById('kgSearchResults');
+      if(!resultsDiv)return;
+      var nodes=Array.isArray(results.nodes)?results.nodes:[];
+      if(!nodes.length){resultsDiv.innerHTML='<div class="kg-empty">未找到匹配的节点</div>';return;}
+      var html='<div style="margin-bottom:12px;color:#64748b;font-size:13px">找到 '+nodes.length+' 个匹配节点</div>';
+      nodes.forEach(function(n){html+='<div class="kg-result-item" onclick="focusKgNode(\''+(n.id||'')+'\')"><strong>'+(n.name||n.id||'未命名')+'</strong><span class="type-tag">'+(n.type||'unknown')+'</span><p>'+(n.summary||n.description||'')+'</p></div>';});
+      resultsDiv.innerHTML=html;
+    }
+    window.focusKgNode=function(nodeId){
+      if(!nodeId)return;
+      if(typeof setKgSelectedId==='function')setKgSelectedId(nodeId);
+      if(typeof setKgModalSelectedId==='function')setKgModalSelectedId(nodeId);
+      closeKgSearchModal();
+      var kgTab=document.querySelector('[data-view="kg"]');
+      if(kgTab)kgTab.click();
+      if(typeof renderKgGraph==='function')renderKgGraph();
+      if(typeof renderKgInspector==='function')renderKgInspector();
+    };
+    window.exportDiagnosisReport=function(){
+      if(!kgDiagnosisReport){alert('暂无报告可导出');return;}
+      var blob=new Blob([JSON.stringify(kgDiagnosisReport,null,2)],{type:'application/json'});
+      var url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download='kg_quality_report_'+new Date().toISOString().slice(0,10)+'.json';a.click();
+      URL.revokeObjectURL(url);
+    };
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeKgDiagnosisModal();closeKgSearchModal();closeHgDiagnosisModal();}});
+    
+    // 超图评估功能
+    var hgDiagnosisReport=null;
+    function initHgEnhance(){
+      injectHgDiagnosisModal();
+    }
+    function injectHgDiagnosisModal(){
+      if(document.getElementById('hgDiagnosisModal'))return;
+      var m=document.createElement('div');m.id='hgDiagnosisModal';m.className='kg-emodal hidden';
+      m.innerHTML='<div class="kg-e-shell"><div class="kg-e-head"><h2>🔬 超图质量评估报告</h2><button class="kg-e-close" onclick="closeHgDiagnosisModal()">×</button></div><div class="kg-e-body" id="hgDiagnosisBody"><div class="kg-loading">正在加载评估报告...</div></div></div>';
+      document.body.appendChild(m);
+    }
+    window.openHgDiagnosisModal=async function(projectId){
+      var modal=document.getElementById('hgDiagnosisModal'),body=document.getElementById('hgDiagnosisBody');
+      if(!modal||!body)return;
+      modal.classList.remove('hidden');body.innerHTML='<div class="kg-loading">正在加载评估报告...</div>';
+      try{
+        var url='/admin/hypergraph_quality/report?actor_role=admin';
+        if(projectId)url+='&project_id='+encodeURIComponent(projectId);
+        var res=await fetch(url),data=await res.json();
+        if(data.code!==200){body.innerHTML='<div class="kg-empty">加载失败: '+(data.msg||'未知错误')+'</div>';return;}
+        hgDiagnosisReport=data.data||{};renderHgDiagnosisReport(hgDiagnosisReport);
+      }catch(e){body.innerHTML='<div class="kg-empty">加载失败: '+e.message+'</div>';}
+    };
+    window.closeHgDiagnosisModal=function(){
+      var modal=document.getElementById('hgDiagnosisModal');
+      if(modal)modal.classList.add('hidden');
+    };
+    function renderHgDiagnosisReport(report){
+      var body=document.getElementById('hgDiagnosisBody');
+      if(!body||!report)return;
+      var score=report.quality_score||0,scoreClass='kg-score-danger',scoreLabel='危险';
+      if(score>=80){scoreClass='kg-score-excellent';scoreLabel='优秀';}
+      else if(score>=60){scoreClass='kg-score-good';scoreLabel='良好';}
+      else if(score>=40){scoreClass='kg-score-warning';scoreLabel='警告';}
+      var suggestions=Array.isArray(report.suggestions)?report.suggestions:[];
+      var hyperedges=Array.isArray(report.hyperedge_stats)?report.hyperedge_stats:[];
+      var rules=Array.isArray(report.rule_hits)?report.rule_hits:[];
+      var html='<div class="kg-e-section"><h3>综合质量评分</h3><div style="text-align:center"><div class="kg-score-badge '+scoreClass+'">'+score.toFixed(0)+'</div><div style="font-size:14px;color:#64748b">'+scoreLabel+'</div><p style="font-size:12px;color:#64748b;margin-top:8px">'+(report.summary||'超图整体运行正常')+'</p></div></div>';
+      html+='<div class="kg-e-section"><h3>超边统计</h3><div class="kg-stat-grid"><div class="kg-stat-card"><div class="value">'+(report.total_hyperedges||0)+'</div><div class="label">超边总数</div></div><div class="kg-stat-card"><div class="value">'+(report.total_nodes||0)+'</div><div class="label">节点总数</div></div><div class="kg-stat-card"><div class="value">'+(report.closure_rate||0)+'%</div><div class="label">闭环率</div></div></div></div>';
+      if(hyperedges.length){html+='<div class="kg-e-section"><h3>超边类型分布</h3>';hyperedges.forEach(function(h){html+='<div class="kg-issue-item" style="background:#f0f9ff;border-color:#0891b2"><strong>'+(h.edge_type||'未知类型')+'</strong><p>总数: '+(h.count||0)+' | 闭环: '+(h.closed||0)+' | 断裂: '+(h.broken||0)+'</p></div>';});html+='</div>';}
+      if(rules.length){html+='<div class="kg-e-section"><h3>规则命中情况</h3>';rules.slice(0,8).forEach(function(r){var severityColor=r.severity==='high'?'#dc2626':r.severity==='medium'?'#d97706':'#059669';html+='<div class="kg-issue-item" style="border-color:'+severityColor+';background:'+(r.severity==='high'?'#fef2f2':r.severity==='medium'?'#fffbeb':'#f0fdf4')+'"><strong>['+(r.severity||'info').toUpperCase()+'] '+(r.rule_id||'规则')+'</strong><p>'+(r.description||'')+' (命中: '+(r.hit_count||0)+'次)</p></div>';});html+='</div>';}
+      if(suggestions.length){html+='<div class="kg-e-section"><h3>改进建议</h3>';suggestions.forEach(function(s){html+='<div class="kg-suggestion-item"><strong>'+(s.priority||'建议')+'</strong><p>'+(s.suggestion||'')+'</p></div>';});html+='</div>';}
+      html+='<div style="margin-top:20px"><button class="kg-action-btn secondary" onclick="exportHgDiagnosisReport()">📥 导出报告</button> <button class="kg-action-btn secondary" onclick="openHgDiagnosisModal()">🔄 刷新</button> <button class="kg-action-btn primary" onclick="closeHgDiagnosisModal()">关闭</button></div>';
+      body.innerHTML=html;
+    }
+    window.exportHgDiagnosisReport=function(){
+      if(!hgDiagnosisReport){alert('暂无报告可导出');return;}
+      var blob=new Blob([JSON.stringify(hgDiagnosisReport,null,2)],{type:'application/json'});
+      var url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download='hypergraph_quality_report_'+new Date().toISOString().slice(0,10)+'.json';a.click();
+      URL.revokeObjectURL(url);
+    };
+    function graphRgba(hex,alpha){var raw=normalizeGraphHexColor(hex,"#2f4b7c").replace("#","");if(raw.length===3)raw=raw[0]+raw[0]+raw[1]+raw[1]+raw[2]+raw[2];var r=parseInt(raw.slice(0,2),16),g=parseInt(raw.slice(2,4),16),b=parseInt(raw.slice(4,6),16);return"rgba("+r+","+g+","+b+","+alpha+")"}
+    async function loadHypergraphData(projectId){
+      setStatus('正在加载超图数据...');
+      var hgGraph=$('hgGraph'),hgImgEmpty=$('hgImageEmpty'),hgImgBadge=$('hgImageBadge');
+      if(projectId){
+        hgImgEmpty.style.display='none';
+        hgGraph.style.display='';
+        hgImgBadge.textContent=projectId;
+        try{
+          var recRes=await api('/project_history/'+encodeURIComponent(projectId),'GET');
+          var rec=(recRes.code===200)?(recRes.data||null):null;
+          if(rec){var rows=Array.isArray(rec)?rec:(Array.isArray((rec||{}).rows)?rec.rows:[]);if(rows.length&&rows[0]&&rows[0].artifact_info){var sorted=rows.slice().sort(function(a,b){var av=Number(((a.artifact_info||{}).version)||0),bv=Number(((b.artifact_info||{}).version)||0);if(av!==bv)return bv-av;return text((b.artifact_info||{}).submit_time||"").localeCompare(text((a.artifact_info||{}).submit_time||""))});rec=sorted[0]||rows[0];}state.selectedProjectRecord=rec;}
+          var view=getRecordHypergraphView(rec||state.selectedProjectRecord);
+          renderReasoningGraph('hgGraph',view);
+        }catch(e){
+          hgGraph.style.display='none';hgImgEmpty.style.display='';
+          hgImgEmpty.textContent='超图渲染失败: '+e.message;hgImgBadge.textContent='渲染失败';
+        }
+      }else{
+        hgGraph.style.display='none';
+        hgImgEmpty.style.display='';
+        hgImgEmpty.textContent='请先选择一个项目，超图图像将自动加载。';
+        hgImgBadge.textContent='未选择项目';
+      }
+      try{
+        var url='/admin/hypergraph_quality/overview?actor_role=admin';
+        if(projectId)url+='&project_id='+encodeURIComponent(projectId);
+        var res=await fetch(url),data=await res.json();
+        if(data.code===200){
+          var hg=data.data||{};
+          $('hgMetricHyperedges').textContent=hg.total_hyperedges||0;
+          $('hgMetricNodes').textContent=hg.total_nodes||0;
+          $('hgMetricClosureRate').textContent=(hg.closure_rate||0)+'%';
+          $('hgMetricScore').textContent=(hg.quality_score||0).toFixed(0);
+          var closures=Array.isArray(hg.hyperedge_stats)?hg.hyperedge_stats:[];
+          $('hgClosureBadge').textContent='共 '+closures.length+' 种类型';
+          var closureHtml='';
+          closures.slice(0,6).forEach(function(c){
+            var pct=c.count>0?((c.closed||0)/c.count*100).toFixed(0):0;
+            closureHtml+='<div class="mini-card"><div class="mini-top"><div><div class="mini-title">'+esc(c.edge_type||'未知')+'</div><div class="tiny">总数 '+(c.count||0)+' | 闭环 '+(c.closed||0)+' | 断裂 '+(c.broken||0)+'</div></div><span class="badge">'+pct+'%</span></div></div>';
+          });
+          $('hgClosureList').innerHTML=closureHtml||'<div class="empty">暂无超边数据</div>';
+          var rules=Array.isArray(hg.rule_hits)?hg.rule_hits:[];
+          $('hgRulesBadge').textContent='共 '+rules.length+' 条规则';
+          var rulesHtml='';
+          rules.slice(0,6).forEach(function(r){
+            var sev=r.severity==='high'?'danger':r.severity==='medium'?'warning':'ok';
+            rulesHtml+='<div class="mini-card"><div class="mini-top"><div><div class="mini-title">'+esc(r.rule_id||'规则')+'</div><div class="tiny">'+esc(short(r.description||'',60))+'</div></div><span class="badge" style="background:'+(sev==='danger'?'#fef2f2;color:#dc2626':sev==='warning'?'#fffbeb;color:#d97706':'#f0fdf4;color:#059669')+'">命中 '+(r.hit_count||0)+'</span></div></div>';
+          });
+          $('hgRulesList').innerHTML=rulesHtml||'<div class="empty">暂无规则命中</div>';
+          var sugg=Array.isArray(hg.suggestions)?hg.suggestions:[];
+          var suggHtml='';
+          sugg.slice(0,5).forEach(function(s){suggHtml+='<div class="list-item"><strong>['+(s.priority||'建议')+']</strong> '+esc(s.suggestion||'')+'</div>';});
+          $('hgSuggestionsList').innerHTML=suggHtml||'<div class="empty">暂无改进建议</div>';
+          $('hgDiagnosisContent').innerHTML='<div class="summary-block"><div class="mini-title">评估摘要</div><div class="text-flow" style="margin-top:10px">'+esc(hg.summary||'超图评估数据已加载完成。')+'</div></div>';
+          setStatus('超图数据加载完成','ok');
+        }else{setStatus('超图数据加载失败: '+(data.msg||''),'error');}
+      }catch(e){setStatus('超图数据加载失败: '+e.message,'error');}
+    }
+    // 更新setView支持hypergraph视图
+    var _origSetView=setView;
+    setView=function(view){
+      var v=text(view).trim();
+      if(v==='hypergraph'){
+        state.currentView='hypergraph';
+        document.querySelectorAll('[data-view]').forEach(function(btn){btn.classList.toggle('active',btn.dataset.view==='hypergraph');});
+        $('view-overview').classList.add('hidden');
+        $('view-users').classList.add('hidden');
+        $('view-kg').classList.add('hidden');
+        $('view-hypergraph').classList.remove('hidden');
+        loadHypergraphData(state.selectedProjectRecord?state.selectedProjectRecord.project_id:"");
+        return;
+      }
+      _origSetView(v);
+    };
+    // 初始化超图增强功能
+    initHgEnhance();
+  </script>
+</body>
+</html>

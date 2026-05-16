@@ -1,0 +1,130 @@
+[
+  {
+    "source_type": "Project",
+    "source": "雁字成行数字表演全流程平台",
+    "target_type": "Artifact",
+    "target": "文艺表演预演仿真软件",
+    "evidence": "项目核心产出为该软件，分等级对外提供服务并收取年费",
+    "source_file": "挑战杯 / 雁字成行.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "京工智演数字表演产业化项目",
+    "target_type": "Artifact",
+    "target": "训练彩排与数字验证系统",
+    "evidence": "项目自主研发该系统，实现创意内容到创意数据的转换与验证",
+    "source_file": "挑战杯 / 京工智演.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "京工智演数字表演产业化项目",
+    "target_type": "Artifact",
+    "target": "文艺表演预演仿真系统",
+    "evidence": "项目自主研发该系统，实现创意数据的三维编排与演出效果预演",
+    "source_file": "挑战杯 / 京工智演.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "云游灵境云交互空间项目",
+    "target_type": "Artifact",
+    "target": "GPU 实时渲染服务器集群",
+    "evidence": "项目搭建 5000 台 GPU 实时渲染服务器集群，为云端实时渲染提供硬件支撑",
+    "source_file": "挑战杯 / 云游灵境.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "云展视界 - 线上会展数字交互平台项目",
+    "target_type": "Artifact",
+    "target": "云展视界线上会展交互平台",
+    "evidence": "项目自主研发该平台，已投入实际使用并服务 5 家会展公司",
+    "source_file": "挑战杯 / 云展视界.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "精微智控——面向智能精密制造的电子动态闭环调控系统",
+    "target_type": "Artifact",
+    "target": "飞秒激光电子动态调控闭环观测系统",
+    "evidence": "项目产出核心观测系统产品",
+    "source_file": "精微智控.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "精微智控——面向智能精密制造的电子动态闭环调控系统",
+    "target_type": "Artifact",
+    "target": "超连续白光泵浦-探测光谱系统",
+    "evidence": "项目搭建的电子动力学解析设备",
+    "source_file": "精微智控.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "精微智控——面向智能精密制造的电子动态闭环调控系统",
+    "target_type": "Artifact",
+    "target": "高时空分辨成像平台",
+    "evidence": "项目搭建的跨温区成像平台",
+    "source_file": "精微智控.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "银构芯生项目",
+    "target_type": "Artifact",
+    "target": "宇航FPGA封装芯片",
+    "evidence": "项目与航天五院联合研制宇航级芯片",
+    "source_file": "挑战杯 / 银构芯生.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "磁控溅射沉积",
+    "target_type": "Artifact",
+    "target": "纳米孪晶银基固溶体薄膜",
+    "evidence": "磁控溅射工艺制备纳米孪晶银基固溶体薄膜",
+    "source_file": "挑战杯 / 银构芯生.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "灵枢微创项目",
+    "target_type": "Artifact",
+    "target": "变刚度柔性手术机器人系统",
+    "evidence": "项目研发变刚度柔性手术机器人系统",
+    "source_file": "挑战杯 / 灵枢微创.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "医联农村，e路助农项目",
+    "target_type": "Artifact",
+    "target": "农村互联网医疗政策建议",
+    "evidence": "项目产出政策建议被工信部信息通信发展司采纳，提出强化乡村医疗基建、拓展网络覆盖、健全监管制度等建议",
+    "source_file": "挑战杯/医联农村.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "千钧问鼎项目",
+    "target_type": "Artifact",
+    "target": "超高功率连续光纤激光器",
+    "evidence": "项目产出国内首台套自主化超高功率激光器产品",
+    "source_file": "挑战杯/千钧问鼎.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "千钧问鼎项目",
+    "target_type": "Artifact",
+    "target": "万瓦级生产线",
+    "evidence": "项目建立国内首条万瓦级激光器生产线",
+    "source_file": "挑战杯/千钧问鼎.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "禾光智能激光除草机器人项目",
+    "target_type": "Artifact",
+    "target": "激光除草机器人",
+    "evidence": "项目产出激光除草机器人产品",
+    "source_file": "禾光智能.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "数湖启智数据湖智算项目",
+    "target_type": "Artifact",
+    "target": "多源异构数据湖智算系统",
+    "evidence": "项目产出数据湖智算系统产品",
+    "source_file": "数湖启智.pdf"
+  }
+]

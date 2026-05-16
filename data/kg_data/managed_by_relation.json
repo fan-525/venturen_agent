@@ -1,0 +1,29 @@
+[
+  {
+    "source_type": "Classroom",
+    "source": "m",
+    "target_type": "TeacherProfile",
+    "target": "02（teacher）",
+    "relation_type": "MANAGED_BY",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "source_type": "Classroom",
+    "source": "创业1班",
+    "target_type": "TeacherProfile",
+    "target": "李老师（teacher01）",
+    "relation_type": "MANAGED_BY",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "source_type": "Classroom",
+    "source": "创业2班",
+    "target_type": "TeacherProfile",
+    "target": "李老师（teacher01）",
+    "relation_type": "MANAGED_BY",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  }
+]

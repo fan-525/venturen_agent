@@ -1,0 +1,106 @@
+[
+  {
+    "name": "用户痛点验证",
+    "track": "所有赛道",
+    "source_file": "kg_expansion",
+    "mapping_origin": "system_generated",
+    "goal": "验证用户痛点真实存在且具有商业价值",
+    "acceptance": "完成至少20份有效用户访谈，痛点强度评分≥7分"
+  },
+  {
+    "name": "市场容量分析",
+    "track": "所有赛道",
+    "source_file": "kg_expansion",
+    "mapping_origin": "system_generated",
+    "goal": "明确目标市场规模和可触达性",
+    "acceptance": "输出TAM/SAM/SOM三层分析，数据来源可追溯"
+  },
+  {
+    "name": "竞品差异化分析",
+    "track": "所有赛道",
+    "source_file": "kg_expansion",
+    "mapping_origin": "system_generated",
+    "goal": "明确产品在市场中的差异化定位",
+    "acceptance": "对比至少3个核心竞品，明确差异化优势点"
+  },
+  {
+    "name": "MVP开发与测试",
+    "track": "所有赛道",
+    "source_file": "kg_expansion",
+    "mapping_origin": "system_generated",
+    "goal": "快速验证核心假设",
+    "acceptance": "MVP上线并完成至少50个用户测试反馈"
+  },
+  {
+    "name": "单位经济测算",
+    "track": "所有赛道",
+    "source_file": "kg_expansion",
+    "mapping_origin": "system_generated",
+    "goal": "验证商业模式的可持续性",
+    "acceptance": "输出CAC/LTV/回本周期完整测算，公式可核验"
+  },
+  {
+    "name": "里程碑规划",
+    "track": "所有赛道",
+    "source_file": "kg_expansion",
+    "mapping_origin": "system_generated",
+    "goal": "制定可执行的项目计划",
+    "acceptance": "明确时间节点、交付物、责任人和资源需求"
+  },
+  {
+    "name": "风险评估与预案",
+    "track": "所有赛道",
+    "source_file": "kg_expansion",
+    "mapping_origin": "system_generated",
+    "goal": "识别项目风险并制定应对策略",
+    "acceptance": "列出至少5个关键风险，每个风险有应对预案"
+  },
+  {
+    "name": "用户访谈执行",
+    "track": "所有赛道",
+    "source_file": "kg_expansion",
+    "mapping_origin": "system_generated",
+    "goal": "深度挖掘用户真实需求",
+    "acceptance": "完成访谈记录，提炼关键洞察"
+  },
+  {
+    "name": "问卷设计与投放",
+    "track": "所有赛道",
+    "source_file": "kg_expansion",
+    "mapping_origin": "system_generated",
+    "goal": "量化验证用户需求和市场反馈",
+    "acceptance": "问卷回收率≥30%，样本量≥100"
+  },
+  {
+    "name": "A/B测试执行",
+    "track": "所有赛道",
+    "source_file": "kg_expansion",
+    "mapping_origin": "system_generated",
+    "goal": "通过对照实验验证产品优化效果",
+    "acceptance": "实验结果具有统计显著性(p<0.05)"
+  },
+  {
+    "name": "商业模式画布梳理",
+    "track": "所有赛道",
+    "source_file": "kg_expansion",
+    "mapping_origin": "system_generated",
+    "goal": "系统梳理商业逻辑各要素",
+    "acceptance": "完成九大模块填写，逻辑自洽"
+  },
+  {
+    "name": "转化漏斗优化",
+    "track": "所有赛道",
+    "source_file": "kg_expansion",
+    "mapping_origin": "system_generated",
+    "goal": "提升用户从接触到付费的转化效率",
+    "acceptance": "识别关键流失点，提出优化方案"
+  },
+  {
+    "name": "留存率提升",
+    "track": "所有赛道",
+    "source_file": "kg_expansion",
+    "mapping_origin": "system_generated",
+    "goal": "提高用户粘性和活跃度",
+    "acceptance": "次日留存≥40%，7日留存≥20%"
+  }
+]

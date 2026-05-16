@@ -1,0 +1,3377 @@
+[
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H1",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户 - 价值错位"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H2",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "渠道不可达"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H3",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "定价无证据"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H4",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "TAM 口径混乱"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H5",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "需求证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H6",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞品对比不可比"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H7",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "创新点不可验证"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H8",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "单位经济不成立"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H9",
+    "severity": "中",
+    "hit": true,
+    "reason": "增长路径从 1 个乡村试点直接跳跃到全国千个乡村覆盖，无区域拓展、资源整合、技术迭代等中间阶段，增长逻辑不连贯",
+    "evidence": "项目计划书 “增长路径” 仅提及 “试点 1 个乡村→全国千个乡村”，无任何中间阶段规划",
+    "rule_name": "增长逻辑跳跃"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H10",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "里程碑不可交付"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H11",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "合规缺口"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H12",
+    "severity": "中高",
+    "hit": true,
+    "reason": "技术方案需要高精度地图建模和 AI 语音交互技术，但团队 3 人均为旅游管理专业，无技术研发能力，依赖外部外包且无固定合作，技术与资源严重错配",
+    "evidence": "项目计划书 “团队介绍” 无技术岗人员，明确技术依赖外包，无固定合作协议",
+    "rule_name": "技术 - 资源不匹配"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H13",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "实验设计不合格"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H14",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "路演叙事断裂"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H15",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "评分项证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H16",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "团队分工不清晰"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H17",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "财务测算缺失"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H18",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户画像模糊"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H19",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞争壁垒缺失"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H20",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "收入模型单一"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H21",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "现金流断裂风险"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H22",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "供应链依赖风险"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H23",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户获取渠道单一"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H24",
+    "severity": "中高",
+    "hit": true,
+    "reason": "产品仅完成功能设计，无实际研发成果，迭代决策无任何用户体验数据、技术测试数据支撑，属于无数据驱动的迭代",
+    "evidence": "项目计划书未提及产品原型测试、用户反馈收集等数据支撑环节，仅计划按时间节点迭代",
+    "rule_name": "产品迭代无数据支撑"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "rule_id": "H25",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户服务缺失"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H1",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户 - 价值错位"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H2",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "渠道不可达"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H3",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "定价无证据"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H4",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "TAM 口径混乱"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H5",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "需求证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H6",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞品对比不可比"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H7",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "创新点不可验证"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H8",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "单位经济不成立"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H9",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "增长逻辑跳跃"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H10",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "里程碑不可交付"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H11",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "合规缺口"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H12",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "技术 - 资源不匹配"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H13",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "实验设计不合格"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H14",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "路演叙事断裂"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H15",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "评分项证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H16",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "团队分工不清晰"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H17",
+    "severity": "中高",
+    "hit": true,
+    "reason": "仅对成本做粗略估算，无详细的收入预测、成本结构拆分和利润测算，未制作财务测算表",
+    "evidence": "项目计划书仅写 “技术研发成本约 30 万，服务器成本约 20 万”，无分年度收入预测、成本明细测算",
+    "rule_name": "财务测算缺失"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H18",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户画像模糊"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H19",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞争壁垒缺失"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H20",
+    "severity": "中",
+    "hit": true,
+    "reason": "收入来源仅靠线上会展平台服务费，无增值服务、定制化开发等其他收入来源，且无任何抗风险的收入拓展计划",
+    "evidence": "项目计划书的收入部分仅提及平台服务费，无其他收入类型的规划和落地计划",
+    "rule_name": "收入模型单一"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H21",
+    "severity": "高",
+    "hit": true,
+    "reason": "前期投入 50 万元无任何预付款，3 场会展服务费 6 万回款周期 6 个月，回款节奏与支出节奏严重不匹配，无现金流缓冲资金",
+    "evidence": "项目计划书的现金流测算显示，2023 年 Q1 前现金流持续为负，无任何融资或备用资金计划",
+    "rule_name": "现金流断裂风险"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H22",
+    "severity": "中高",
+    "hit": true,
+    "reason": "核心 3D 虚拟展厅技术完全依赖杭州某科技公司，未对接任何备选供应商，存在严重的单点供应依赖风险",
+    "evidence": "项目计划书明确仅杭州某科技公司为 3D 虚拟展厅技术供应商，无其他供应商的对接计划和技术储备",
+    "rule_name": "供应链依赖风险"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H23",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户获取渠道单一"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H24",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "产品迭代无数据支撑"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "rule_id": "H25",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户服务缺失"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H1",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户 - 价值错位"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H2",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "渠道不可达"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H3",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "定价无证据"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H4",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "TAM 口径混乱"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H5",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "需求证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H6",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞品对比不可比"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H7",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "创新点不可验证"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H8",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "单位经济不成立"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H9",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "增长逻辑跳跃"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H10",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "里程碑不可交付"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H11",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "合规缺口"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H12",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "技术 - 资源不匹配"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H13",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "实验设计不合格"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H14",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "路演叙事断裂"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H15",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "评分项证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H16",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "团队分工不清晰"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H17",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "财务测算缺失"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H18",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户画像模糊"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H19",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞争壁垒缺失"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H20",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "收入模型单一"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H21",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "现金流断裂风险"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H22",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "供应链依赖风险"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H23",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户获取渠道单一"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H24",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "产品迭代无数据支撑"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "rule_id": "H25",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户服务缺失"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H1",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户 - 价值错位"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H2",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "渠道不可达"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H3",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "定价无证据"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H4",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "TAM 口径混乱"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H5",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "需求证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H6",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞品对比不可比"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H7",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "创新点不可验证"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H8",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "单位经济不成立"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H9",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "增长逻辑跳跃"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H10",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "里程碑不可交付"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H11",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "合规缺口"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H12",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "技术 - 资源不匹配"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H13",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "实验设计不合格"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H14",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "路演叙事断裂"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H15",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "评分项证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H16",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "团队分工不清晰"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H17",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "财务测算缺失"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H18",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户画像模糊"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H19",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞争壁垒缺失"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H20",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "收入模型单一"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H21",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "现金流断裂风险"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H22",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "供应链依赖风险"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H23",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户获取渠道单一"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H24",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "产品迭代无数据支撑"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "rule_id": "H25",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户服务缺失"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H1",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户 - 价值错位"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H2",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "渠道不可达"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H3",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "定价无证据"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H4",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "TAM 口径混乱"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H5",
+    "severity": "中高",
+    "hit": true,
+    "reason": "核心假设为博物馆有数字化展陈需求，但未开展任何市场调研、无试点数据，无数据验证链路支撑假设",
+    "evidence": "项目计划书仅主观判断市场需求，未提及调研、问卷、试点等任何验证行为",
+    "rule_name": "需求证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H6",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞品对比不可比"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H7",
+    "severity": "中",
+    "hit": true,
+    "reason": "创新点宣称是 AI 智能交互技术，但仅为口头表述，无任何技术细节、实验方法和量化指标，无法验证创新点有效性",
+    "evidence": "项目计划书仅写 “AI 智能交互提升展陈体验”，未提及具体技术原理、验证方式",
+    "rule_name": "创新点不可验证"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H8",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "单位经济不成立"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H9",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "增长逻辑跳跃"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H10",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "里程碑不可交付"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H11",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "合规缺口"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H12",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "技术 - 资源不匹配"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H13",
+    "severity": "中高",
+    "hit": true,
+    "reason": "无任何验证方法、数据指标和样本设计，未设计对照组、未定义样本规模，无法构成有效实验",
+    "evidence": "项目计划书未提及任何实验、试点的样本设计和指标定义，无验证方法描述",
+    "rule_name": "实验设计不合格"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H14",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "路演叙事断裂"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H15",
+    "severity": "中高",
+    "hit": true,
+    "reason": "声称项目能解决文博展陈痛点、有市场前景，但无调研数据、技术指标、专利软著、合作意向等任何证据包支撑",
+    "evidence": "项目计划书无任何附件、数据、证明材料，仅为纯文字方案描述",
+    "rule_name": "评分项证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H16",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "团队分工不清晰"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H17",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "财务测算缺失"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H18",
+    "severity": "中",
+    "hit": true,
+    "reason": "仅写 “博物馆观众、博物馆工作人员” 作为用户画像，无任何典型使用者的特征细化，属于泛称无落地",
+    "evidence": "项目计划书未对用户画像做任何细化，无职业、需求、行为等特征描述",
+    "rule_name": "用户画像模糊"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H19",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞争壁垒缺失"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H20",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "收入模型单一"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H21",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "现金流断裂风险"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H22",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "供应链依赖风险"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H23",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户获取渠道单一"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H24",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "产品迭代无数据支撑"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "rule_id": "H25",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户服务缺失"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H1",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户 - 价值错位"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H2",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "渠道不可达"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H3",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "定价无证据"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H4",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "TAM 口径混乱"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H5",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "需求证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H6",
+    "severity": "中",
+    "hit": true,
+    "reason": "竞品为头部数字藏品平台，项目仅列名称未做维度对比，无法体现可比性，属于不可比对比",
+    "evidence": "项目计划书仅提及 “竞品有腾讯幻核、阿里鲸探”，无任何技术、价格、服务维度的对比分析",
+    "rule_name": "竞品对比不可比"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H7",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "创新点不可验证"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H8",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "单位经济不成立"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H9",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "增长逻辑跳跃"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H10",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "里程碑不可交付"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H11",
+    "severity": "中",
+    "hit": true,
+    "reason": "数字 IP 版权未与博物馆 / 非遗机构签订授权协议，用户数据采集无隐私保护机制，存在明显合规缺口",
+    "evidence": "项目计划书未提及任何 IP 版权授权流程和用户隐私保护措施，仅计划使用文化 IP 制作衍生品",
+    "rule_name": "合规缺口"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H12",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "技术 - 资源不匹配"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H13",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "实验设计不合格"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H14",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "路演叙事断裂"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H15",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "评分项证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H16",
+    "severity": "中",
+    "hit": true,
+    "reason": "仅列出项目经理、市场负责人等岗位名称，未明确各岗位具体职责，团队分工模糊，无法支撑项目推进",
+    "evidence": "项目计划书 “团队分工” 部分仅列 5 个岗位名称，无任何职责描述",
+    "rule_name": "团队分工不清晰"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H17",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "财务测算缺失"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H18",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户画像模糊"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H19",
+    "severity": "中高",
+    "hit": true,
+    "reason": "竞品为腾讯幻核、阿里鲸探等头部平台，项目仅提出 “文化 IP + 数字衍生品”，无任何技术、资源、模式上的差异化优势，竞争壁垒缺失",
+    "evidence": "项目计划书未分析与头部竞品的差异，创新点为竞品已有的常规模式",
+    "rule_name": "竞争壁垒缺失"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H20",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "收入模型单一"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H21",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "现金流断裂风险"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H22",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "供应链依赖风险"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H23",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户获取渠道单一"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H24",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "产品迭代无数据支撑"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "rule_id": "H25",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户服务缺失"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H1",
+    "severity": "高",
+    "hit": true,
+    "reason": "非遗传承人的核心需求是拓宽非遗传播渠道，项目价值主张为数字藏品制作，与客群核心需求严重不匹配",
+    "evidence": "项目计划书明确客群为非遗传承人，痛点为传播难，但解决方案为数字藏品制作，未针对传播痛点设计",
+    "rule_name": "客户 - 价值错位"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H2",
+    "severity": "高",
+    "hit": true,
+    "reason": "核心客群非遗传承人中老年为主，线下经营，对小红书 / 抖音接触少，主要渠道无法有效触达目标客群",
+    "evidence": "调研数据显示 8 位受访传承人中仅 1 位使用小红书，无传承人使用抖音进行非遗经营",
+    "rule_name": "渠道不可达"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H3",
+    "severity": "中高",
+    "hit": true,
+    "reason": "2 万元 / 件的数字藏品制作费无任何市场调研和行业数据支撑，未调研非遗传承人的实际付费能力和意愿",
+    "evidence": "项目计划书未提及任何关于非遗数字制作的市场定价调研，仅主观设定价格",
+    "rule_name": "定价无证据"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H4",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "TAM 口径混乱"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H5",
+    "severity": "中高",
+    "hit": true,
+    "reason": "核心假设为非遗传承人有数字藏品制作需求，但调研仅 8 份有效问卷，样本量不足，无足够数据支撑假设",
+    "evidence": "8 份有效问卷中仅 2 位传承人表示对数字藏品制作有兴趣，无实际合作意向",
+    "rule_name": "需求证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H6",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞品对比不可比"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H7",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "创新点不可验证"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H8",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "单位经济不成立"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H9",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "增长逻辑跳跃"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H10",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "里程碑不可交付"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H11",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "合规缺口"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H12",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "技术 - 资源不匹配"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H13",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "实验设计不合格"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H14",
+    "severity": "中",
+    "hit": true,
+    "reason": "路演中先陈述非遗传播难的痛点，但后续方案为数字藏品制作，痛点与解决方案、商业化之间逻辑讲不通",
+    "evidence": "项目计划书的痛点部分和解决方案部分无关联，未说明数字藏品制作如何解决非遗传播问题",
+    "rule_name": "路演叙事断裂"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H15",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "评分项证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H16",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "团队分工不清晰"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H17",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "财务测算缺失"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H18",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户画像模糊"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H19",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞争壁垒缺失"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H20",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "收入模型单一"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H21",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "现金流断裂风险"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H22",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "供应链依赖风险"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H23",
+    "severity": "中",
+    "hit": true,
+    "reason": "获客渠道主要依赖小红书 / 抖音线上推广，非遗保护机构线下对接未实际开展，渠道过于单一且无备选增长路径",
+    "evidence": "项目计划书仅明确小红书 / 抖音为核心渠道，无其他线下获客渠道的实际落地计划",
+    "rule_name": "用户获取渠道单一"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H24",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "产品迭代无数据支撑"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "rule_id": "H25",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户服务缺失"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H1",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户-价值错位"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H2",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "渠道不可达"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H3",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "定价无证据"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H4",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "TAM口径混乱"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H5",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "需求证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H6",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞品对比不可比"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H7",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "创新点不可验证"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H8",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "单位经济不成立"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H9",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "增长逻辑跳跃"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H10",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "里程碑不可交付"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H11",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "合规缺口"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H12",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "技术-资源不匹配"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H13",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "实验设计不合格"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H14",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "路演叙事断裂"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H15",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "评分项证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H16",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "团队分工不清晰"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H17",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "财务测算缺失"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H18",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户画像模糊"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H19",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞争壁垒缺失"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H20",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "收入模型单一"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H21",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "现金流断裂风险"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H22",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "供应链依赖风险"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H23",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户获取渠道单一"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H24",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "产品迭代无数据支撑"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "rule_id": "H25",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户服务缺失"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H1",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户-价值错位"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H2",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "渠道不可达"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H3",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "定价无证据"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H4",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "TAM口径混乱"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H5",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "需求证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H6",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞品对比不可比"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H7",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "创新点不可验证"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H8",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "单位经济不成立"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H9",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "增长逻辑跳跃"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H10",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "里程碑不可交付"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H11",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "合规缺口"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H12",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "技术-资源不匹配"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H13",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "实验设计不合格"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H14",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "路演叙事断裂"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H15",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "评分项证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H16",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "团队分工不清晰"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H17",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "财务测算缺失"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H18",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户画像模糊"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H19",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞争壁垒缺失"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H20",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "收入模型单一"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H21",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "现金流断裂风险"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H22",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "供应链依赖风险"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H23",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户获取渠道单一"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H24",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "产品迭代无数据支撑"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "rule_id": "H25",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户服务缺失"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H1",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户 - 价值错位"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H2",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "渠道不可达"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H3",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "定价无证据"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H4",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "TAM 口径混乱"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H5",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "需求证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H6",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞品对比不可比"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H7",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "创新点不可验证"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H8",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "单位经济不成立"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H9",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "增长逻辑跳跃"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H10",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "里程碑不可交付"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H11",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "合规缺口"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H12",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "技术 - 资源不匹配"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H13",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "实验设计不合格"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H14",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "路演叙事断裂"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H15",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "评分项证据不足"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H16",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "团队分工不清晰"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H17",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "财务测算缺失"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H18",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户画像模糊"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H19",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞争壁垒缺失"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H20",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "收入模型单一"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H21",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "现金流断裂风险"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H22",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "供应链依赖风险"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H23",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户获取渠道单一"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H24",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "产品迭代无数据支撑"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "rule_id": "H25",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户服务缺失"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H1",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户-价值错位"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H2",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "渠道不可达"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H3",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "定价无证据"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H4",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "TAM口径混乱"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H5",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "需求证据不足"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H6",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞品对比不可比"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H7",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "创新点不可验证"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H8",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "单位经济不成立"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H9",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "增长逻辑跳跃"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H10",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "里程碑不可交付"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H11",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "合规缺口"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H12",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "技术-资源不匹配"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H13",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "实验设计不合格"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H14",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "路演叙事断裂"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H15",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "评分项证据不足"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H16",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "团队分工不清晰"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H17",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "财务测算缺失"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H18",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户画像模糊"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H19",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞争壁垒缺失"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H20",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "收入模型单一"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H21",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "现金流断裂风险"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H22",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "供应链依赖风险"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H23",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户获取渠道单一"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H24",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "产品迭代无数据支撑"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "rule_id": "H25",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户服务缺失"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H1",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户-价值错位"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H2",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "渠道不可达"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H3",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "定价无证据"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H4",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "TAM口径混乱"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H5",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "需求证据不足"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H6",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞品对比不可比"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H7",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "创新点不可验证"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H8",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "单位经济不成立"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H9",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "增长逻辑跳跃"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H10",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "里程碑不可交付"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H11",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "合规缺口"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H12",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "技术-资源不匹配"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H13",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "实验设计不合格"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H14",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "路演叙事断裂"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H15",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "评分项证据不足"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H16",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "团队分工不清晰"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H17",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "财务测算缺失"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H18",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户画像模糊"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H19",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞争壁垒缺失"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H20",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "收入模型单一"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H21",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "现金流断裂风险"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H22",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "供应链依赖风险"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H23",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户获取渠道单一"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H24",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "产品迭代无数据支撑"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "rule_id": "H25",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户服务缺失"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H1",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户-价值错位"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H2",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "渠道不可达"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H3",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "定价无证据"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H4",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "TAM口径混乱"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H5",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "需求证据不足"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H6",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞品对比不可比"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H7",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "创新点不可验证"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H8",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "单位经济不成立"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H9",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "增长逻辑跳跃"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H10",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "里程碑不可交付"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H11",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "合规缺口"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H12",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "技术-资源不匹配"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H13",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "实验设计不合格"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H14",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "路演叙事断裂"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H15",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "评分项证据不足"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H16",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "团队分工不清晰"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H17",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "财务测算缺失"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H18",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户画像模糊"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H19",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞争壁垒缺失"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H20",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "收入模型单一"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H21",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "现金流断裂风险"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H22",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "供应链依赖风险"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H23",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户获取渠道单一"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H24",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "产品迭代无数据支撑"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "rule_id": "H25",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户服务缺失"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H1",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户-价值错位"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H2",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "渠道不可达"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H3",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "定价无证据"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H4",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "TAM口径混乱"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H5",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "需求证据不足"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H6",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞品对比不可比"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H7",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "创新点不可验证"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H8",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "单位经济不成立"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H9",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "增长逻辑跳跃"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H10",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "里程碑不可交付"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H11",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "合规缺口"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H12",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "技术-资源不匹配"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H13",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "实验设计不合格"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H14",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "路演叙事断裂"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H15",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "评分项证据不足"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H16",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "团队分工不清晰"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H17",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "财务测算缺失"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H18",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户画像模糊"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H19",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞争壁垒缺失"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H20",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "收入模型单一"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H21",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "现金流断裂风险"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H22",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "供应链依赖风险"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H23",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户获取渠道单一"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H24",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "产品迭代无数据支撑"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "rule_id": "H25",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户服务缺失"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H1",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户-价值错位"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H2",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "渠道不可达"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H3",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "定价无证据"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H4",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "TAM口径混乱"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H5",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "需求证据不足"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H6",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞品对比不可比"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H7",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "创新点不可验证"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H8",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "单位经济不成立"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H9",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "增长逻辑跳跃"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H10",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "里程碑不可交付"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H11",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "合规缺口"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H12",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "技术-资源不匹配"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H13",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "实验设计不合格"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H14",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "路演叙事断裂"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H15",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "评分项证据不足"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H16",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "团队分工不清晰"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H17",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "财务测算缺失"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H18",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户画像模糊"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H19",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "竞争壁垒缺失"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H20",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "收入模型单一"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H21",
+    "severity": "高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "现金流断裂风险"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H22",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "供应链依赖风险"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H23",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "用户获取渠道单一"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H24",
+    "severity": "中高",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "产品迭代无数据支撑"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "rule_id": "H25",
+    "severity": "中",
+    "hit": false,
+    "reason": "-",
+    "evidence": "-",
+    "rule_name": "客户服务缺失"
+  }
+]

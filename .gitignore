@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Runtime data
+data/evidence/**
+data/backup/**
+data/report/**
+!data/report/.gitkeep
+data/corpus/award_materials_text/**
+data/corpus/award_materials_index.json
+data/corpus/award_materials/**
+!data/corpus/award_materials/.gitkeep
+!data/corpus/award_materials/BP/.gitkeep
+!data/corpus/award_materials/PPT/.gitkeep
+
+# Local logs
+data/log/system_log.log
+
+# Streamlit cache
+.streamlit/
+
+# Generated docs
+docs/TEST_REPORT.md

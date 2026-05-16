@@ -1,0 +1,306 @@
+[
+  {
+    "source_type": "Project",
+    "source": "雁字成行数字表演全流程平台",
+    "target_type": "Method",
+    "target": "表演行为建模与仿真推演技术",
+    "evidence": "项目依托该技术实现演员表演行为的仿真推演，应用于 70 周年国庆项目",
+    "source_file": "挑战杯 / 雁字成行.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "雁字成行数字表演全流程平台",
+    "target_type": "Method",
+    "target": "转播机位仿真技术",
+    "evidence": "项目依托该技术实现演出转播机位的模拟，为 CCTV 摄像师提供培训",
+    "source_file": "挑战杯 / 雁字成行.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "雁字成行数字表演全流程平台",
+    "target_type": "Method",
+    "target": "数据驱动的三维全要素预演仿真技术",
+    "evidence": "项目依托该技术实现演出全要素的三维预演，达到秒级 + 厘米级精度",
+    "source_file": "挑战杯 / 雁字成行.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "京工智演数字表演产业化项目",
+    "target_type": "Method",
+    "target": "表演行为建模与仿真推演技术",
+    "evidence": "项目依托该技术解决创意难落地痛点，实现表演动作与路线的仿真推演",
+    "source_file": "挑战杯 / 京工智演.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "京工智演数字表演产业化项目",
+    "target_type": "Method",
+    "target": "虚拟转播与导播画面推荐技术",
+    "evidence": "项目依托该技术解决转播跟拍效率低痛点，实现虚拟转播预演与画面推荐",
+    "source_file": "挑战杯 / 京工智演.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "京工智演数字表演产业化项目",
+    "target_type": "Method",
+    "target": "数据驱动的三维全要素预演仿真技术",
+    "evidence": "项目依托该技术实现表演全要素三维还原，是全流程解决方案的核心技术",
+    "source_file": "挑战杯 / 京工智演.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "云游灵境云交互空间项目",
+    "target_type": "Method",
+    "target": "数字空间快速搭建技术",
+    "evidence": "项目依托该技术实现秒级建模 / 分钟级地形生成，解决数字空间制作难、周期长痛点",
+    "source_file": "挑战杯 / 云游灵境.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "云游灵境云交互空间项目",
+    "target_type": "Method",
+    "target": "多智能体交互技术",
+    "evidence": "项目依托该技术实现宏 / 微 / 介观人群建模，解决数字空间交互难、社会性低痛点",
+    "source_file": "挑战杯 / 云游灵境.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "云游灵境云交互空间项目",
+    "target_type": "Method",
+    "target": "云实时在线渲染推流技术",
+    "evidence": "项目依托该技术实现云原生架构部署，解决数字空间门槛高、运维成本高痛点",
+    "source_file": "挑战杯 / 云游灵境.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "云游灵境云交互空间项目",
+    "target_type": "Concept",
+    "target": "数字资产底座",
+    "evidence": "项目以该底座为核心支撑，积累 50TB + 数字资产，为云交互空间提供内容基础",
+    "source_file": "挑战杯 / 云游灵境.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "数艺星空数字文博展陈解决方案",
+    "target_type": "Concept",
+    "target": "AI 智能交互",
+    "evidence": "项目宣称使用 AI 智能交互技术，无实际技术应用证据",
+    "source_file": "挑战杯 / 数艺星空.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "智享文博非遗数字交互平台",
+    "target_type": "Method",
+    "target": "非遗数字藏品 3D 制作技术",
+    "evidence": "项目使用该技术为非遗传承人制作数字藏品，有 2 位传承人的测试数据",
+    "source_file": "挑战杯 / 智享文博.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "云展视界 - 线上会展数字交互平台项目",
+    "target_type": "Method",
+    "target": "高清直播 + 3D 虚拟展厅融合技术",
+    "evidence": "项目依托该技术打造沉浸式线上会展，已落地 3 场实际案例",
+    "source_file": "挑战杯 / 云展视界.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "云展视界 - 线上会展数字交互平台项目",
+    "target_type": "Method",
+    "target": "线上会展全流程执行方法",
+    "evidence": "项目通过该方法为会展公司提供一站式服务，5 家合作公司均认可",
+    "source_file": "挑战杯 / 云展视界.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "文创数衍 - 文化 IP 数字衍生品平台",
+    "target_type": "Method",
+    "target": "3D 建模外包服务",
+    "evidence": "项目计划通过外包 3D 建模制作数字藏品，无实际合作证据",
+    "source_file": "挑战杯 / 文创数衍.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "乡旅智导 - 乡村文旅数字导览平台",
+    "target_type": "Concept",
+    "target": "高精度地图建模",
+    "evidence": "项目计划使用高精度地图建模技术，无实际技术应用证据",
+    "source_file": "挑战杯 / 乡旅智导.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "精微智控——面向智能精密制造的电子动态闭环调控系统",
+    "target_type": "Method",
+    "target": "电子动力学解析方法",
+    "evidence": "项目采用该方法确定金属电子弹道深度，解决传统测试误差问题",
+    "source_file": "精微智控.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "精微智控——面向智能精密制造的电子动态闭环调控系统",
+    "target_type": "Method",
+    "target": "高时空分辨观测技术",
+    "evidence": "项目搭建150fs/20nm观测系统实现电子动态追踪",
+    "source_file": "精微智控.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "精微智控——面向智能精密制造的电子动态闭环调控系统",
+    "target_type": "Method",
+    "target": "闭环优化控制方法",
+    "evidence": "项目实现超快动力学观测-建模-工艺优化的完整闭环",
+    "source_file": "精微智控.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "精微智控——面向智能精密制造的电子动态闭环调控系统",
+    "target_type": "Concept",
+    "target": "飞秒激光制造",
+    "evidence": "项目核心技术聚焦飞秒激光微纳制造领域",
+    "source_file": "精微智控.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "银构芯生项目",
+    "target_type": "Method",
+    "target": "分子动力学模拟",
+    "evidence": "项目采用分子动力学方法揭示纳米孪晶银的键合机理",
+    "source_file": "挑战杯 / 银构芯生.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "银构芯生项目",
+    "target_type": "Method",
+    "target": "有限元多物理场仿真",
+    "evidence": "项目采用有限元方法分析微凸点阵列的热力耦合响应",
+    "source_file": "挑战杯 / 银构芯生.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "银构芯生项目",
+    "target_type": "Method",
+    "target": "相场模拟",
+    "evidence": "项目建立相场模型研究电化学迁移和枝晶生长",
+    "source_file": "挑战杯 / 银构芯生.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "银构芯生项目",
+    "target_type": "Concept",
+    "target": "纳米孪晶银",
+    "evidence": "项目采用纳米孪晶银作为核心互连材料",
+    "source_file": "挑战杯 / 银构芯生.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "银构芯生项目",
+    "target_type": "Concept",
+    "target": "银基固溶体",
+    "evidence": "项目开发银铟固溶体提升材料性能",
+    "source_file": "挑战杯 / 银构芯生.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "灵枢微创项目",
+    "target_type": "Method",
+    "target": "柔性并联机构设计",
+    "evidence": "项目采用柔性并联机构实现手术执行器设计",
+    "source_file": "挑战杯 / 灵枢微创.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "灵枢微创项目",
+    "target_type": "Concept",
+    "target": "变刚度控制",
+    "evidence": "项目采用变刚度控制技术实现手术执行器刚度调节",
+    "source_file": "挑战杯 / 灵枢微创.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "灵枢微创项目",
+    "target_type": "Method",
+    "target": "VR虚拟现实控制",
+    "evidence": "项目采用VR虚拟现实技术实现主从控制",
+    "source_file": "挑战杯 / 灵枢微创.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "医联农村，e路助农项目",
+    "target_type": "Method",
+    "target": "安德森模型",
+    "evidence": "项目创新性引入安德森模型，构建倾向-供给-需求三维分析框架应用于农村互联网医疗研究",
+    "source_file": "挑战杯/医联农村.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "医联农村，e路助农项目",
+    "target_type": "Method",
+    "target": "逻辑回归分析",
+    "evidence": "项目运用逻辑回归验证假设1（年龄）、1.2（受教育程度）、3.1（信任度）等各因素的影响",
+    "source_file": "挑战杯/医联农村.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "医联农村，e路助农项目",
+    "target_type": "Method",
+    "target": "大语言模型文本分析",
+    "evidence": "项目运用大语言模型对访谈文本进行结构化处理，识别技术障碍、信任缺失、资源不均等核心问题",
+    "source_file": "挑战杯/医联农村.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "千钧问鼎项目",
+    "target_type": "Concept",
+    "target": "超高功率激光器",
+    "evidence": "项目研发超高功率连续光纤激光器产品",
+    "source_file": "挑战杯/千钧问鼎.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "千钧问鼎项目",
+    "target_type": "Method",
+    "target": "双向泵浦技术",
+    "evidence": "项目首创双向泵浦技术实现功率突破",
+    "source_file": "挑战杯/千钧问鼎.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "千钧问鼎项目",
+    "target_type": "Method",
+    "target": "全链条自主化",
+    "evidence": "项目实现从材料、核心器件到系统集成的完全自主可控",
+    "source_file": "挑战杯/千钧问鼎.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "禾光智能激光除草机器人项目",
+    "target_type": "Method",
+    "target": "精准制导激光除草技术",
+    "evidence": "项目运用精准制导激光除草技术实现杂草去除",
+    "source_file": "禾光智能.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "禾光智能激光除草机器人项目",
+    "target_type": "Method",
+    "target": "机器视觉识别",
+    "evidence": "项目运用机器视觉技术识别杂草",
+    "source_file": "禾光智能.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "数湖启智数据湖智算项目",
+    "target_type": "Method",
+    "target": "数据湖仓一体化架构",
+    "evidence": "项目运用湖仓一体架构实现统一数据管理",
+    "source_file": "数湖启智.pdf"
+  },
+  {
+    "source_type": "Project",
+    "source": "数湖启智数据湖智算项目",
+    "target_type": "Method",
+    "target": "智能数据治理引擎",
+    "evidence": "项目运用智能引擎进行数据治理",
+    "source_file": "数湖启智.pdf"
+  }
+]

@@ -1,0 +1,194 @@
+[
+  {
+    "source_type": "Method",
+    "source": "数据驱动的三维全要素预演仿真技术",
+    "target_type": "Metric",
+    "target": "秒级精度",
+    "evidence": "该技术的核心量化指标为秒级精度，保障演出预演的及时性",
+    "source_file": "挑战杯 / 雁字成行.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "数据驱动的三维全要素预演仿真技术",
+    "target_type": "Metric",
+    "target": "厘米级精度",
+    "evidence": "该技术的核心量化指标为厘米级精度，保障演出预演的精准度",
+    "source_file": "挑战杯 / 雁字成行.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "数据驱动的三维全要素预演仿真技术",
+    "target_type": "Metric",
+    "target": "秒级精度",
+    "evidence": "该技术以秒级精度为核心指标，保障表演预演的实时性",
+    "source_file": "挑战杯 / 京工智演.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "数据驱动的三维全要素预演仿真技术",
+    "target_type": "Metric",
+    "target": "厘米级精度",
+    "evidence": "该技术以厘米级精度为核心指标，保障表演预演的精准性",
+    "source_file": "挑战杯 / 京工智演.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "数字空间快速搭建技术",
+    "target_type": "Metric",
+    "target": "秒级模型搭建",
+    "evidence": "该技术以秒级模型搭建为核心量化指标，保障数字空间开发效率",
+    "source_file": "挑战杯 / 云游灵境.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "数字空间快速搭建技术",
+    "target_type": "Metric",
+    "target": "分钟级地形生成",
+    "evidence": "该技术以分钟级地形生成为核心量化指标，保障数字空间开发效率",
+    "source_file": "挑战杯 / 云游灵境.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "多智能体交互技术",
+    "target_type": "Metric",
+    "target": "万人同服交互",
+    "evidence": "该技术以万人同服交互为核心量化指标，保障数字空间的交互性与社会性",
+    "source_file": "挑战杯 / 云游灵境.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "非遗数字藏品 3D 制作技术",
+    "target_type": "Metric",
+    "target": "3D 建模精度 95%",
+    "evidence": "该技术的核心指标为 3D 建模精度 95%，有实际测试验证",
+    "source_file": "挑战杯 / 智享文博.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "高清直播 + 3D 虚拟展厅融合技术",
+    "target_type": "Metric",
+    "target": "3D 虚拟展厅还原度 98%",
+    "evidence": "该技术的核心量化指标为 98% 还原度，有实际测试数据支撑",
+    "source_file": "挑战杯 / 云展视界.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "高清直播 + 3D 虚拟展厅融合技术",
+    "target_type": "Metric",
+    "target": "高清直播画质 4K",
+    "evidence": "该技术的直播环节以 4K 画质为核心指标，已在会展中应用",
+    "source_file": "挑战杯 / 云展视界.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "线上会展全流程执行方法",
+    "target_type": "Metric",
+    "target": "线上参展转化率 15%",
+    "evidence": "该方法的市场效果通过参展转化率衡量，有落地数据支撑",
+    "source_file": "挑战杯 / 云展视界.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "高时空分辨观测技术",
+    "target_type": "Metric",
+    "target": "150飞秒时间分辨率",
+    "evidence": "时间分辨能力达到150飞秒",
+    "source_file": "精微智控.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "高时空分辨观测技术",
+    "target_type": "Metric",
+    "target": "20纳米空间分辨率",
+    "evidence": "空间测量精度达到20纳米",
+    "source_file": "精微智控.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "闭环优化控制方法",
+    "target_type": "Metric",
+    "target": "26倍精度提升",
+    "evidence": "闭环优化实现26倍制造精度提升",
+    "source_file": "精微智控.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "闭环优化控制方法",
+    "target_type": "Metric",
+    "target": "260:1深径比",
+    "evidence": "深径比达到260:1",
+    "source_file": "精微智控.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "闭环优化控制方法",
+    "target_type": "Metric",
+    "target": "56倍效率提升",
+    "evidence": "工艺优化效率提升56倍",
+    "source_file": "精微智控.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "分子动力学模拟",
+    "target_type": "Metric",
+    "target": "对准精度≤0.5μm",
+    "evidence": "分子动力学模拟指导实现0.5μm对准精度",
+    "source_file": "挑战杯 / 银构芯生.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "低温固态键合",
+    "target_type": "Metric",
+    "target": "键合强度>100MPa",
+    "evidence": "低温固态键合工艺实现>100MPa键合强度",
+    "source_file": "挑战杯 / 银构芯生.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "柔性并联机构设计",
+    "target_type": "Metric",
+    "target": "末端自由度7",
+    "evidence": "柔性并联机构实现7自由度运动",
+    "source_file": "挑战杯 / 灵枢微创.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "柔性并联机构设计",
+    "target_type": "Metric",
+    "target": "末端直径2mm",
+    "evidence": "柔性并联机构实现2mm超小直径",
+    "source_file": "挑战杯 / 灵枢微创.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "逻辑回归分析",
+    "target_type": "Method",
+    "target": "13932份有效问卷",
+    "evidence": "13932份问卷数据通过逻辑回归分析得出优势比等统计指标，验证各因素影响作用",
+    "source_file": "挑战杯/医联农村.pdf"
+  },
+  {
+    "source_type": "Concept",
+    "source": "双向泵浦技术",
+    "target_type": "Metric",
+    "target": "万瓦级功率输出",
+    "evidence": "双向泵浦技术是实现万瓦级功率输出的关键",
+    "source_file": "挑战杯/千钧问鼎.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "精准制导激光除草技术",
+    "target_type": "Metric",
+    "target": "95%识别准确率",
+    "evidence": "精准制导技术实现高识别准确率",
+    "source_file": "禾光智能.pdf"
+  },
+  {
+    "source_type": "Method",
+    "source": "智能数据治理引擎",
+    "target_type": "Metric",
+    "target": "10倍治理效率提升",
+    "evidence": "智能引擎实现10倍效率提升",
+    "source_file": "数湖启智.pdf"
+  }
+]

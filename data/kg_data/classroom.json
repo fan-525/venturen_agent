@@ -1,0 +1,74 @@
+[
+  {
+    "name": "jfs",
+    "class_name": "jfs",
+    "student_count": 4,
+    "track": "所有赛道",
+    "summary": "班级 jfs，共 4 名学生。",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "m",
+    "class_name": "m",
+    "student_count": 2,
+    "track": "所有赛道",
+    "summary": "班级 m，共 2 名学生。",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "123",
+    "class_name": "123",
+    "student_count": 1,
+    "track": "所有赛道",
+    "summary": "班级 123，共 1 名学生。",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "test0001",
+    "class_name": "test0001",
+    "student_count": 1,
+    "track": "所有赛道",
+    "summary": "班级 test0001，共 1 名学生。",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "创业1班",
+    "class_name": "创业1班",
+    "student_count": 1,
+    "track": "所有赛道",
+    "summary": "班级 创业1班，共 1 名学生。",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "1",
+    "class_name": "1",
+    "student_count": 1,
+    "track": "所有赛道",
+    "summary": "班级 1，共 1 名学生。",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "w",
+    "class_name": "w",
+    "student_count": 1,
+    "track": "所有赛道",
+    "summary": "班级 w，共 1 名学生。",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  },
+  {
+    "name": "创业2班",
+    "class_name": "创业2班",
+    "student_count": 0,
+    "track": "所有赛道",
+    "summary": "班级 创业2班",
+    "mapping_origin": "user_directory",
+    "source_file": "./data/users.json"
+  }
+]

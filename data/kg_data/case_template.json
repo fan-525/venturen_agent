@@ -1,0 +1,42 @@
+[
+  {
+    "name": "AwardCase::示例项目名称",
+    "project_name": "示例项目名称",
+    "track": "互联网+",
+    "case_type": "获奖案例",
+    "award_level": "省级金奖",
+    "industry": "智慧农业",
+    "summary": "一句话概括项目做什么、解决什么问题、取得了什么结果。",
+    "target_user": "谁是核心用户，谁是付费方，谁是使用方。",
+    "pain_point": "用户目前最痛的环节、频次和损失。",
+    "solution": "你的核心方案、关键技术或服务流程。",
+    "business_model": "收费对象、收费方式、交付方式和复购机制。",
+    "go_to_market": "获客渠道、试点路径、合作资源和阶段计划。",
+    "key_metrics": [
+      "样本量：例如访谈 32 人、问卷 286 份",
+      "验证结果：例如转化率 12.4%、复购率 28%"
+    ],
+    "success_factors": [
+      "价值主张清晰",
+      "证据链完整",
+      "团队资源匹配"
+    ],
+    "failure_risks": [
+      "渠道与用户错位",
+      "单位经济尚未闭环",
+      "合规授权不足"
+    ],
+    "evidence": [
+      {
+        "type": "用户调研证据",
+        "summary": "问卷、访谈、行为数据或试点反馈"
+      },
+      {
+        "type": "市场分析证据",
+        "summary": "TAM/SAM/SOM 口径、行业数据来源、竞品矩阵"
+      }
+    ],
+    "source_file": "示例来源文件.pdf",
+    "mapping_origin": "manual_excel"
+  }
+]

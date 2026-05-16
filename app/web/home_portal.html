@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>创新创业智能体平台</title>
+  <style>
+    :root {
+      --bg-color: #f4f7fb;
+      --primary: #324a5f;
+      --primary-soft: #edf2f7;
+      --text: #18212f;
+      --muted: #66768a;
+      --white: #ffffff;
+      --line: #d6dee8;
+      --shadow: 0 14px 32px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+    }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(920px 320px at 0% 0%, rgba(215, 225, 236, 0.76) 0%, rgba(215, 225, 236, 0) 68%),
+        radial-gradient(760px 280px at 100% 0%, rgba(229, 235, 242, 0.84) 0%, rgba(229, 235, 242, 0) 64%),
+        linear-gradient(180deg, #f6f8fb 0%, #eef2f6 100%);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      overflow: hidden;
+    }
+    .page {
+      width: min(1100px, 100%);
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+    .header h1 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 4vw, 40px);
+      color: var(--primary);
+      letter-spacing: .02em;
+    }
+    .divider {
+      width: min(620px, 90vw);
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #8fa3b8, transparent);
+      margin: 0 auto;
+      box-shadow: 0 0 10px rgba(79, 98, 120, 0.18);
+    }
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .portal-card {
+      background: var(--white);
+      padding: 28px 24px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .portal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.08);
+    }
+    .icon-box {
+      width: 80px;
+      height: 80px;
+      background: var(--primary-soft);
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+    .portal-card h3 {
+      margin: 0;
+      font-size: 22px;
+      color: #31465b;
+    }
+    .portal-card p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      min-height: 50px;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #324a5f 0%, #425a70 100%);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+    @media (max-width: 900px) {
+      .portal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <h1>创新创业智能体平台</h1>
+      <div class="divider"></div>
+    </div>
+    <div class="portal-grid">
+      <div class="portal-card">
+        <div class="icon-box">📚</div>
+        <h3>学生入口</h3>
+        <p>用于团队创建、项目提交、历史版本查看与智能辅导。</p>
+        <button class="btn" onclick="gotoPortal('student')">进入学生端</button>
+      </div>
+      <div class="portal-card">
+        <div class="icon-box">👨‍🏫</div>
+        <h3>教师入口</h3>
+        <p>用于班级项目查看、评分复核、证据审核与学情分析。</p>
+        <button class="btn" onclick="gotoPortal('teacher')">进入教师端</button>
+      </div>
+      <div class="portal-card">
+        <div class="icon-box">⚙️</div>
+        <h3>管理员入口</h3>
+        <p>用于用户管理、角色配置、系统治理和全局运行监控。</p>
+        <button class="btn" onclick="gotoPortal('admin')">进入管理员端</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function gotoPortal(role) {
+      if (role === 'student') {
+        window.location.href = '/student-workbench';
+        return;
+      }
+      if (role === 'teacher') {
+        window.location.href = '/teacher-workbench';
+        return;
+      }
+      if (role === 'admin') {
+        window.location.href = '/admin/login';
+      }
+    }
+  </script>
+</body>
+</html>

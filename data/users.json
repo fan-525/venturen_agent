@@ -1,0 +1,192 @@
+{
+  "admin01": {
+    "user_id": "admin01",
+    "user_name": "系统管理员",
+    "role": "admin",
+    "source": "seed",
+    "managed_classes": [],
+    "created_at": "2026-03-20T02:52:18.310069+08:00",
+    "updated_at": "2026-03-20T02:52:18.310069+08:00"
+  },
+  "teacher01": {
+    "user_id": "teacher01",
+    "user_name": "李老师",
+    "role": "teacher",
+    "source": "bulk_import",
+    "student_id": "",
+    "class_name": "",
+    "managed_classes": [
+      "创业1班",
+      "创业2班"
+    ],
+    "created_at": "2026-03-20T02:52:18.310069+08:00",
+    "updated_at": "2026-04-24T23:13:22.438338+08:00"
+  },
+  "123": {
+    "user_id": "123",
+    "user_name": "dy",
+    "role": "student",
+    "source": "submission",
+    "student_id": "123",
+    "class_name": "jfs",
+    "managed_classes": [],
+    "created_at": "2026-03-20T02:53:29.729161+08:00",
+    "updated_at": "2026-04-25T03:51:55.026626+08:00"
+  },
+  "111100": {
+    "user_id": "111100",
+    "user_name": "wyf",
+    "role": "student",
+    "source": "submission",
+    "student_id": "111100",
+    "class_name": "m",
+    "managed_classes": [],
+    "created_at": "2026-03-20T02:53:29.729161+08:00",
+    "updated_at": "2026-03-20T18:15:14.782116+08:00"
+  },
+  "11011011": {
+    "user_id": "11011011",
+    "user_name": "wyf",
+    "role": "student",
+    "source": "submission",
+    "student_id": "11011011",
+    "class_name": "m",
+    "managed_classes": [],
+    "created_at": "2026-03-20T02:53:29.729161+08:00",
+    "updated_at": "2026-03-20T18:15:14.782116+08:00"
+  },
+  "110011001": {
+    "user_id": "110011001",
+    "user_name": "wyf",
+    "role": "student",
+    "source": "submission",
+    "student_id": "110011001",
+    "class_name": "jfs",
+    "managed_classes": [],
+    "created_at": "2026-03-23T13:44:31.465964+08:00",
+    "updated_at": "2026-04-25T03:51:55.026626+08:00"
+  },
+  "teacher": {
+    "user_id": "teacher",
+    "user_name": "02",
+    "role": "teacher",
+    "source": "manual",
+    "student_id": "",
+    "class_name": "",
+    "managed_classes": [
+      "m"
+    ],
+    "created_at": "2026-03-24T14:05:14.926823+08:00",
+    "updated_at": "2026-03-24T16:42:11.568333+08:00"
+  },
+  "111111": {
+    "user_id": "111111",
+    "user_name": "test0001",
+    "role": "student",
+    "source": "self_register",
+    "student_id": "111111",
+    "class_name": "jfs",
+    "managed_classes": [],
+    "created_at": "2026-03-25T21:37:53.310787+08:00",
+    "updated_at": "2026-04-25T03:51:55.026626+08:00"
+  },
+  "123123": {
+    "user_id": "123123",
+    "user_name": "123",
+    "role": "student",
+    "source": "self_register",
+    "student_id": "123123",
+    "class_name": "123",
+    "managed_classes": [],
+    "created_at": "2026-03-25T21:45:34.574399+08:00",
+    "updated_at": "2026-03-25T21:45:34.574440+08:00"
+  },
+  "3242": {
+    "user_id": "3242",
+    "user_name": "Lalala",
+    "role": "student",
+    "source": "self_register",
+    "student_id": "3242",
+    "class_name": "jfs",
+    "managed_classes": [],
+    "created_at": "2026-03-25T22:52:13.723122+08:00",
+    "updated_at": "2026-03-25T22:52:13.723171+08:00"
+  },
+  "test0001": {
+    "user_id": "test0001",
+    "user_name": "test0001",
+    "role": "student",
+    "source": "self_register",
+    "student_id": "test0001",
+    "class_name": "test0001",
+    "managed_classes": [],
+    "created_at": "2026-03-25T23:47:37.884396+08:00",
+    "updated_at": "2026-03-25T23:47:37.884434+08:00"
+  },
+  "se06fc71d": {
+    "user_id": "se06fc71d",
+    "user_name": "????",
+    "role": "student",
+    "source": "auto_register",
+    "student_id": "se06fc71d",
+    "class_name": "",
+    "managed_classes": [],
+    "created_at": "2026-04-07T18:59:10.169254+08:00",
+    "updated_at": "2026-04-07T18:59:10.169254+08:00"
+  },
+  "sdebug1": {
+    "user_id": "sdebug1",
+    "user_name": "????",
+    "role": "student",
+    "source": "auto_register",
+    "student_id": "sdebug1",
+    "class_name": "",
+    "managed_classes": [],
+    "created_at": "2026-04-07T18:59:33.949853+08:00",
+    "updated_at": "2026-04-07T18:59:33.949853+08:00"
+  },
+  "s58c4d78e": {
+    "user_id": "s58c4d78e",
+    "user_name": "????",
+    "role": "student",
+    "source": "auto_register",
+    "student_id": "s58c4d78e",
+    "class_name": "",
+    "managed_classes": [],
+    "created_at": "2026-04-07T19:00:05.613292+08:00",
+    "updated_at": "2026-04-07T19:00:05.613292+08:00"
+  },
+  "s7c092a71": {
+    "user_id": "s7c092a71",
+    "user_name": "student_test",
+    "role": "student",
+    "source": "auto_register",
+    "student_id": "s7c092a71",
+    "class_name": "",
+    "managed_classes": [],
+    "created_at": "2026-04-07T19:02:16.878309+08:00",
+    "updated_at": "2026-04-07T19:02:16.878309+08:00"
+  },
+  "20260001": {
+    "user_id": "20260001",
+    "user_name": "张三",
+    "role": "student",
+    "source": "bulk_import",
+    "student_id": "20260001",
+    "class_name": "创业1班",
+    "managed_classes": [],
+    "created_at": "2026-04-24T23:13:22.220447+08:00",
+    "updated_at": "2026-04-24T23:13:22.220447+08:00"
+  },
+  "admin02": {
+    "user_id": "admin02",
+    "user_name": "王管理员",
+    "role": "admin",
+    "source": "bulk_import",
+    "student_id": "",
+    "class_name": "",
+    "managed_classes": [],
+    "created_at": "2026-04-24T23:13:22.501400+08:00",
+    "updated_at": "2026-04-24T23:13:22.501400+08:00"
+  }
+}

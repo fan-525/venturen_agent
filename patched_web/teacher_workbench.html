@@ -1,0 +1,3356 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>老师端智能工作台</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --panel: #ffffff;
+      --line: #d7dee7;
+      --text: #162033;
+      --muted: #617084;
+      --primary: #30465b;
+      --primary-soft: #edf2f7;
+      --danger: #c2413b;
+      --ok: #2f7a55;
+      --blue-1: #46627f;
+      --blue-2: #6f87a2;
+      --blue-3: #b8c6d4;
+      --red-1: #d66a5f;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 380px at 0% 0%, rgba(216, 224, 234, 0.76) 0%, rgba(216,224,234,0) 70%),
+        radial-gradient(900px 300px at 100% 0%, rgba(230, 235, 241, 0.9) 0%, rgba(230,235,241,0) 65%),
+        #f5f7fa;
+    }
+    body.has-identity .app {
+      height: calc(100vh - 92px);
+      min-height: 0;
+    }
+    .app {
+      height: 100%;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: minmax(0, calc((100% - 30px) / 2)) 2px minmax(0, calc((100% - 30px) / 2));
+      gap: 14px;
+    }
+    .identity-dock {
+      position: sticky;
+      top: 10px;
+      z-index: 12;
+      margin: 12px 12px 0;
+      border: 1px solid rgba(215, 222, 231, 0.88);
+      border-radius: 14px;
+      background: rgba(248, 250, 252, 0.88);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+      padding: 9px 14px;
+      display: grid;
+      grid-template-columns: minmax(240px, 1.2fr) minmax(0, 2fr);
+      gap: 12px;
+      align-items: center;
+    }
+    .identity-dock.hidden {
+      display: none !important;
+    }
+    .identity-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .identity-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .identity-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(237, 242, 247, 0.8);
+      border: 1px solid #dde4ec;
+      color: #43566a;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    .divider {
+      background: linear-gradient(180deg, rgba(216,226,238,.3) 0%, rgba(216,226,238,1) 20%, rgba(216,226,238,1) 80%, rgba(216,226,238,.3) 100%);
+      border-radius: 2px;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+      box-shadow: 0 10px 32px rgba(15, 23, 42, 0.04);
+      min-height: 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel-head {
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid #edf2f7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .title { font-size: 16px; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .agent-switch {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px;
+      background: #fff;
+      gap: 2px;
+    }
+    .agent-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: transparent;
+      cursor: pointer;
+      font-size: 13px;
+      color: #3a4758;
+    }
+    .agent-btn.active {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    .left-body {
+      flex: 1 1 auto;
+      padding: 12px;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .agent-tips {
+      border: 1px solid #e6edf5;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+      padding: 8px 9px;
+      font-size: 11px;
+      color: #334155;
+      line-height: 1.5;
+      display: grid;
+      gap: 6px;
+    }
+    .agent-tips .agent-tips-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .agent-tips .agent-intro-title { display: block; color: #0f172a; font-weight: 700; font-size: 12px; }
+    .agent-tips .agent-intro-badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 3px 8px; font-size: 10px; color: #4f6480; background: #f3f7fb; border: 1px solid #dce6f1; }
+    .agent-tips .agent-intro-desc { color: #526274; font-size: 10px; line-height: 1.4; }
+    .agent-tips .agent-intro-examples { display: flex; flex-wrap: wrap; gap: 6px; }
+    .agent-tips .agent-intro-example { color: #1e3a5f; border: 1px solid #dbe5f0; background: #fff; border-radius: 999px; padding: 4px 8px; font-size: 10px; line-height: 1.25; }
+    .chat-box {
+      border: 1px solid #e6edf5;
+      border-radius: 12px;
+      background: #fbfdff;
+      padding: 10px;
+      overflow: auto;
+      min-height: 0;
+    }
+    .msg { margin: 8px 0; display: flex; }
+    .msg.user { justify-content: flex-end; }
+    .bubble {
+      max-width: 88%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      border: 1px solid #e7edf5;
+    }
+    .msg.user .bubble { background: #111827; color: #fff; border-color: #111827; }
+    .msg.assistant .bubble { background: #fff; color: #0f172a; }
+    .action-row { display: grid; grid-template-columns: auto auto 1fr; gap: 8px; align-items: center; }
+    .chat-action-row { grid-template-columns: auto 1fr auto; }
+    button, .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      cursor: pointer;
+      color: #1f2a3a;
+    }
+    button:hover, .btn:hover { background: #f7fafd; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { filter: brightness(1.05); }
+    textarea, input, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea:focus, input:focus, select:focus { border-color: #9ab4d6; box-shadow: 0 0 0 3px rgba(50, 113, 194, 0.12); }
+    textarea { resize: vertical; min-height: 70px; }
+    .status { font-size: 12px; color: var(--muted); min-height: 18px; }
+    .status.error { color: var(--danger); }
+    .status.ok { color: var(--ok); }
+    .input-wrap { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .right-head-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+    .timeline { padding: 8px 16px 0; display: flex; gap: 6px; overflow-x: auto; white-space: nowrap; }
+    .chip { border: 1px solid #d8e2ee; background: #f8fbff; color: #334155; border-radius: 999px; padding: 4px 10px; font-size: 12px; }
+    .chip.active { border-color: #111827; background: #eef3fa; font-weight: 600; }
+    .tabs { display: flex; gap: 6px; padding: 10px 16px; border-bottom: 1px solid #edf2f7; flex-wrap: wrap; }
+    .tab-btn { border-radius: 999px; padding: 6px 12px; font-size: 12px; border: 1px solid var(--line); background: #fff; }
+    .tab-btn.active { background: var(--primary-soft); border-color: #bccde4; color: #0f172a; font-weight: 600; }
+    .tab-content { padding: 14px 16px 16px; overflow: auto; min-height: 0; flex: 1; }
+    .hidden { display: none !important; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .metric-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }
+    .metric { border: 1px solid #e6edf5; border-radius: 10px; padding: 10px; background: #fbfdff; }
+    .metric .k { font-size: 11px; color: var(--muted); }
+    .metric .v { font-size: 18px; font-weight: 700; margin-top: 4px; }
+    .card { border: 1px solid #e6edf5; border-radius: 10px; padding: 10px; margin-bottom: 8px; background: #fff; font-size: 13px; line-height: 1.6; }
+    .danger-line { border-left: 4px solid #f04438; padding-left: 10px; }
+    .table-wrap { overflow: auto; }
+    .table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .table th, .table td { border-bottom: 1px solid #edf2f7; padding: 8px 6px; text-align: left; vertical-align: top; word-break: break-word; white-space: normal; }
+    .table th { color: #475569; font-weight: 600; background: #f9fbff; position: sticky; top: 0; z-index: 1; }
+    .rubric-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      border: 1px solid #e6edf5;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #fbfdff 0%, #ffffff 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+    }
+    .rubric-table-wrap .table { min-width: 1040px; }
+    .rubric-col-dim { min-width: 120px; }
+    .rubric-col-weight { min-width: 84px; }
+    .rubric-col-score { min-width: 104px; }
+    .rubric-col-rationale { min-width: 240px; }
+    .rubric-col-missing { min-width: 220px; }
+    .rubric-col-trace { min-width: 220px; }
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 68px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: #0f4aa1;
+      border: 1px solid #d8e4fb;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .score-pill.low {
+      background: #f8fafc;
+      color: #475569;
+      border-color: #d8e2ee;
+    }
+    .rubric-lines {
+      display: grid;
+      gap: 4px;
+      line-height: 1.6;
+    }
+    .rubric-lines div {
+      color: #334155;
+    }
+    .rubric-lines div:first-child {
+      color: #0f172a;
+    }
+    .score-basis {
+      display: grid;
+      gap: 6px;
+      line-height: 1.65;
+    }
+    .score-basis-item {
+      color: #334155;
+    }
+    .score-basis-item strong {
+      color: #0f172a;
+    }
+    .teacher-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+    }
+    .teacher-meta-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(237, 242, 247, 0.82);
+      border: 1px solid #dde4ec;
+      color: #43566a;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .markdown-body h1, .markdown-body h2, .markdown-body h3 { margin: 8px 0 6px; line-height: 1.35; }
+    .markdown-body p { margin: 6px 0; }
+    .markdown-body ul, .markdown-body ol { margin: 6px 0 6px 20px; padding: 0; }
+    .markdown-body code { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; padding: 1px 5px; font-size: 12px; }
+    .slider-row { border: 1px solid #e6edf5; border-radius: 10px; padding: 10px; margin-top: 8px; background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%); }
+    .slider-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #334155; margin-bottom: 8px; }
+    .score-slider { appearance: none; width: 100%; height: 8px; border-radius: 999px; background: linear-gradient(90deg, #dbeafe 0%, #93c5fd 35%, #60a5fa 65%, #2563eb 100%); outline: none; border: 0; padding: 0; }
+    .score-slider::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; background: #0f4aa1; box-shadow: 0 0 0 3px rgba(15,74,161,.15); cursor: pointer; }
+    .score-slider::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; background: #0f4aa1; box-shadow: 0 0 0 3px rgba(15,74,161,.15); cursor: pointer; }
+    .file-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .file-viewer { border: 1px solid #e6edf5; border-radius: 10px; overflow: hidden; margin-top: 8px; }
+    .file-frame { width: 100%; height: 420px; border: 0; display: block; background: #fff; }
+    .pdf-preview-shell { padding: 12px; background: #fff; }
+    .pdf-preview-pages { display: grid; gap: 12px; margin-top: 10px; }
+    .pdf-page-card { border: 1px solid #e6edf5; border-radius: 10px; background: #f8fbff; padding: 10px; }
+    .pdf-page-label { margin-bottom: 8px; font-size: 12px; color: var(--muted); }
+    .pdf-page-canvas { width: 100%; height: auto; display: block; border-radius: 8px; background: #fff; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05); }
+    .file-empty { min-height: 180px; display: flex; align-items: center; justify-content: center; color: var(--muted); text-align: center; padding: 24px; line-height: 1.7; }
+    .summary-stack { display: grid; gap: 8px; }
+    .summary-item { border: 1px solid #e6edf5; border-left: 4px solid #0f4aa1; border-radius: 10px; padding: 10px 12px; background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%); }
+    .summary-item.warn { border-left-color: #dc2626; background: linear-gradient(180deg, #fff8f7 0%, #ffffff 100%); }
+    .summary-item strong { color: #0f172a; }
+    .summary-item .muted { margin-top: 4px; display: block; }
+    .reasoning-board { margin-top: 10px; display: grid; gap: 10px; }
+    .reasoning-stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .reasoning-stat { border: 1px solid #e6edf5; border-radius: 12px; background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%); padding: 12px; }
+    .reasoning-stat .k { font-size: 11px; color: var(--muted); }
+    .reasoning-stat .v { margin-top: 6px; font-size: 22px; font-weight: 700; color: #122033; }
+    .reasoning-shell { border: 1px solid #e6edf5; border-radius: 12px; background: #fbfdff; padding: 12px; }
+    .reasoning-section-title { font-size: 13px; font-weight: 700; color: #122033; }
+    .reasoning-graph { min-height: 680px; margin-top: 10px; border: 1px solid #e6edf5; border-radius: 12px; background: #fff; overflow: hidden; }
+    .reasoning-graph-inner { width: 100%; display: flex; flex-direction: column; gap: 10px; padding: 14px; box-sizing: border-box; min-width: 0; }
+    .reasoning-visual-stage { width: 100%; height: 560px; min-height: 560px; max-height: 560px; border-radius: 12px; background: #ffffff; overflow: hidden; max-width: 100%; cursor: grab; user-select: none; overscroll-behavior: contain; touch-action: none; border: 1px solid #eef3f8; position: relative; }
+    .reasoning-visual-stage.dragging { cursor: grabbing; }
+    .reasoning-visual-stage svg { display: block; position: absolute; top: 0; left: 0; user-select: none; -webkit-user-drag: none; will-change: transform; }
+    .reasoning-visual-title { font-size: 14px; font-weight: 700; color: #122033; margin-bottom: 2px; }
+    .reasoning-visual-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .reasoning-zoom-controls { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .reasoning-zoom-btn { min-width: 42px; height: 34px; border-radius: 10px; border: 1px solid #dbe5f0; background: #fff; color: #122033; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .reasoning-zoom-label { font-size: 13px; color: #475569; font-weight: 600; min-width: 54px; text-align: center; }
+    .reasoning-graph-legend { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 2px 2px 0; }
+    .reasoning-legend-item { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #334155; font-weight: 500; }
+    .reasoning-legend-square, .reasoning-legend-dot { flex: 0 0 auto; display: inline-block; }
+    .reasoning-legend-square { width: 14px; height: 14px; border-radius: 4px; background: #2f4b7c; }
+    .reasoning-legend-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .reasoning-graph-note { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .reasoning-map { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .reasoning-edge-card { border: 1px solid #dbe5f0; border-radius: 14px; background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%); padding: 14px; cursor: pointer; transition: border-color .18s ease, background .18s ease, box-shadow .18s ease, transform .18s ease, opacity .18s ease; }
+    .reasoning-edge-card.is-focused { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08); }
+    .reasoning-edge-card.is-muted { opacity: 0.58; }
+    .reasoning-edge-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .reasoning-edge-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .reasoning-edge-icon { width: 18px; height: 18px; border-radius: 5px; background: #2f4b7c; flex: 0 0 auto; }
+    .reasoning-edge-name { font-size: 15px; font-weight: 700; color: #122033; line-height: 1.4; }
+    .reasoning-node-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .reasoning-node-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 11px; border-radius: 999px; background: #f8fbff; border: 1px solid #dbe5f0; font-size: 13px; color: #334155; line-height: 1.2; }
+    .reasoning-node-pill::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #1f77b4; flex: 0 0 auto; }
+    .reasoning-node-pill.missing::before { background: #bdbdbd; }
+    .reasoning-node-pill.abnormal::before { background: #d62728; }
+    .reasoning-edge-meta { margin-top: 10px; font-size: 13px; color: #475569; line-height: 1.6; }
+    .reasoning-graph-edge,
+    .reasoning-cluster-halo,
+    .reasoning-hyperedge-node { transition: opacity .18s ease, fill .18s ease, stroke .18s ease; }
+    .reasoning-hyperedge-node { cursor: pointer; }
+    .reasoning-rule-list { margin-top: 10px; display: grid; gap: 8px; }
+    .reasoning-card { border: 1px solid #e6edf5; border-radius: 12px; background: #fff; padding: 10px 12px; }
+    .reasoning-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .reasoning-card-title { font-size: 14px; font-weight: 700; color: #122033; }
+    .reasoning-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .reasoning-chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: #f7fafc; border: 1px solid #dbe5f0; color: #334155; font-size: 12px; }
+    .reasoning-chip.alert { background: #fff4f2; border-color: #f3c7bf; color: #b42318; }
+    .reasoning-chip.ok { background: #edfdf3; border-color: #b7e3c8; color: #067647; }
+    .reasoning-log-summary { margin-top: 6px; font-size: 13px; color: #475569; line-height: 1.7; }
+    .runtime-pill { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 10px; font-size: 12px; border: 1px solid #d8e2ee; background: #f8fbff; color: #334155; margin-right: 6px; margin-bottom: 6px; }
+    .runtime-pill.fallback { background: #fff5f2; border-color: #f4c7bd; color: #9f2d20; }
+    .runtime-pill.llm { background: #edfdf3; border-color: #b7e3c8; color: #067647; }
+    .runtime-pill.mixed, .runtime-pill.legacy_refresh { background: #f5f8ff; border-color: #c9d8f2; color: #1d4ed8; }
+    .chart { border: 1px solid #e6edf5; border-radius: 10px; background: #fff; min-height: 330px; margin-top: 8px; }
+    .stats-filter-bar {
+      display: grid;
+      grid-template-columns: minmax(180px, 1.15fr) minmax(180px, 1fr) minmax(180px, 1fr) auto;
+      gap: 10px;
+      align-items: stretch;
+      margin-top: 8px;
+    }
+    .stats-action-btn {
+      min-width: 124px;
+      width: auto;
+      align-self: stretch;
+      white-space: nowrap;
+    }
+    .stats-meta-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      align-items: start;
+      margin-top: 10px;
+    }
+    .stats-mode-hint {
+      border: 1px solid #e6edf5;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.7;
+    }
+    .stats-chart-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .stats-chart-card {
+      border: 1px solid #e6edf5;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #fbfdff 0%, #ffffff 100%);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+      padding: 10px;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .stats-chart-card .chart {
+      margin-top: 0;
+      border: 0;
+      border-radius: 8px;
+      box-shadow: none;
+      min-height: 340px;
+      height: 340px;
+      overflow: hidden;
+    }
+    .stats-chart-card.stats-chart-span .chart {
+      min-height: 380px;
+      height: 380px;
+    }
+    .stats-chart-span {
+      grid-column: 1 / -1;
+    }
+    .insight-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .insight-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #f6f9ff;
+      border: 1px solid #d8e4fb;
+      color: #1e3a5f;
+      font-size: 12px;
+    }
+    .empty-chart {
+      min-height: 330px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      padding: 24px;
+    }
+    .stats-loading {
+      position: relative;
+      overflow: hidden;
+    }
+    .stats-loading::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(203,220,243,0.34) 45%, rgba(255,255,255,0) 100%);
+      transform: translateX(-100%);
+      animation: statsShimmer 1.15s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .stats-loading .v,
+    .stats-loading .k,
+    .stats-loading .empty-chart {
+      opacity: 0.66;
+    }
+    .stats-loading-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #1e3a5f;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .stats-loading-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1d8cf2;
+      box-shadow: 0 0 0 0 rgba(29,140,242,0.28);
+      animation: statsPulse 1.2s ease-in-out infinite;
+    }
+    @keyframes statsShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    @keyframes statsPulse {
+      0% { transform: scale(.82); box-shadow: 0 0 0 0 rgba(29,140,242,0.28); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(29,140,242,0); }
+      100% { transform: scale(.82); box-shadow: 0 0 0 0 rgba(29,140,242,0); }
+    }
+    .notify-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.46); display: flex; align-items: center; justify-content: center; z-index: 2000; padding: 20px; }
+    .notify-dialog { width: min(560px, 100%); max-height: min(80vh, 720px); overflow: auto; border-radius: 16px; background: #fff; border: 1px solid #d8e2ee; box-shadow: 0 24px 48px rgba(15, 23, 42, 0.18); padding: 18px; }
+    .notify-list { margin-top: 12px; display: grid; gap: 10px; }
+    .notify-item { border: 1px solid #e6edf5; border-radius: 12px; padding: 12px; background: #fbfdff; }
+    .notify-time { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    @media (max-width: 1100px) {
+      body.has-identity .app {
+        height: calc(100vh - 132px);
+      }
+      .identity-dock {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .identity-pills {
+        justify-content: flex-start;
+      }
+      .app { grid-template-columns: 1fr; }
+      .divider { display: none; }
+      .panel { min-height: 45vh; }
+      .metric-row { grid-template-columns: 1fr 1fr; }
+      .grid2, .grid3 { grid-template-columns: 1fr; }
+      .action-row { grid-template-columns: 1fr; }
+      .stats-filter-bar { grid-template-columns: 1fr; }
+      .stats-meta-row { grid-template-columns: 1fr; }
+      .stats-chart-grid { grid-template-columns: 1fr; }
+      .stats-chart-span { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="title">AI 对话</div>
+          <div class="muted" id="agentHint">评价专员：评分建议与评分依据解释</div>
+        </div>
+        <div class="agent-switch">
+          <button class="agent-btn" data-agent="teacher_helper">教师助手</button>
+          <button class="agent-btn active" data-agent="evaluator">评价专员</button>
+        </div>
+      </div>
+      <div class="left-body">
+        <div class="agent-tips" id="agentTips"></div>
+        <div class="chat-box" id="chatBox"></div>
+        <div class="input-wrap">
+          <textarea id="chatInput" placeholder="输入教师问题，例如：你觉得我应该给这个项目打多少分合适？有什么依据？"></textarea>
+          <button id="sendBtn" class="btn-primary">发送</button>
+        </div>
+        <div class="action-row chat-action-row">
+          <button id="clearChatBtn">清空对话</button>
+          <div class="muted">`Ctrl/Cmd + Enter` 快速发送。</div>
+          <div class="status" id="leftStatus"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="panel">
+      <div class="panel-head" style="flex-direction:column;align-items:stretch;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="title">动态看板</div>
+          <div class="muted" id="boardState">未选择项目</div>
+        </div>
+        <div class="teacher-meta-strip">
+          <span class="teacher-meta-chip" id="teacherIdentity">教师：未选择</span>
+          <span class="teacher-meta-chip" id="teacherScopeInfo">班级：未配置</span>
+          <span class="teacher-meta-chip" id="teacherScopeSummary">概览尚未加载</span>
+        </div>
+        <div class="right-head-controls">
+          <select id="projectSelect"><option value="">未选择项目</option></select>
+          <select id="versionSelect"><option value="">未选择版本</option></select>
+        </div>
+        <div class="status" id="manageStatus" style="margin-top:4px;"></div>
+      </div>
+      <div class="timeline" id="timeline"></div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="view">查看项目</button>
+        <button class="tab-btn" data-tab="reasoning">推理依据</button>
+        <button class="tab-btn" data-tab="feedback">教师反馈</button>
+        <button class="tab-btn" data-tab="evidence">证据审核</button>
+        <button class="tab-btn" data-tab="stats">学情统计</button>
+      </div>
+      <div class="tab-content">
+        <div id="tab-view">
+          <div class="metric-row">
+            <div class="metric"><div class="k">当前总分</div><div class="v" id="viewTotal">0</div></div>
+            <div class="metric"><div class="k">一致性问题</div><div class="v" id="viewIssueCount">0</div></div>
+            <div class="metric"><div class="k">证据总数</div><div class="v" id="viewEvidenceCount">0</div></div>
+            <div class="metric"><div class="k">教师反馈</div><div class="v" id="viewFeedbackState">未提交</div></div>
+          </div>
+          <div class="card">
+            <strong>赛事口径</strong>
+            <div class="grid2" style="margin-top:8px;">
+              <select id="teacherCompetitionTemplate"></select>
+              <button id="teacherRescoreBtn">重新评分</button>
+            </div>
+            <div class="muted" id="teacherCompetitionInfo" style="margin-top:8px;">-</div>
+          </div>
+          <div class="card">
+            <strong>团队协作</strong>
+            <div id="teamSummary" style="margin-top:8px;"></div>
+            <div id="teamActivityLog" style="margin-top:8px;"></div>
+            <div id="teamActions" style="margin-top:10px;display:none;">
+              <div class="grid2" style="margin-top:8px;">
+                <button id="evaluateTeamBtn">评估协作质量</button>
+              </div>
+              <div id="teamEvalResult" style="margin-top:8px;"></div>
+            </div>
+          </div>
+          <div class="card">
+            <strong>项目概览</strong>
+            <div id="projectSummary" style="margin-top:8px;"></div>
+          </div>
+          <div class="card">
+            <strong>运行状态</strong>
+            <div id="teacherAnalysisRuntimeStatus" style="margin-top:8px;"></div>
+          </div>
+          <div class="card">
+            <strong>评分与证据</strong>
+            <div id="teacherRubricTable" style="margin-top:8px;"></div>
+          </div>
+          <div class="card">
+            <strong>修改建议</strong>
+            <div id="teacherRevisionSuggestions" style="margin-top:8px;"></div>
+          </div>
+          <div class="card">
+            <strong>教师复核</strong>
+            <div id="teacherInstructorNotes" style="margin-top:8px;"></div>
+          </div>
+          <div class="card">
+            <strong>提交文件</strong>
+            <div class="muted" id="artifactFileName">未上传文件</div>
+            <div id="artifactFileMeta" class="file-meta"></div>
+            <div id="artifactFileActions" style="margin-top:8px;"></div>
+            <div id="artifactFileViewer" class="file-viewer"></div>
+          </div>
+        </div>
+
+        <div id="tab-reasoning" class="hidden">
+          <div class="metric-row">
+            <div class="metric"><div class="k">已识别节点</div><div class="v" id="teacherReasoningPresent">0</div></div>
+            <div class="metric"><div class="k">缺失节点</div><div class="v" id="teacherReasoningMissing">0</div></div>
+            <div class="metric"><div class="k">断裂超边</div><div class="v" id="teacherReasoningBroken">0</div></div>
+            <div class="metric"><div class="k">命中规则</div><div class="v" id="teacherReasoningRules">0</div></div>
+          </div>
+          <div class="card">
+            <strong>推理链路看板</strong>
+            <div class="muted" style="margin-top:6px;">教师端与学生端使用同一套底层推理结果；当前展示保留图形视图、关系卡片和规则触发链，便于复核。</div>
+            <div class="reasoning-board">
+              <div id="teacherReasoningGraph" class="reasoning-graph"></div>
+              <div class="reasoning-shell">
+                <div class="reasoning-section-title">规则触发链</div>
+                <div id="teacherReasoningRuleChains" class="reasoning-rule-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-feedback" class="hidden">
+          <div class="card">
+            <strong>教师反馈与评分调整</strong>
+            <div class="muted" style="margin-top:6px;">当前附加分权重已固定为 <strong>0.08</strong>（用于配色/配图/排版表达清晰度），无需手动调整。</div>
+            <div id="dimSliders"></div>
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>附加分（配色/配图/排版）</span>
+                <strong id="designScoreLabel">0.0</strong>
+              </div>
+              <input id="designScore" class="score-slider" type="range" min="0" max="10" step="0.1" value="0" />
+            </div>
+            <textarea id="feedbackInput" style="margin-top:10px;" placeholder="请输入反馈内容，支持 Markdown。"></textarea>
+            <div class="markdown-body card hidden" id="feedbackLiveRender" style="margin-top:8px;"></div>
+            <div class="grid2" style="margin-top:8px;">
+              <button id="submitFeedbackBtn" class="btn-primary">提交教师反馈</button>
+              <div class="muted">提交后将回写学生端该版本“教师反馈”模块。</div>
+            </div>
+            <div class="status" id="feedbackStatus"></div>
+          </div>
+          <div class="card">
+            <strong>已保存反馈</strong>
+            <div id="savedFeedback" style="margin-top:8px;"></div>
+          </div>
+          <div class="card">
+            <strong>教师干预策略</strong>
+            <div class="muted" style="margin-top:6px;">用于配置教学侧的统一干预规则，保存后会实时影响学生端辅导话术与案例引用。</div>
+            <div class="grid2" style="margin-top:8px;">
+              <input id="interventionTitle" placeholder="策略标题，例如：商业模式问题先读案例" />
+              <input id="interventionTriggerRuleId" placeholder="触发规则ID（可选，如 H8）" />
+            </div>
+            <div class="grid2" style="margin-top:8px;">
+              <input id="interventionKeywords" placeholder="问题关键词，多个用逗号分隔（可选）" />
+              <input id="interventionTargetScope" placeholder="作用范围：global / class:双创1班 / project:xxx / student:2023001" />
+            </div>
+            <div class="grid2" style="margin-top:8px;">
+              <input id="interventionCaseHint" placeholder="指定案例/材料（可选）" />
+              <input id="interventionStyleHint" placeholder="话术要求（可选）" />
+            </div>
+            <textarea id="interventionInstruction" style="margin-top:8px;" placeholder="干预要求：例如，回答商业模式问题前，必须先要求学生阅读《校园二手交易案例》并比较收入来源结构。"></textarea>
+            <div class="grid2" style="margin-top:8px;">
+              <button id="saveInterventionBtn">保存干预策略</button>
+              <button id="refreshInterventionBtn">刷新策略列表</button>
+            </div>
+            <div class="status" id="interventionStatus"></div>
+            <div id="interventionRulesBoard" style="margin-top:8px;"></div>
+          </div>
+        </div>
+
+        <div id="tab-evidence" class="hidden">
+          <div class="card">
+            <strong>证据审核</strong>
+            <div class="grid3" style="margin-top:8px;">
+              <select id="evidenceBatchStatus">
+                <option value="">批量状态（可选）</option>
+                <option value="有效">有效</option>
+                <option value="待补充">待补充</option>
+                <option value="无效">无效</option>
+              </select>
+              <input id="evidenceBatchNote" placeholder="批量备注（可选）" />
+              <button id="evidenceBatchApplyBtn">批量应用到全部证据</button>
+            </div>
+            <div class="status" id="evidenceStatus"></div>
+            <div class="table-wrap" id="evidenceTableWrap" style="margin-top:8px;"></div>
+          </div>
+        </div>
+
+        <div id="tab-stats" class="hidden">
+          <div class="card">
+            <strong>学情统计筛选</strong>
+            <div class="stats-filter-bar">
+              <select id="statsMode">
+                <option value="all">全部已提交版本</option>
+                <option value="student">某学生的全部项目</option>
+                <option value="class">某一班级的全部项目</option>
+                <option value="project">某项目的全部版本</option>
+              </select>
+              <div id="statsKeywordWrap">
+                <input id="statsStudentKeyword" placeholder="学生ID或姓名" />
+              </div>
+              <div id="statsProjectWrap">
+                <select id="statsProjectSelect"><option value="">选择项目（project模式）</option></select>
+              </div>
+              <button id="refreshStatsBtn" class="btn-primary stats-action-btn">刷新统计</button>
+            </div>
+            <div class="stats-meta-row">
+              <div class="muted" id="statsScopeText" style="display:flex;align-items:center;min-height:40px;">当前范围：全部已提交版本</div>
+              <div id="statsModeHint" class="stats-mode-hint">当前会统计教师权限范围内的全部提交版本，并展示总分分布、维度均值和规则命中情况。</div>
+            </div>
+          </div>
+          <div class="metric-row">
+            <div class="metric"><div class="k">样本版本数</div><div class="v" id="statsCount">0</div></div>
+            <div class="metric"><div class="k">平均总分</div><div class="v" id="statsAvgScore">0</div></div>
+            <div class="metric"><div class="k">已反馈率</div><div class="v" id="statsFeedbackRate">0%</div></div>
+            <div class="metric"><div class="k">高风险率</div><div class="v" id="statsRiskRate">0%</div></div>
+          </div>
+          <div class="stats-chart-grid">
+            <div class="stats-chart-card" id="chartScoreDistCard">
+              <div class="chart" id="chartScoreDist"></div>
+            </div>
+            <div class="stats-chart-card" id="chartDimAvgCard">
+              <div class="chart" id="chartDimAvg"></div>
+            </div>
+            <div class="stats-chart-card stats-chart-span" id="chartRuleTop5Card">
+              <div class="chart" id="chartRuleTop5"></div>
+            </div>
+          </div>
+          <div class="card hidden" id="studentRadarCard">
+            <strong>学生能力五维雷达图</strong>
+            <div id="chartStudentRadar" class="chart" style="margin-top:8px;min-height:360px;"></div>
+          </div>
+          <div class="card hidden" id="classInsightsCard">
+            <strong>班级洞察报告</strong>
+            <div id="classInsightsBoard" style="margin-top:8px;"></div>
+          </div>
+          <div class="card hidden" id="abilityNarrativeCard">
+            <strong>三轮对话能力评估</strong>
+            <div id="abilityNarrative" style="margin-top:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div id="notificationModal" class="notify-overlay hidden">
+    <div class="notify-dialog">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <div class="title" id="notificationTitle">消息提醒</div>
+          <div class="muted">检测到新的学生提交动态</div>
+        </div>
+        <button id="notificationCloseBtn" type="button">我知道了</button>
+      </div>
+      <div id="notificationList" class="notify-list"></div>
+    </div>
+  </div>
+  <script>
+    const DEFAULT_DIMENSIONS = ["痛点发现", "用户画像", "市场规模", "竞争与替代", "价值主张", "商业模式", "单位经济", "证据强度", "团队与执行", "合规与风险"];
+    const ABILITY_DIMENSIONS = ["问题洞察力", "证据论证力", "商业推演力", "执行迭代力", "答辩表达力"];
+    const DESIGN_WEIGHT_FIXED = 0.08;
+    const state = {
+      agent: "evaluator",
+      sessions: { teacher_helper: "", evaluator: "" },
+      histories: { teacher_helper: [], evaluator: [] },
+      rubricDimensions: [],
+      competitionTemplates: [],
+      projects: [],
+      activeProjectId: "",
+      versions: [],
+      activeVersion: 0,
+      activeRecord: null,
+      evidenceRows: [],
+      submissionsRows: [],
+      studentAbilityProfile: null,
+      classInsights: null,
+      interventionRules: [],
+      sessionUser: null,
+      teacherUserId: "",
+      teacherUserName: "",
+      teacherManagedClasses: [],
+      teacherScopeOverview: null,
+      notificationModalOpen: false,
+      notificationAck: null,
+    };
+
+    function getDimensionNames(record = null) {
+      const score = (((record || {}).system_output || {}).initial_score) || {};
+      const details = Array.isArray(score.dimension_details) ? score.dimension_details : [];
+      const fromScore = details.map(item => text((item || {}).name || "").trim()).filter(Boolean);
+      if (fromScore.length) return fromScore;
+      if (Array.isArray(state.rubricDimensions) && state.rubricDimensions.length) return state.rubricDimensions.slice();
+      return DEFAULT_DIMENSIONS.slice();
+    }
+    const AGENT_INTROS = {
+      teacher_helper: {
+        title: "教师助手",
+        desc: "聚焦学情诊断与教学安排，把项目问题直接翻译成可执行的课堂动作。",
+        examples: [
+          "现在风险性最高的项目是什么？",
+          "我下一步分教学计划是什么？",
+          "请解析学号 2023001 的能力五维图，并给出本周改进顺序。",
+        ],
+      },
+      evaluator: {
+        title: "评价专员",
+        desc: "聚焦评分解释与补证建议，便于快速完成给分、追问和复核判断。",
+        examples: [
+          "你觉得我应该给这个项目打多少分合适？",
+          "有什么依据？请按当前赛事评分维度展开。",
+          "如果我给85分，需要补哪些证据才站得住？",
+        ],
+      },
+    };
+    const DEMO_MESSAGES = {
+      teacher_helper: [
+        { role: "user", content: "我下一步分教学计划是什么？" },
+        { role: "assistant", content: "### 教学结论\n当前最该做的是按风险等级分层推进，而不是给全班同一套任务。\n\n### 依据\n- 高风险项目需要先补证据闭环，否则继续改稿收益很低。\n- 中风险项目已经有基本结构，更适合集中补 1 个核心弱项。\n- 低风险项目应转入答辩演练和证据页码整理。\n\n### 分层教学动作\n1. 高风险项目：当天补齐原始证据和口径说明。\n2. 中风险项目：72 小时内修复 1 个最低分维度。\n3. 低风险项目：准备评委追问与参考作答。" },
+      ],
+      evaluator: [
+        { role: "user", content: "你觉得我应该给这个项目打多少分合适？有什么依据？" },
+        { role: "assistant", content: "### 建议分数\n建议区间：82-88 分。\n\n### 给分依据\n- 问题识别、价值主张和整体商业逻辑基本成立。\n- 当前短板主要在证据强度与团队贡献量化，不在总体结构。\n- 如果补齐样本口径、附件索引和里程碑结果，分数仍有上探空间。\n\n### 重点补证\n- 补原始调研记录与样本说明。\n- 补团队成员对应的任务结果和页码。\n- 补关键指标当前值、目标值和计算口径。" },
+      ],
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const text = (v) => (v === null || v === undefined ? "" : String(v));
+    const escapeHtml = (raw) => text(raw)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/\"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+    function normalizeGraphHexColor(raw, fallback = "#2f4b7c") {
+      const value = text(raw).trim();
+      if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value)) {
+        if (value.length === 4) {
+          return `#${value.slice(1).split("").map(part => part + part).join("")}`;
+        }
+        return value;
+      }
+      return fallback;
+    }
+    function graphRgba(raw, alpha = 1) {
+      const hex = normalizeGraphHexColor(raw).slice(1);
+      const r = Number.parseInt(hex.slice(0, 2), 16);
+      const g = Number.parseInt(hex.slice(2, 4), 16);
+      const b = Number.parseInt(hex.slice(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${Math.max(0, Math.min(1, Number(alpha) || 0))})`;
+    }
+    function stableFallbackMessage(label) {
+      const prefix = text(label || "").trim();
+      return `${prefix ? `${prefix}` : "当前回答"}已切换到稳定模式。`;
+    }
+    function summarizeRuntimeError(error) {
+      const detail = text(error || "").trim();
+      if (!detail) return "";
+      if (detail === "legacy_fast_refresh") return "来源：旧记录快速升级";
+      return "来源：稳定兜底";
+    }
+    const normalizeCompetitionLabel = (label, templateId = "") => {
+      const raw = text(label || "").trim();
+      const template = text(templateId || "").trim();
+      if (raw === "math_modeling" || raw === "数学建模" || raw === "数学建模 / 数据建模赛事") return "世纪杯";
+      if (!raw && (template === "century_cup" || template === "math_modeling")) return "世纪杯";
+      return raw || template || "-";
+    };
+
+    function applyInlineMarkdown(raw) {
+      return text(raw)
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>')
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>");
+    }
+    function renderMarkdown(source) {
+      const lines = text(source).replace(/\r\n?/g, "\n").split("\n");
+      const html = [];
+      let listType = "";
+      const closeList = () => { if (listType) html.push(listType === "ol" ? "</ol>" : "</ul>"); listType = ""; };
+      for (const raw of lines) {
+        const trimmed = raw.trim();
+        if (!trimmed) { closeList(); continue; }
+        if (/^###\s+/.test(trimmed)) { closeList(); html.push(`<h3>${applyInlineMarkdown(escapeHtml(trimmed.replace(/^###\s+/, "")))}</h3>`); continue; }
+        if (/^\d+\.\s+/.test(trimmed)) { if (listType !== "ol") { closeList(); html.push("<ol>"); listType = "ol"; } html.push(`<li>${applyInlineMarkdown(escapeHtml(trimmed.replace(/^\d+\.\s+/, "")))}</li>`); continue; }
+        if (/^[-*]\s+/.test(trimmed)) { if (listType !== "ul") { closeList(); html.push("<ul>"); listType = "ul"; } html.push(`<li>${applyInlineMarkdown(escapeHtml(trimmed.replace(/^[-*]\s+/, "")))}</li>`); continue; }
+        closeList();
+        html.push(`<p>${applyInlineMarkdown(escapeHtml(trimmed))}</p>`);
+      }
+      closeList();
+      return html.join("") || `<p>${escapeHtml(source)}</p>`;
+    }
+    function formatBytes(value) {
+      const size = Number(value || 0);
+      if (!size) return "-";
+      if (size < 1024) return `${size} B`;
+      if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
+      return `${(size / 1024 / 1024).toFixed(1)} MB`;
+    }
+    function canInlinePreview(fileName, mediaType) {
+      const lower = text(fileName).toLowerCase();
+      if ((mediaType || "").startsWith("image/")) return true;
+      if ((mediaType || "").startsWith("text/")) return true;
+      if ((mediaType || "").includes("pdf")) return true;
+      return [".pdf", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".txt", ".md", ".csv", ".json", ".html"].some(ext => lower.endsWith(ext));
+    }
+    async function downloadArtifactFile(projectIdEnc, versionEnc, fileNameEnc) {
+      const url = `/artifact_file/${projectIdEnc}/${versionEnc}?download=true`;
+      try {
+        const resp = await fetch(url);
+        if (!resp.ok) {
+          let message = `下载失败（HTTP ${resp.status}）`;
+          try {
+            const data = await resp.json();
+            if (data && data.msg) message = String(data.msg);
+          } catch (_e) {}
+          throw new Error(message);
+        }
+        const blob = await resp.blob();
+        const downloadName = decodeURIComponent(fileNameEnc || "artifact.bin");
+        const a = document.createElement("a");
+        const objectUrl = window.URL.createObjectURL(blob);
+        a.href = objectUrl;
+        a.download = downloadName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(objectUrl);
+      } catch (error) {
+        window.alert(String(error && error.message ? error.message : "下载失败"));
+      }
+    }
+    function clearArtifactPreviewUrl(targetId) {
+      const box = $(targetId);
+      if (!box) return;
+      const prev = text(box.dataset.previewUrl || "").trim();
+      if (prev) {
+        try { window.URL.revokeObjectURL(prev); } catch (_e) {}
+        delete box.dataset.previewUrl;
+      }
+    }
+    function ensurePdfJs() {
+      if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        return true;
+      }
+      return false;
+    }
+    async function renderPdfPreview(targetId, buffer, fileName) {
+      const box = $(targetId);
+      if (!box) return;
+      if (!ensurePdfJs()) {
+        const objectUrl = window.URL.createObjectURL(new Blob([buffer], { type: "application/pdf" }));
+        box.dataset.previewUrl = objectUrl;
+        box.innerHTML = `<iframe class="file-frame" src="${objectUrl}" title="${escapeHtml(fileName || "PDF预览")}"></iframe>`;
+        return;
+      }
+      const loadingTask = window.pdfjsLib.getDocument({ data: new Uint8Array(buffer) });
+      const pdf = await loadingTask.promise;
+      box.innerHTML = `
+        <div class="pdf-preview-shell">
+          <div class="muted" id="${targetId}PdfStatus">PDF 共 ${pdf.numPages} 页，正在渲染...</div>
+          <div class="pdf-preview-pages" id="${targetId}PdfPages"></div>
+        </div>
+      `;
+      const pagesBox = $(`${targetId}PdfPages`);
+      const statusBox = $(`${targetId}PdfStatus`);
+      const availableWidth = Math.max((box.clientWidth || 920) - 48, 520);
+      for (let pageNo = 1; pageNo <= pdf.numPages; pageNo += 1) {
+        if (statusBox) {
+          statusBox.textContent = `PDF 共 ${pdf.numPages} 页，正在渲染第 ${pageNo} 页...`;
+        }
+        const page = await pdf.getPage(pageNo);
+        const baseViewport = page.getViewport({ scale: 1 });
+        const scale = Math.min(1.6, Math.max(0.9, availableWidth / Math.max(baseViewport.width, 1)));
+        const viewport = page.getViewport({ scale });
+        const outputScale = window.devicePixelRatio || 1;
+        const canvas = document.createElement("canvas");
+        canvas.className = "pdf-page-canvas";
+        canvas.width = Math.floor(viewport.width * outputScale);
+        canvas.height = Math.floor(viewport.height * outputScale);
+        canvas.style.width = `${viewport.width}px`;
+        canvas.style.height = `${viewport.height}px`;
+        const ctx = canvas.getContext("2d");
+        await page.render({
+          canvasContext: ctx,
+          viewport,
+          transform: outputScale !== 1 ? [outputScale, 0, 0, outputScale, 0, 0] : null,
+        }).promise;
+        const card = document.createElement("div");
+        card.className = "pdf-page-card";
+        card.innerHTML = `<div class="pdf-page-label">第 ${pageNo} 页</div>`;
+        card.appendChild(canvas);
+        pagesBox.appendChild(card);
+        if (pageNo % 2 === 0) {
+          await new Promise((resolve) => window.setTimeout(resolve, 0));
+        }
+      }
+      if (statusBox) {
+        statusBox.textContent = `PDF 共 ${pdf.numPages} 页，已完成渲染。`;
+      }
+    }
+    function resolvePreviewMimeType(fileName, mediaType) {
+      const lower = text(fileName).toLowerCase();
+      const rawType = text(mediaType).trim().toLowerCase();
+      if (rawType && rawType !== "application/octet-stream") return rawType;
+      if (lower.endsWith(".pdf")) return "application/pdf";
+      if (lower.endsWith(".png")) return "image/png";
+      if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
+      if (lower.endsWith(".gif")) return "image/gif";
+      if (lower.endsWith(".webp")) return "image/webp";
+      if (lower.endsWith(".txt")) return "text/plain";
+      if (lower.endsWith(".md")) return "text/markdown";
+      if (lower.endsWith(".csv")) return "text/csv";
+      if (lower.endsWith(".json")) return "application/json";
+      if (lower.endsWith(".html")) return "text/html";
+      return rawType || "application/octet-stream";
+    }
+    async function renderInlineArtifactPreview(targetId, projectId, version, fileName, mediaType) {
+      const box = $(targetId);
+      if (!box) return;
+      clearArtifactPreviewUrl(targetId);
+      box.innerHTML = `<div class="file-empty">正在加载文件预览...</div>`;
+      const baseUrl = `/artifact_file/${encodeURIComponent(projectId)}/${encodeURIComponent(String(version))}`;
+      const previewMime = resolvePreviewMimeType(fileName, mediaType);
+      try {
+        const resp = await fetch(baseUrl);
+        if (!resp.ok) {
+          let message = `预览失败（HTTP ${resp.status}）`;
+          try {
+            const data = await resp.json();
+            if (data && data.msg) message = String(data.msg);
+          } catch (_e) {}
+          throw new Error(message);
+        }
+        if (previewMime.startsWith("text/") || previewMime === "application/json") {
+          const rawText = await resp.text();
+          box.innerHTML = `<pre class="file-empty" style="justify-content:flex-start;align-items:flex-start;overflow:auto;white-space:pre-wrap;text-align:left;background:#fff;">${escapeHtml(rawText || "文件内容为空")}</pre>`;
+          return;
+        }
+        const buffer = await resp.arrayBuffer();
+        if (previewMime === "application/pdf") {
+          await renderPdfPreview(targetId, buffer, fileName);
+          return;
+        }
+        const blob = new Blob([buffer], { type: previewMime });
+        const objectUrl = window.URL.createObjectURL(blob);
+        box.dataset.previewUrl = objectUrl;
+        if (previewMime.startsWith("image/")) {
+          box.innerHTML = `<div style="padding:12px;background:#fff;display:flex;justify-content:center;align-items:flex-start;overflow:auto;"><img src="${objectUrl}" alt="${escapeHtml(fileName || "图片预览")}" style="max-width:100%;height:auto;border-radius:8px;" /></div>`;
+          return;
+        }
+        box.innerHTML = `<iframe class="file-frame" src="${objectUrl}" title="${escapeHtml(fileName || "原始文件预览")}"></iframe>`;
+      } catch (error) {
+        box.innerHTML = `<div class="file-empty">${escapeHtml(String(error && error.message ? error.message : "文件预览失败"))}<br/>请使用“下载原文件”查看。</div>`;
+      }
+    }
+    function renderArtifactTextPreview(targetId, content, emptyMessage = "当前没有可预览内容。") {
+      clearArtifactPreviewUrl(targetId);
+      const box = $(targetId);
+      if (!box) return;
+      const rawText = text(content).trim();
+      if (!rawText) {
+        box.innerHTML = `<div class="file-empty">${escapeHtml(emptyMessage)}</div>`;
+        return;
+      }
+      box.innerHTML = `<pre class="file-empty" style="justify-content:flex-start;align-items:flex-start;overflow:auto;white-space:pre-wrap;text-align:left;background:#fff;">${escapeHtml(rawText)}</pre>`;
+    }
+    async function api(path, method = "GET", payload = null) {
+      const options = { method, headers: {} };
+      let url = path;
+      if (method === "GET" && payload && typeof payload === "object") {
+        const q = new URLSearchParams(payload).toString();
+        if (q) url += `?${q}`;
+      } else if (payload != null) {
+        options.headers["Content-Type"] = "application/json";
+        options.body = JSON.stringify(payload);
+      }
+      const resp = await fetch(url, options);
+      let body = {};
+      try { body = await resp.json(); } catch (_e) {}
+      return body;
+    }
+    function bindIfExists(id, eventName, handler, options = false) {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener(eventName, handler, options);
+    }
+    function getTeacherUserIdFromQuery() {
+      const params = new URLSearchParams(window.location.search || "");
+      return text(params.get("teacher_user_id") || "").trim();
+    }
+    async function fetchTeacherSessionIdentity() {
+      const res = await api("/web/session/me");
+      if (res.code !== 200 || !res.data || !res.data.user) return null;
+      const user = res.data.user || {};
+      if (text(user.role || "").trim() !== "teacher") return null;
+      const userId = text(user.user_id || "").trim();
+      const userName = text(user.user_name || userId).trim();
+      if (!userId) return null;
+      return { userId, userName };
+    }
+    function currentTeacherUserId() {
+      return text(state.teacherUserId || ((state.sessionUser || {}).userId) || getTeacherUserIdFromQuery() || "").trim();
+    }
+    function renderTeacherIdentityDock() {
+      document.body.classList.remove("has-identity");
+    }
+    function cleanSharedRationale(raw) {
+      const s = text(raw || "").replace(/\s+/g, " ").trim();
+      if (!s) return "";
+      let normalized = s
+        .replace(/^当前得分[^；。]*[；。]\s*/i, "")
+        .replace(/^得分[^；。]*[；。]\s*/i, "")
+        .replace(/这说明当前判断直接对应到了项目文本中的具体表述。?/g, "")
+        .replace(/证据[:：][\s\S]*$/i, "")
+        .replace(/原文定位[:：][\s\S]*$/i, "")
+        .replace(/主要缺口[:：][^；。]*/gi, "")
+        .replace(/关联问题[:：][^；。]*/gi, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      normalized = normalized
+        .split(/[；;]+/)
+        .map(seg => seg.trim())
+        .filter(seg => seg && !/页码|第\s*\d+\s*页/i.test(seg))
+        .slice(0, 2)
+        .join("；")
+        .trim();
+      return normalized;
+    }
+
+    function buildTeacherTooltipParagraph(detail = {}, reasonText = "") {
+      const mainReason = cleanSharedRationale(reasonText || detail.rationale || "");
+      if (mainReason) return mainReason;
+      const missing = Array.isArray(detail.missing) ? detail.missing.map(v => text(v).trim()).filter(Boolean) : [];
+      const trace = Array.isArray(detail.trace) ? detail.trace.map(v => text(v).trim()).filter(Boolean) : [];
+      const traceLine = trace.find(v => !/^原文定位[:：]/.test(v)) || trace[0] || "";
+      const fallback = [
+        missing.length ? `当前最需要补充的是${missing.slice(0, 2).join("、")}` : "",
+        traceLine ? `现有证据线索包括：${traceLine}` : "",
+      ].filter(Boolean).join("。");
+      return fallback || "该维度的评分依据已生成，可在逐维评分与证据追踪表中查看详细说明。";
+    }
+
+    function renderTeacherScopeSummary() {
+      const overview = state.teacherScopeOverview && typeof state.teacherScopeOverview === "object"
+        ? state.teacherScopeOverview
+        : {};
+      const managedClasses = Array.isArray(overview.managed_classes) ? overview.managed_classes : state.teacherManagedClasses;
+      const studentCount = Number(overview.student_count || 0);
+      const submissionCount = Number(overview.submission_count || 0);
+      const projectCount = Number(overview.project_count || 0);
+      const preview = Array.isArray(overview.students_preview) ? overview.students_preview : [];
+      if (!managedClasses.length) {
+        $("teacherScopeSummary").textContent = "概览：未配置班级";
+        return;
+      }
+      const previewText = preview.length
+        ? preview.slice(0, 2).map(item => text(item.student_name || item.student_id || "").trim()).filter(Boolean).join("、")
+        : "暂无学生";
+      $("teacherScopeSummary").textContent = `概览：学生 ${studentCount} 人，提交 ${submissionCount} 条，项目 ${projectCount} 个，成员 ${previewText}`;
+    }
+    async function loadTeacherProfile() {
+      const teacherUserId = currentTeacherUserId();
+      if (!teacherUserId) {
+        window.location.href = "/teacher-workbench";
+        return;
+      }
+      const res = await api("/teacher/profile", "GET", {
+        actor_role: "teacher",
+        actor_user_id: teacherUserId,
+      });
+      if (res.code !== 200 || !res.data) {
+        state.teacherUserName = "";
+        state.teacherManagedClasses = [];
+        state.teacherScopeOverview = null;
+        $("teacherIdentity").textContent = `教师：${teacherUserId}`;
+        $("teacherScopeInfo").textContent = "班级：未配置";
+        renderTeacherIdentityDock();
+        renderTeacherScopeSummary();
+        setStatus("manageStatus", text(res.msg || "教师工号未配置"), "error");
+        return;
+      }
+      state.teacherUserId = text(res.data.user_id || teacherUserId).trim();
+      state.teacherUserName = text(res.data.user_name || state.teacherUserId).trim();
+      state.teacherManagedClasses = Array.isArray(res.data.managed_classes) ? res.data.managed_classes : [];
+      state.teacherScopeOverview = (res.data.scope_overview && typeof res.data.scope_overview === "object") ? res.data.scope_overview : null;
+      $("teacherIdentity").textContent = `教师：${state.teacherUserName}（${state.teacherUserId}）`;
+      $("teacherScopeInfo").textContent = `班级：${state.teacherManagedClasses.length ? state.teacherManagedClasses.join("、") : "未配置"}`;
+      renderTeacherIdentityDock();
+      renderTeacherScopeSummary();
+      const currentMode = $("statsMode") ? text($("statsMode").value || "all") : "all";
+      if (currentMode === "class" && !$("statsStudentKeyword").value && state.teacherManagedClasses.length === 1) {
+        $("statsStudentKeyword").value = state.teacherManagedClasses[0];
+      }
+    }
+
+    function renderCompetitionTemplateOptions(selected = "") {
+      let current = text(selected || "").trim();
+      if (current === "math_modeling") current = "century_cup";
+      const rows = Array.isArray(state.competitionTemplates) ? state.competitionTemplates : [];
+      const fallback = [
+        { id: "internet_plus", name: "互联网+" },
+        { id: "challenge_cup", name: "挑战杯" },
+        { id: "innovation_entrepreneurship", name: "创新创业" },
+        { id: "century_cup", name: "世纪杯" },
+      ];
+      const options = (rows.length ? rows : fallback).map(item => {
+        const id = text(item.id || "").trim();
+        const name = text(item.name || id).trim();
+        return `<option value="${escapeHtml(id)}" ${id === current ? "selected" : ""}>${escapeHtml(name)}</option>`;
+      }).join("");
+      $("teacherCompetitionTemplate").innerHTML = options;
+    }
+
+    async function loadRubricConfig() {
+      const res = await api("/rubric/config", "GET");
+      if (res.code !== 200) {
+        state.rubricDimensions = DEFAULT_DIMENSIONS.slice();
+        renderCompetitionTemplateOptions("innovation_entrepreneurship");
+        return;
+      }
+      const data = res.data || {};
+      const dims = Array.isArray(data.dimensions) ? data.dimensions : [];
+      state.rubricDimensions = dims.map(item => text((item || {}).name || "").trim()).filter(Boolean);
+      state.competitionTemplates = Array.isArray(data.competition_templates) ? data.competition_templates : [];
+      renderCompetitionTemplateOptions(text(data.default_competition_template || "innovation_entrepreneurship").trim());
+    }
+    function setStatus(id, msg, type = "") { const el = $(id); el.className = `status ${type}`.trim(); el.textContent = text(msg); }
+    function boundaryStatusText(boundaryType) {
+      const key = text(boundaryType || "").trim();
+      if (key === "invalid_input") return { msg: "未检测到有效教学/评审问题，请补充具体场景", type: "error" };
+      if (key === "off_topic") return { msg: "教师端问答已限制在双创教学与评审范围内", type: "error" };
+      if (key === "emotional_distress") return { msg: "已切换为减压式最小步引导", type: "ok" };
+      if (key === "safety_risk") return { msg: "已切换为安全优先提醒", type: "error" };
+      return { msg: "", type: "" };
+    }
+    function renderRubricCellLines(value, fallback = "-") {
+      const lines = Array.isArray(value)
+        ? value.map(item => text(item || "").trim()).filter(Boolean)
+        : text(value || "").split(/[；;\n]+/).map(item => text(item || "").trim()).filter(Boolean);
+      if (!lines.length) return `<div class="muted">${escapeHtml(fallback)}</div>`;
+      return lines.map(item => `<div>${escapeHtml(item)}</div>`).join("");
+    }
+
+    function compactRubricText(value, fallback = "-") {
+      const lines = Array.isArray(value)
+        ? value.map(item => text(item || "").trim()).filter(Boolean)
+        : text(value || "").split(/[；;\n]+/).map(item => text(item || "").trim()).filter(Boolean);
+      if (!lines.length) return fallback;
+      return lines.slice(0, 2).join("；");
+    }
+
+    function compactRubricArray(value, fallback = "-") {
+      const lines = Array.isArray(value)
+        ? value.map(item => text(item || "").trim()).filter(Boolean)
+        : text(value || "").split(/[；;\n]+/).map(item => text(item || "").trim()).filter(Boolean);
+      return lines.length ? lines.slice(0, 2) : [fallback];
+    }
+
+    function normalizeTeacherRubricLine(value) {
+      return text(value || "").replace(/\s+/g, " ").trim();
+    }
+
+    function quoteShort(value, maxLen = 15) {
+      const s = normalizeTeacherRubricLine(value);
+      if (!s) return "";
+      const matched = s.match(/^(\[[^\]]+\])\s*(.*)$/);
+      if (matched) {
+        const prefix = text(matched[1] || "").trim();
+        const body = text(matched[2] || "").trim();
+        if (!body) return prefix;
+        return `${prefix} ${body.slice(0, maxLen)}...`;
+      }
+      return s.length > maxLen ? `${s.slice(0, maxLen)}...` : s;
+    }
+
+    function cleanTeacherMissingLine(value) {
+      return normalizeTeacherRubricLine(value)
+        .replace(/；?\s*当前原文仅能定位到[:：][\s\S]*$/i, "")
+        .replace(/；?\s*原文定位[:：][\s\S]*$/i, "")
+        .trim();
+    }
+
+    function cleanTeacherTraceLine(value) {
+      const normalized = normalizeTeacherRubricLine(value);
+      if (!normalized) return "";
+      if (/^原文定位[:：]/.test(normalized)) {
+        return `原文定位：${quoteShort(normalized.replace(/^原文定位[:：]/, "").trim(), 15)}`;
+      }
+      if (/当前原文仅能定位到[:：]/.test(normalized)) {
+        return `原文定位：${quoteShort(normalized.replace(/.*当前原文仅能定位到[:：]/, "").trim(), 15)}`;
+      }
+      return normalized;
+    }
+
+    function buildTeacherTableLines(value, mode = "plain", fallback = "-") {
+      const raw = Array.isArray(value)
+        ? value
+        : text(value || "").split(/[；;\n]+/);
+      const cleaned = raw
+        .map(item => mode === "missing" ? cleanTeacherMissingLine(item) : mode === "trace" ? cleanTeacherTraceLine(item) : normalizeTeacherRubricLine(item))
+        .filter(Boolean);
+      const seen = new Set();
+      const lines = [];
+      cleaned.forEach(item => {
+        const key = item.toLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+        lines.push(item);
+      });
+      return lines.length ? lines.slice(0, 2) : [fallback];
+    }
+
+    function renderTeacherRubricLines(value, fallback = "-") {
+      const lines = Array.isArray(value)
+        ? value.map(item => text(item || "").trim()).filter(Boolean)
+        : text(value || "").split(/[；;\n]+/).map(item => text(item || "").trim()).filter(Boolean);
+      if (!lines.length) return `<div class="muted">${escapeHtml(fallback)}</div>`;
+      return `<div class="rubric-lines">${lines.slice(0, 2).map(item => `<div>${escapeHtml(item)}</div>`).join("")}</div>`;
+    }
+
+    function renderTeacherRevisionSuggestions(dimDetails) {
+      const rows = (Array.isArray(dimDetails) ? dimDetails : [])
+        .map(item => ({
+          name: text((item || {}).name || "").trim(),
+          score: Number((item || {}).display_score_10 || (item || {}).score || 0),
+          fix24: text((item || {}).display_fix_24h || (item || {}).fix_24h || (item || {}).minimal_fix_24h || "").trim(),
+          fix72: text((item || {}).display_fix_72h || (item || {}).fix_72h || (item || {}).minimal_fix_72h || "").trim(),
+        }))
+        .filter(item => item.name)
+        .sort((a, b) => a.score - b.score)
+        .slice(0, 3);
+      if (!rows.length) return `<div class="muted">暂无修改建议</div>`;
+      return `
+        <div class="summary-stack">
+          ${rows.map(item => `
+            <div class="summary-item">
+              <div><strong>${escapeHtml(item.name)}</strong> <span class="muted">当前 ${escapeHtml(item.score.toFixed(2))}/10</span></div>
+              <div style="margin-top:6px;"><strong>优先修订：</strong>${escapeHtml(compactRubricText(item.fix24 || item.fix72 || "-", "-"))}</div>
+              <div class="muted">增强方向：${escapeHtml(compactRubricText(item.fix72 || item.fix24 || "-", "-"))}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderTeacherInstructorNotes(teacherFeedback) {
+      const feedback = (teacherFeedback && typeof teacherFeedback === "object") ? teacherFeedback : {};
+      const content = text(feedback.feedback_content || "").trim();
+      if (!content) {
+        return `<div class="summary-item warn"><strong>尚未填写教师复核备注</strong><div class="muted">可在“教师反馈与评分调整”页签中提交最终复核意见，系统会同步回写学生端。</div></div>`;
+      }
+      return `
+        <div class="summary-item">
+          <div><strong>最近一次复核</strong></div>
+          <div class="muted">时间：${escapeHtml(text(feedback.feedback_time || "-"))}；最终分：${escapeHtml(text(feedback.final_score || feedback.adjusted_total_100 || "-"))}</div>
+          <div style="margin-top:6px;" class="markdown-body">${renderMarkdown(content)}</div>
+        </div>
+      `;
+    }
+
+    function renderTeacherScoreBreakdown(item) {
+      return "";
+    }
+
+    function adjustTeacherReasoningGraphZoom(containerId, delta = 0) {
+      const node = $(containerId);
+      if (!node) return;
+      const current = Number(node.dataset.zoom || 0.88);
+      const next = Math.min(1.9, Math.max(0.5, current + Number(delta || 0)));
+      node.dataset.zoom = String(next);
+      if (state && state.activeRecord) {
+        renderTeacherReasoningGraph(containerId, (((state.activeRecord || {}).system_output || {}).hypergraph_view || {}));
+      }
+    }
+
+    function resetTeacherReasoningGraphZoom(containerId) {
+      const node = $(containerId);
+      if (!node) return;
+      node.dataset.zoom = "0.88";
+      node.dataset.panX = "0";
+      node.dataset.panY = "0";
+      if (state && state.activeRecord) {
+        renderTeacherReasoningGraph(containerId, (((state.activeRecord || {}).system_output || {}).hypergraph_view || {}));
+      }
+    }
+
+    function clampTeacherReasoningGraphPan(root, panX, panY) {
+      const stage = root.querySelector(".reasoning-visual-stage");
+      if (!stage) return { panX, panY };
+      const zoom = Number(root.dataset.zoom || 0.88) || 0.88;
+      const baseWidth = Number(root.dataset.baseWidth || 1180) || 1180;
+      const baseHeight = Number(root.dataset.baseHeight || 560) || 560;
+      const viewportWidth = Number(stage.clientWidth || 0) || 0;
+      const viewportHeight = Number(stage.clientHeight || 0) || 0;
+      const contentWidth = baseWidth * zoom;
+      const contentHeight = baseHeight * zoom;
+
+      let nextX = Number(panX || 0);
+      let nextY = Number(panY || 0);
+
+      if (contentWidth <= viewportWidth) {
+        nextX = (viewportWidth - contentWidth) / 2;
+      } else {
+        const minX = viewportWidth - contentWidth - 24;
+        const maxX = 24;
+        nextX = Math.min(maxX, Math.max(minX, nextX));
+      }
+
+      if (contentHeight <= viewportHeight) {
+        nextY = (viewportHeight - contentHeight) / 2;
+      } else {
+        const minY = viewportHeight - contentHeight - 24;
+        const maxY = 24;
+        nextY = Math.min(maxY, Math.max(minY, nextY));
+      }
+
+      return { panX: nextX, panY: nextY };
+    }
+
+    function applyTeacherReasoningGraphTransform(containerId) {
+      const root = $(containerId);
+      if (!root) return;
+      const stage = root.querySelector(".reasoning-visual-stage");
+      const svg = stage ? stage.querySelector("svg") : null;
+      if (!stage || !svg) return;
+      const zoom = Number(root.dataset.zoom || 0.88) || 0.88;
+      const currentX = Number(root.dataset.panX || 0) || 0;
+      const currentY = Number(root.dataset.panY || 0) || 0;
+      const clamped = clampTeacherReasoningGraphPan(root, currentX, currentY);
+      root.dataset.panX = String(clamped.panX);
+      root.dataset.panY = String(clamped.panY);
+      svg.style.transformOrigin = "top left";
+      svg.style.transform = `translate(${clamped.panX}px, ${clamped.panY}px) scale(${zoom})`;
+    }
+
+    function bindTeacherReasoningGraphPan(containerId) {
+      const root = $(containerId);
+      if (!root) return;
+      const stage = root.querySelector(".reasoning-visual-stage");
+      if (!stage) return;
+      const svg = stage.querySelector("svg");
+      if (!svg) return;
+      const scrollHost = stage.closest(".tab-content");
+
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let basePanX = 0;
+      let basePanY = 0;
+      let activePointerId = null;
+
+      const stopDrag = () => {
+        dragging = false;
+        activePointerId = null;
+        stage.classList.remove("dragging");
+      };
+
+      stage.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0) return;
+        dragging = true;
+        activePointerId = event.pointerId;
+        startX = event.clientX;
+        startY = event.clientY;
+        basePanX = Number(root.dataset.panX || 0) || 0;
+        basePanY = Number(root.dataset.panY || 0) || 0;
+        stage.classList.add("dragging");
+        try { stage.setPointerCapture(event.pointerId); } catch (_e) {}
+        event.preventDefault();
+      });
+
+      stage.addEventListener("pointermove", (event) => {
+        if (!dragging) return;
+        if (activePointerId !== null && event.pointerId !== activePointerId) return;
+        const deltaX = event.clientX - startX;
+        const deltaY = event.clientY - startY;
+        root.dataset.panX = String(basePanX + deltaX);
+        root.dataset.panY = String(basePanY + deltaY);
+        applyTeacherReasoningGraphTransform(containerId);
+        event.preventDefault();
+      });
+
+      stage.addEventListener("pointerup", stopDrag);
+      stage.addEventListener("pointercancel", stopDrag);
+      stage.addEventListener("dragstart", (event) => event.preventDefault());
+      stage.addEventListener("wheel", (event) => {
+        if (dragging) return;
+        if (!scrollHost) return;
+        if (Math.abs(event.deltaY) >= Math.abs(event.deltaX)) {
+          scrollHost.scrollTop += event.deltaY;
+          event.preventDefault();
+        }
+      }, { passive: false });
+      applyTeacherReasoningGraphTransform(containerId);
+    }
+
+    function applyTeacherReasoningGraphFocus(containerId, edgeName) {
+      const root = $(containerId);
+      if (!root) return;
+      const activeEdge = text(edgeName).trim();
+      root.dataset.activeEdge = activeEdge;
+      root.querySelectorAll(".reasoning-edge-card[data-edge-name]").forEach(card => {
+        const match = text(card.dataset.edgeName).trim() === activeEdge;
+        const color = text(card.dataset.edgeColor).trim() || "#2f4b7c";
+        card.classList.toggle("is-focused", Boolean(activeEdge) && match);
+        card.classList.toggle("is-muted", Boolean(activeEdge) && !match);
+        card.style.borderColor = (activeEdge && match) ? graphRgba(color, 0.38) : "";
+        card.style.background = (activeEdge && match) ? `linear-gradient(180deg, ${graphRgba(color, 0.14)} 0%, rgba(255,255,255,0.98) 100%)` : "";
+      });
+      root.querySelectorAll(".reasoning-edge-card[data-edge-color] .reasoning-edge-icon").forEach(icon => {
+        const card = icon.closest(".reasoning-edge-card");
+        if (!card) return;
+        const match = text(card.dataset.edgeName).trim() === activeEdge;
+        const color = text(card.dataset.edgeColor).trim() || "#2f4b7c";
+        icon.style.background = color;
+        icon.style.boxShadow = (activeEdge && match) ? `0 0 0 4px ${graphRgba(color, 0.15)}` : `0 0 0 3px ${graphRgba(color, 0.08)}`;
+      });
+      root.querySelectorAll(".reasoning-cluster-halo[data-edge-name]").forEach(shape => {
+        const match = text(shape.dataset.edgeName).trim() === activeEdge;
+        shape.style.opacity = (activeEdge && match) ? "1" : "0";
+      });
+      root.querySelectorAll(".reasoning-graph-edge[data-edge-name]").forEach(line => {
+        const match = text(line.dataset.edgeName).trim() === activeEdge;
+        line.style.opacity = activeEdge ? (match ? "1" : "0.16") : "1";
+      });
+      root.querySelectorAll(".reasoning-hyperedge-node[data-edge-name]").forEach(box => {
+        const match = text(box.dataset.edgeName).trim() === activeEdge;
+        const color = text(box.dataset.edgeColor).trim() || "#2f4b7c";
+        box.style.fill = (activeEdge && match) ? color : "#2f4b7c";
+        box.style.stroke = (activeEdge && match) ? graphRgba(color, 0.28) : "#ffffff";
+        box.style.strokeWidth = (activeEdge && match) ? "2.8" : "1.6";
+        box.style.opacity = activeEdge ? (match ? "1" : "0.52") : "1";
+      });
+    }
+
+    function bindTeacherReasoningGraphFocus(containerId) {
+      const root = $(containerId);
+      if (!root) return;
+      const setTransientFocus = (edgeName) => {
+        if (text(root.dataset.pinnedEdge || "").trim()) return;
+        applyTeacherReasoningGraphFocus(containerId, edgeName);
+      };
+      const togglePinnedFocus = (edgeName) => {
+        const target = text(edgeName).trim();
+        const current = text(root.dataset.pinnedEdge || "").trim();
+        root.dataset.pinnedEdge = current === target ? "" : target;
+        applyTeacherReasoningGraphFocus(containerId, root.dataset.pinnedEdge || "");
+      };
+      root.querySelectorAll(".reasoning-edge-card[data-edge-name], .reasoning-hyperedge-hit[data-edge-name]").forEach(target => {
+        const edgeName = text(target.dataset.edgeName).trim();
+        if (!edgeName) return;
+        target.addEventListener("mouseenter", () => setTransientFocus(edgeName));
+        target.addEventListener("mouseleave", () => setTransientFocus(""));
+        target.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          togglePinnedFocus(edgeName);
+        });
+      });
+    }
+
+    function renderTeacherReasoningStats(view, trace) {
+      const stats = (trace && typeof trace.stats === "object") ? trace.stats : {};
+      $("teacherReasoningPresent").textContent = String(Number(stats.present_nodes || 0));
+      $("teacherReasoningMissing").textContent = String(Number(stats.missing_nodes || 0));
+      $("teacherReasoningBroken").textContent = String(Number(stats.broken_hyperedges || 0));
+      $("teacherReasoningRules").textContent = String(Number(stats.issue_count || 0));
+    }
+
+    function renderTeacherReasoningRuleChain(view) {
+      const rows = Array.isArray((view || {}).issue_links) ? view.issue_links : [];
+      const closureMap = new Map(
+        (Array.isArray((view || {}).closure) ? view.closure : [])
+          .filter(item => item && typeof item === "object")
+          .map(item => [text(item.hyperedge_type || "").trim(), item])
+      );
+      if (!rows.length) return `<div class="muted">暂无规则触发链数据</div>`;
+      return rows.map(item => {
+        const edgeName = text((item || {}).hyperedge_type || "").trim();
+        const closure = closureMap.get(edgeName) || {};
+        const missing = Array.isArray(closure.missing_nodes) ? closure.missing_nodes.map(v => text(v).trim()).filter(Boolean) : [];
+        const severity = text((item || {}).severity || "").trim() || "中";
+        const anchor = text((item || {}).problem_anchor || "").trim();
+        return `
+          <div class="reasoning-card">
+            <div class="reasoning-card-head">
+              <div class="reasoning-card-title">${escapeHtml(`${text(item.rule_id || "").trim()} ${text(item.name || "").trim()}`.trim() || "规则命中")}</div>
+              <span class="reasoning-chip ${/高/.test(severity) ? "alert" : ""}">${escapeHtml(`严重度 ${severity}`)}</span>
+            </div>
+            <div class="reasoning-log-summary">规则落点：${escapeHtml(edgeName || "未映射超边")}</div>
+            <div class="reasoning-log-summary">当前缺失节点：${escapeHtml(missing.join("、") || "无")}</div>
+            <div class="reasoning-log-summary">定位依据：${escapeHtml(anchor ? quoteShort(anchor, 56) : "暂无定位依据")}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTeacherReasoningGraph(containerId, view) {
+      const node = $(containerId);
+      if (!node) return;
+      const graph = (view && typeof view === "object") ? view : {};
+      const nodes = Array.isArray(graph.nodes) ? graph.nodes : [];
+      const edges = Array.isArray(graph.edges) ? graph.edges : [];
+      const legendMap = (graph.legend && typeof graph.legend === "object") ? graph.legend : {};
+      if (!nodes.length) {
+        node.innerHTML = `<div class="file-empty">暂无图谱数据</div>`;
+        return;
+      }
+
+      const cleanNodes = nodes.filter(item => item && typeof item === "object");
+      const nodeMap = new Map(cleanNodes.map(item => [String(item.id || ""), item]));
+      const hyperedges = cleanNodes.filter(item => text(item.kind || "").trim() === "hyperedge");
+      const zoom = Math.min(1.9, Math.max(0.5, Number(node.dataset.zoom || 0.88)));
+      node.dataset.zoom = String(zoom);
+      const closureMap = new Map(
+        (Array.isArray(graph.closure) ? graph.closure : [])
+          .filter(item => item && typeof item === "object")
+          .map(item => [text(item.hyperedge_type || "").trim(), item])
+      );
+      const edgeNodeMap = new Map();
+      const edgeMemberMap = new Map();
+      const edgeColorMap = (legendMap.hyperedge_color && typeof legendMap.hyperedge_color === "object") ? legendMap.hyperedge_color : {};
+
+      edges.forEach(edge => {
+        const source = text((edge || {}).source || "").trim();
+        const target = text((edge || {}).target || "").trim();
+        if (!source.startsWith("edge::")) return;
+        const edgeName = source.replace(/^edge::/, "");
+        const nodeInfo = nodeMap.get(target);
+        if (!nodeInfo) return;
+        if (!edgeNodeMap.has(edgeName)) edgeNodeMap.set(edgeName, []);
+        if (!edgeMemberMap.has(edgeName)) edgeMemberMap.set(edgeName, []);
+        edgeNodeMap.get(edgeName).push({
+          label: text(nodeInfo.node_name || nodeInfo.label || "").trim() || "未命名节点",
+          status: text((edge || {}).status || nodeInfo.status || "").trim() === "missing" ? "missing" : "present",
+          abnormal: Boolean(nodeInfo.abnormal),
+        });
+        edgeMemberMap.get(edgeName).push(nodeInfo);
+      });
+
+      const width = 1180;
+      const height = 560;
+      const padX = 88;
+      const padY = 76;
+      const xs = cleanNodes.map(item => Number(item.x || 0));
+      const ys = cleanNodes.map(item => Number(item.y || 0));
+      const minX = Math.min(...xs, -5);
+      const maxX = Math.max(...xs, 5);
+      const minY = Math.min(...ys, -5);
+      const maxY = Math.max(...ys, 5);
+      const spanX = Math.max(1, maxX - minX);
+      const spanY = Math.max(1, maxY - minY);
+      const toSvgX = (value) => padX + ((Number(value || 0) - minX) / spanX) * (width - padX * 2);
+      const toSvgY = (value) => height - padY - ((Number(value || 0) - minY) / spanY) * (height - padY * 2);
+
+      function compactGraphLabel(label, size = 4) {
+        const raw = text(label).trim().replace(/超边$/g, "");
+        if (!raw) return [];
+        const chars = Array.from(raw);
+        const lines = [];
+        for (let i = 0; i < chars.length; i += size) {
+          lines.push(chars.slice(i, i + size).join(""));
+        }
+        return lines;
+      }
+
+      function getEdgeColor(edgeName) {
+        const direct = edgeColorMap[edgeName];
+        const nodeColor = hyperedges.find(item => text(item.label || item.edge_type || "").trim() === edgeName)?.color;
+        return normalizeGraphHexColor(direct || nodeColor, "#2f4b7c");
+      }
+
+      function buildCapsulePath(minRectX, minRectY, maxRectX, maxRectY) {
+        const left = Math.min(minRectX, maxRectX);
+        const right = Math.max(minRectX, maxRectX);
+        const top = Math.min(minRectY, maxRectY);
+        const bottom = Math.max(minRectY, maxRectY);
+        const radiusX = Math.min(40, Math.max(24, (right - left) * 0.18));
+        const radiusY = Math.min(34, Math.max(18, (bottom - top) * 0.24));
+        return [
+          `M ${(left + radiusX).toFixed(2)} ${top.toFixed(2)}`,
+          `C ${(left + radiusX * 0.28).toFixed(2)} ${top.toFixed(2)}, ${left.toFixed(2)} ${(top + radiusY * 0.36).toFixed(2)}, ${left.toFixed(2)} ${(top + radiusY).toFixed(2)}`,
+          `L ${left.toFixed(2)} ${(bottom - radiusY).toFixed(2)}`,
+          `C ${left.toFixed(2)} ${(bottom - radiusY * 0.36).toFixed(2)}, ${(left + radiusX * 0.28).toFixed(2)} ${bottom.toFixed(2)}, ${(left + radiusX).toFixed(2)} ${bottom.toFixed(2)}`,
+          `L ${(right - radiusX).toFixed(2)} ${bottom.toFixed(2)}`,
+          `C ${(right - radiusX * 0.28).toFixed(2)} ${bottom.toFixed(2)}, ${right.toFixed(2)} ${(bottom - radiusY * 0.36).toFixed(2)}, ${right.toFixed(2)} ${(bottom - radiusY).toFixed(2)}`,
+          `L ${right.toFixed(2)} ${(top + radiusY).toFixed(2)}`,
+          `C ${right.toFixed(2)} ${(top + radiusY * 0.36).toFixed(2)}, ${(right - radiusX * 0.28).toFixed(2)} ${top.toFixed(2)}, ${(right - radiusX).toFixed(2)} ${top.toFixed(2)}`,
+          "Z"
+        ].join(" ");
+      }
+
+      const edgeSvg = edges.map(edge => {
+        const src = nodeMap.get(String((edge || {}).source || ""));
+        const tgt = nodeMap.get(String((edge || {}).target || ""));
+        if (!src || !tgt) return "";
+        const missing = text((edge || {}).status || "").trim() === "missing";
+        const edgeName = text((edge || {}).edge_type || text(src.edge_type || src.label || "").trim()).trim();
+        return `<line class="reasoning-graph-edge" data-edge-name="${escapeHtml(edgeName)}" x1="${toSvgX(src.x).toFixed(2)}" y1="${toSvgY(src.y).toFixed(2)}" x2="${toSvgX(tgt.x).toFixed(2)}" y2="${toSvgY(tgt.y).toFixed(2)}" stroke="${missing ? "#cbd5e1" : "#9ecae1"}" stroke-width="${missing ? "1.8" : "2.2"}" ${missing ? `stroke-dasharray="6 6"` : ""} />`;
+      }).join("");
+
+      const clusterSvg = hyperedges.map(edgeNode => {
+        const edgeName = text(edgeNode.label || edgeNode.edge_type || "").trim();
+        const memberNodes = [edgeNode].concat(edgeMemberMap.get(edgeName) || []);
+        if (!memberNodes.length) return "";
+        const pointXs = memberNodes.map(item => toSvgX(item.x));
+        const pointYs = memberNodes.map(item => toSvgY(item.y));
+        const color = getEdgeColor(edgeName);
+        const minRectX = Math.max(12, Math.min(...pointXs) - 54);
+        const maxRectX = Math.min(width - 12, Math.max(...pointXs) + 54);
+        const minRectY = Math.max(12, Math.min(...pointYs) - 48);
+        const maxRectY = Math.min(height - 12, Math.max(...pointYs) + 52);
+        const capsulePath = buildCapsulePath(minRectX, minRectY, maxRectX, maxRectY);
+        return `
+          <path
+            class="reasoning-cluster-halo"
+            data-edge-name="${escapeHtml(edgeName)}"
+            d="${capsulePath}"
+            fill="${graphRgba(color, 0.11)}"
+            stroke="${graphRgba(color, 0.32)}"
+            stroke-width="1.4"
+            stroke-dasharray="8 8"
+            opacity="0"
+            pointer-events="none"
+          ></path>
+        `;
+      }).join("");
+
+      const nodeSvg = cleanNodes.map(item => {
+        const kind = text(item.kind || "").trim();
+        const x = toSvgX(item.x).toFixed(2);
+        const y = toSvgY(item.y).toFixed(2);
+        const label = text(item.label || item.node_name || "").trim() || "未命名节点";
+        const edgeTypes = Array.isArray(item.edge_types) ? item.edge_types.map(v => text(v).trim()).filter(Boolean) : [];
+        const hoverText = [
+          label,
+          kind === "hyperedge" ? `闭环状态：${text(item.status || "").trim() || "unknown"}` : `状态：${text(item.status || "").trim() === "missing" ? "缺失" : "已识别"}`,
+          edgeTypes.length ? `关联超边：${edgeTypes.join("、")}` : "",
+        ].filter(Boolean).join(" | ");
+
+        if (kind === "hyperedge") {
+          const edgeName = text(item.edge_type || item.label || "").trim();
+          const edgeColor = getEdgeColor(edgeName);
+          const lines = compactGraphLabel(label, 4);
+          const textSvg = lines.map((line, index) => (
+            `<tspan x="${x}" dy="${index === 0 ? "0" : "14"}">${escapeHtml(line)}</tspan>`
+          )).join("");
+          return `
+            <g class="reasoning-hyperedge-hit" data-edge-name="${escapeHtml(edgeName)}" style="cursor:pointer;">
+              <rect class="reasoning-hyperedge-node" data-edge-name="${escapeHtml(edgeName)}" data-edge-color="${escapeHtml(edgeColor)}" x="${(Number(x) - 18).toFixed(2)}" y="${(Number(y) - 18).toFixed(2)}" width="36" height="36" rx="8" fill="${escapeHtml(edgeColor)}" stroke="#ffffff" stroke-width="1.6"></rect>
+              <text x="${x}" y="${(Number(y) - 30).toFixed(2)}" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">${textSvg}</text>
+              <title>${escapeHtml(hoverText)}</title>
+            </g>
+          `;
+        }
+
+        const fill = item.abnormal ? "#d62728" : (text(item.status || "").trim() === "missing" ? "#bdbdbd" : "#1f77b4");
+        const radius = item.abnormal ? 9.5 : 7.5;
+        return `
+          <g>
+            <circle cx="${x}" cy="${y}" r="${radius}" fill="${fill}" stroke="#ffffff" stroke-width="1.4"></circle>
+            <title>${escapeHtml(hoverText)}</title>
+          </g>
+        `;
+      }).join("");
+
+      const cards = hyperedges.map(edgeNode => {
+        const edgeName = text(edgeNode.label || edgeNode.edge_type || "").trim();
+        const edgeColor = getEdgeColor(edgeName);
+        const closure = closureMap.get(edgeName) || {};
+        const edgeStatus = text(closure.status || edgeNode.status || "").trim();
+        const isClosed = edgeStatus === "closed";
+        const ruleList = Array.isArray(closure.rules) ? closure.rules.map(v => text(v).trim()).filter(Boolean) : [];
+        const nodeRows = (edgeNodeMap.get(edgeName) || []).sort((a, b) => {
+          const rank = (row) => row.abnormal ? 0 : (row.status === "missing" ? 1 : 2);
+          return rank(a) - rank(b);
+        });
+        const nodeCloud = nodeRows.length
+          ? nodeRows.map(row => `<span class="reasoning-node-pill ${row.abnormal ? "abnormal" : (row.status === "missing" ? "missing" : "")}">${escapeHtml(row.label)}</span>`).join("")
+          : `<span class="muted">暂无节点</span>`;
+        const meta = [
+          `闭环状态：${isClosed ? "已闭环" : "存在断裂"}`,
+          ruleList.length ? `关联规则：${ruleList.join("、")}` : "",
+        ].filter(Boolean).join("<br/>");
+        return `
+          <div class="reasoning-edge-card" data-edge-name="${escapeHtml(edgeName)}" data-edge-color="${escapeHtml(edgeColor)}" tabindex="0">
+            <div class="reasoning-edge-head">
+              <div class="reasoning-edge-title">
+                <span class="reasoning-edge-icon" style="background:${escapeHtml(edgeColor)};box-shadow:0 0 0 3px ${escapeHtml(graphRgba(edgeColor, 0.08))};"></span>
+                <div class="reasoning-edge-name">${escapeHtml(edgeName || "未命名超边")}</div>
+              </div>
+              <span class="reasoning-chip ${isClosed ? "ok" : "alert"}">${isClosed ? "已闭环" : "存在断裂"}</span>
+            </div>
+            <div class="reasoning-node-cloud">${nodeCloud}</div>
+            <div class="reasoning-edge-meta">${meta || "暂无补充说明"}</div>
+          </div>
+        `;
+      }).join("");
+
+      const svgWidthPx = Math.round(width * zoom);
+      const svgHeightPx = Math.round(height * zoom);
+      node.innerHTML = `
+        <div class="reasoning-graph-inner">
+          <div class="reasoning-visual-toolbar">
+            <div class="reasoning-visual-title">图形视图</div>
+            <div class="reasoning-zoom-controls">
+              <button type="button" class="reasoning-zoom-btn" onclick="adjustTeacherReasoningGraphZoom('${containerId}', -0.12)">-</button>
+              <span class="reasoning-zoom-label">${Math.round(zoom * 100)}%</span>
+              <button type="button" class="reasoning-zoom-btn" onclick="adjustTeacherReasoningGraphZoom('${containerId}', 0.12)">+</button>
+              <button type="button" class="reasoning-zoom-btn" onclick="resetTeacherReasoningGraphZoom('${containerId}')">重置</button>
+            </div>
+          </div>
+          <div class="reasoning-graph-legend">
+            <span class="reasoning-legend-item"><span class="reasoning-legend-square"></span>超边</span>
+            <span class="reasoning-legend-item"><span class="reasoning-legend-dot" style="background:#1f77b4;"></span>已识别节点</span>
+            <span class="reasoning-legend-item"><span class="reasoning-legend-dot" style="background:#bdbdbd;"></span>缺失节点</span>
+            <span class="reasoning-legend-item"><span class="reasoning-legend-dot" style="background:#d62728;"></span>异常节点</span>
+          </div>
+          <div class="reasoning-visual-stage">
+            <svg viewBox="0 0 ${width} ${height}" width="${svgWidthPx}" height="${svgHeightPx}" role="img" aria-label="教师端推理图形视图" style="display:block;width:${svgWidthPx}px;height:${svgHeightPx}px;background:#fff;">
+              <rect x="0" y="0" width="${width}" height="${height}" fill="#ffffff"></rect>
+              <g>${clusterSvg}</g>
+              <g>${edgeSvg}</g>
+              <g>${nodeSvg}</g>
+            </svg>
+          </div>
+          <div class="reasoning-map">${cards || `<div class="file-empty">暂无图谱数据</div>`}</div>
+          <div class="reasoning-graph-note">悬浮可预览，点击卡片或超边可锁定高亮；放大后可直接按住图内拖动查看局部区域。</div>
+        </div>
+      `;
+      node.dataset.baseWidth = String(width);
+      node.dataset.baseHeight = String(height);
+      if (!node.dataset.panX) node.dataset.panX = "0";
+      if (!node.dataset.panY) node.dataset.panY = "0";
+      bindTeacherReasoningGraphPan(containerId);
+      bindTeacherReasoningGraphFocus(containerId);
+      applyTeacherReasoningGraphFocus(containerId, node.dataset.pinnedEdge || "");
+    }
+
+    function renderTeacherReasoningTab(record) {
+      const output = ((record || {}).system_output || {});
+      const view = (output.hypergraph_view && typeof output.hypergraph_view === "object") ? output.hypergraph_view : {};
+      const trace = (output.diagnostic_trace && typeof output.diagnostic_trace === "object") ? output.diagnostic_trace : {};
+      renderTeacherReasoningStats(view, trace);
+      $("teacherReasoningRuleChains").innerHTML = renderTeacherReasoningRuleChain(view);
+      renderTeacherReasoningGraph("teacherReasoningGraph", view);
+    }
+
+    function renderTeacherRationaleCell(item) {
+      const detail = {
+        rationale: text((item || {}).display_rationale || (item || {}).llm_reason || "").trim(),
+        missing: Array.isArray((item || {}).display_missing_evidence) ? item.display_missing_evidence : (Array.isArray((item || {}).missing_evidence) ? item.missing_evidence : []),
+        trace: Array.isArray((item || {}).display_evidence_trace) ? item.display_evidence_trace : (Array.isArray((item || {}).evidence_trace) ? item.evidence_trace : []),
+      };
+      const content = buildTeacherTooltipParagraph(detail, detail.rationale);
+      return `<div style="white-space:normal;line-height:1.7;">${escapeHtml(content || "-")}</div>${renderTeacherScoreBreakdown(item)}`;
+    }
+
+    function renderRubricTableHtml(dimDetails) {
+      const rows = Array.isArray(dimDetails) ? dimDetails : [];
+      if (!rows.length) return `<div class="muted">暂无逐项评分数据</div>`;
+      return `
+        <div class="rubric-table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th class="rubric-col-dim">维度</th>
+              <th class="rubric-col-weight">权重</th>
+              <th class="rubric-col-score">当前得分 /10</th>
+              <th class="rubric-col-rationale">评分依据</th>
+              <th class="rubric-col-missing">缺失证据</th>
+              <th class="rubric-col-trace">证据定位</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(item => {
+              const score10 = Number(item.display_score_10 || item.score || 0);
+              const lowScoreStyle = score10 <= 6 ? ` style="background:#fbfdff;"` : "";
+              const scoreClass = score10 <= 6 ? "score-pill low" : "score-pill";
+              return `
+                <tr${lowScoreStyle}>
+                  <td><strong>${escapeHtml(text(item.name || "-"))}</strong></td>
+                  <td>${escapeHtml(Number(item.weight_percent || (Number(item.weight || 0) * 100)).toFixed(2))}%</td>
+                  <td><span class="${scoreClass}">${escapeHtml(score10.toFixed(2))}</span></td>
+                  <td>${renderTeacherRationaleCell(item)}</td>
+                  <td>${renderTeacherRubricLines(buildTeacherTableLines(item.display_missing_evidence || item.missing_evidence, "missing", "-"), "-")}</td>
+                  <td>${renderTeacherRubricLines(buildTeacherTableLines(item.display_evidence_trace || item.evidence_trace || item.evidence_trace_text, "trace", "-"), "-")}</td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+        </div>
+      `;
+    }
+
+    function renderAnalysisRuntimeStatus(runtime) {
+      const data = (runtime && typeof runtime === "object") ? runtime : {};
+      const system = (data.system_llm && typeof data.system_llm === "object") ? data.system_llm : {};
+      const components = Array.isArray(data.components) ? data.components : [];
+      const pills = [];
+      if (text(data.overall_label || "").trim()) {
+        pills.push(`<span class="runtime-pill ${escapeHtml(text(data.overall_mode || ""))}">${escapeHtml(text(data.overall_label || ""))}</span>`);
+      }
+      if (system.configured) {
+        const systemMode = system.reachable === true ? "llm" : system.reachable === false ? "fallback" : "mixed";
+        pills.push(`<span class="runtime-pill ${systemMode}">系统 LLM：已配置${text(system.model || "").trim() ? ` / ${escapeHtml(text(system.model))}` : ""}</span>`);
+      } else {
+        pills.push(`<span class="runtime-pill fallback">系统 LLM：未配置</span>`);
+      }
+      const rows = components.map(item => {
+        const error = text(item.error || "").trim();
+        return `
+          <div style="margin-top:6px;">
+            <strong>${escapeHtml(text(item.title || "-"))}</strong>：
+            <span class="runtime-pill ${escapeHtml(text(item.mode || ""))}">${escapeHtml(text(item.label || "-"))}</span>
+            ${summarizeRuntimeError(error) ? `<span class="muted">${escapeHtml(summarizeRuntimeError(error))}</span>` : ""}
+          </div>
+        `;
+      }).join("");
+      const summary = text(data.summary || "").trim();
+      return `
+        <div>${pills.join("")}</div>
+        ${summary ? `<div class="muted" style="margin-top:4px;">${escapeHtml(summary)}</div>` : ""}
+        ${rows || `<div class="muted" style="margin-top:6px;">暂无运行状态数据</div>`}
+      `;
+    }
+
+    function getTeacherNotificationKey() { return "venture_agent_teacher_notice_seen::global"; }
+    function closeNotificationModal() {
+      $("notificationModal").classList.add("hidden");
+      state.notificationModalOpen = false;
+      if (typeof state.notificationAck === "function") state.notificationAck();
+      state.notificationAck = null;
+    }
+    function showNotificationModal(title, rows, onAcknowledge = null) {
+      $("notificationTitle").textContent = text(title || "消息提醒");
+      $("notificationList").innerHTML = rows.map(row => `
+        <div class="notify-item">
+          <div>${renderMarkdown(text(row.message || ""))}</div>
+          <div class="notify-time">${escapeHtml(text(row.created_at || "-"))}</div>
+        </div>
+      `).join("");
+      state.notificationModalOpen = true;
+      state.notificationAck = onAcknowledge;
+      $("notificationModal").classList.remove("hidden");
+    }
+    async function checkTeacherNotifications() {
+      if (state.notificationModalOpen) return;
+      const res = await api("/notifications", "GET", { audience: "teacher", limit: "30" });
+      if (res.code !== 200) return;
+      const rows = (res.data && Array.isArray(res.data.rows)) ? res.data.rows : [];
+      if (!rows.length) return;
+      const key = getTeacherNotificationKey();
+      const latestTs = text((rows[0] || {}).created_at || "");
+      const lastSeen = localStorage.getItem(key) || "";
+      if (!lastSeen) {
+        if (latestTs) localStorage.setItem(key, latestTs);
+        return;
+      }
+      const unseen = rows.filter(row => text(row.created_at || "") > lastSeen);
+      if (!unseen.length) return;
+      showNotificationModal(
+        "项目提交通知",
+        unseen.slice().reverse(),
+        () => { if (latestTs) localStorage.setItem(key, latestTs); }
+      );
+    }
+    function ensureDemoMessages(agent) { if ((state.histories[agent] || []).length) return; state.histories[agent] = (DEMO_MESSAGES[agent] || []).map(item => ({ ...item })); }
+    function renderAgentTips(agent) {
+      const conf = AGENT_INTROS[agent];
+      if (!conf) { $("agentTips").innerHTML = ""; return; }
+      $("agentTips").innerHTML = `
+        <div class="agent-tips-head">
+          <span class="agent-intro-title">${escapeHtml(conf.title)}</span>
+          <span class="agent-intro-badge">当前助手</span>
+        </div>
+        <div class="agent-intro-desc">${escapeHtml(conf.desc)}</div>
+        <div class="agent-intro-examples">${(conf.examples || []).slice(0, 2).map(line => `<div class="agent-intro-example">${escapeHtml(line)}</div>`).join("")}</div>
+      `;
+    }
+    function switchAgent(agent) {
+      state.agent = agent;
+      document.querySelectorAll(".agent-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.agent === agent));
+      $("agentHint").textContent = agent === "teacher_helper"
+        ? "教师助手：学情诊断、风险识别与教学计划"
+        : "评价专员：评分建议与评分依据解释";
+      renderAgentTips(agent);
+      ensureDemoMessages(agent);
+      renderChat();
+      setStatus("leftStatus", "");
+    }
+    function renderChat() {
+      const rows = state.histories[state.agent] || [];
+      const box = $("chatBox");
+      if (!rows.length) { box.innerHTML = `<div class="muted">开始提问，教师助手与评价专员会话互不干扰。</div>`; return; }
+      box.innerHTML = rows.slice(-16).map(row => `
+        <div class="msg ${row.role === "user" ? "user" : "assistant"}">
+          <div class="bubble ${row.role === "assistant" ? "markdown-body" : ""}">${row.role === "assistant" ? renderMarkdown(row.content) : escapeHtml(row.content)}</div>
+        </div>
+      `).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+    async function ask(question) {
+      const agent = state.agent;
+      const history = (state.histories[agent] || []).slice(-20);
+      const body = { agent, question: text(question).trim(), session_id: state.sessions[agent] || "", history };
+      body.actor_role = "teacher";
+      body.actor_user_id = currentTeacherUserId();
+      if (state.activeProjectId && state.activeVersion) { body.project_id = state.activeProjectId; body.version = state.activeVersion; }
+      if (!state.studentAbilityProfile && state.activeRecord) {
+        await fetchStudentAbilityProfile([state.activeRecord]);
+      }
+      const abilityProfile = state.studentAbilityProfile || getActiveStudentAbilityProfile();
+      if (abilityProfile) body.student_ability_profile = abilityProfile;
+      const res = await api("/teacher_agent/ask", "POST", body);
+      if (res.code !== 200) throw new Error(text(res.msg) || "教师智能体请求失败");
+      const data = res.data || {};
+      state.sessions[agent] = text(data.session_id || "");
+      state.histories[agent] = Array.isArray(data.history) && data.history.length
+        ? data.history
+        : [...history, { role: "user", content: question }, { role: "assistant", content: text(data.answer || "") }];
+      const boundary = boundaryStatusText(data.boundary_type || "");
+      if (boundary.msg) {
+        setStatus("leftStatus", boundary.msg, boundary.type);
+      } else if (data.llm_status && data.llm_status.used === false) {
+        setStatus("leftStatus", stableFallbackMessage("教师端 "), "error");
+      } else {
+        setStatus("leftStatus", "回复成功", "ok");
+      }
+      renderChat();
+    }
+
+    async function loadProjects() {
+      await loadTeacherProfile();
+      const res = await api("/teacher/projects", "GET", {
+        actor_role: "teacher",
+        actor_user_id: currentTeacherUserId(),
+      });
+      if (res.code !== 200) {
+        state.projects = [];
+        $("projectSelect").innerHTML = `<option value="">未选择项目</option>`;
+        $("statsProjectSelect").innerHTML = `<option value="">选择项目（project模式）</option>`;
+        setStatus("manageStatus", text(res.msg || "项目列表读取失败"), "error");
+        return;
+      }
+      const rows = (res.code === 200 && res.data && Array.isArray(res.data.projects)) ? res.data.projects : [];
+      if (res.code === 200 && res.data && res.data.scope_overview && typeof res.data.scope_overview === "object") {
+        state.teacherScopeOverview = res.data.scope_overview;
+        renderTeacherScopeSummary();
+      }
+      state.projects = rows;
+      $("projectSelect").innerHTML = `<option value="">未选择项目</option>` + rows.map(p =>
+        `<option value="${p.project_id}">${p.project_id} | V${p.version} | ${escapeHtml(text(p.project_name || ""))} | ${escapeHtml(text(p.student_name || ""))}</option>`
+      ).join("");
+      $("statsProjectSelect").innerHTML = `<option value="">选择项目（project模式）</option>` + rows.map(p =>
+        `<option value="${p.project_id}">${p.project_id} | ${escapeHtml(text(p.project_name || ""))}</option>`
+      ).join("");
+      if (state.activeProjectId && rows.some(r => r.project_id === state.activeProjectId)) {
+        $("projectSelect").value = state.activeProjectId;
+      } else {
+        state.activeProjectId = "";
+        $("projectSelect").value = "";
+      }
+      if (!rows.length && state.teacherManagedClasses.length) {
+        const overview = state.teacherScopeOverview || {};
+        const studentCount = Number(overview.student_count || 0);
+        const submissionCount = Number(overview.submission_count || 0);
+        if (studentCount > 0 && submissionCount === 0) {
+          setStatus("manageStatus", `已分配班级 ${state.teacherManagedClasses.join("、")}，但这些班级当前还没有提交记录。`, "ok");
+        } else if (studentCount === 0) {
+          setStatus("manageStatus", `已分配班级 ${state.teacherManagedClasses.join("、")}，但当前班级下还没有学生档案。`, "ok");
+        }
+      } else if (rows.length) {
+        setStatus("manageStatus", `已加载 ${rows.length} 个项目`, "ok");
+      }
+      await loadVersions();
+      await checkTeacherNotifications();
+    }
+    function syncActiveRecord() {
+      state.activeRecord = state.versions.find(r => Number((r.artifact_info || {}).version || 0) === Number(state.activeVersion)) || null;
+    }
+    function renderTimeline() {
+      const rows = [...state.versions].sort((a, b) => Number((a.artifact_info || {}).version || 0) - Number((b.artifact_info || {}).version || 0));
+      $("timeline").innerHTML = rows.map(r => {
+        const v = Number((r.artifact_info || {}).version || 0);
+        const t = text((r.artifact_info || {}).submit_time || "");
+        return `<span class="chip ${v === Number(state.activeVersion) ? "active" : ""}">V${v} · ${escapeHtml(t)}</span>`;
+      }).join("");
+    }
+    async function loadVersions() {
+      if (!state.activeProjectId) {
+        state.versions = [];
+        state.activeVersion = 0;
+        state.activeRecord = null;
+        state.evidenceRows = [];
+        $("versionSelect").innerHTML = `<option value="">未选择版本</option>`;
+        renderBoard();
+        return;
+      }
+      const res = await api(`/teacher/project_history/${encodeURIComponent(state.activeProjectId)}`, "GET", {
+        actor_role: "teacher",
+        actor_user_id: currentTeacherUserId(),
+      });
+      const rows = (res.code === 200 && res.data && Array.isArray(res.data.rows)) ? res.data.rows : [];
+      rows.sort((a, b) => Number((b.artifact_info || {}).version || 0) - Number((a.artifact_info || {}).version || 0));
+      state.versions = rows;
+      $("versionSelect").innerHTML = rows.map(r => {
+        const v = Number((r.artifact_info || {}).version || 0);
+        const t = text((r.artifact_info || {}).submit_time || "");
+        return `<option value="${v}">V${v} | ${escapeHtml(t)}</option>`;
+      }).join("");
+      if (!rows.length) {
+        state.activeVersion = 0;
+        state.activeRecord = null;
+      } else if (state.activeVersion && rows.some(r => Number((r.artifact_info || {}).version || 0) === state.activeVersion)) {
+        $("versionSelect").value = String(state.activeVersion);
+      } else {
+        state.activeVersion = Number((rows[0].artifact_info || {}).version || 0);
+        $("versionSelect").value = String(state.activeVersion);
+      }
+      syncActiveRecord();
+      await loadEvidence();
+      renderBoard();
+    }
+    async function loadEvidence() {
+      if (!state.activeProjectId || !state.activeVersion) { state.evidenceRows = []; return; }
+      const res = await api(`/evidence/list/${encodeURIComponent(state.activeProjectId)}`, "GET", { version: String(state.activeVersion) });
+      state.evidenceRows = (res.code === 200 && res.data && Array.isArray(res.data.rows)) ? res.data.rows : [];
+    }
+
+    function renderProjectView() {
+      const record = state.activeRecord;
+      if (!record) {
+        $("boardState").textContent = "未选择项目";
+        const manageScopeEl = $("manageScope");
+        if (manageScopeEl) manageScopeEl.textContent = "当前：未选择项目";
+        $("teacherCompetitionInfo").textContent = "当前赛事口径：-";
+        $("viewTotal").textContent = "0";
+        $("viewIssueCount").textContent = "0";
+        $("viewEvidenceCount").textContent = "0";
+        $("viewFeedbackState").textContent = "未提交";
+        $("teamSummary").innerHTML = `<div class="muted">暂无数据</div>`;
+        $("projectSummary").innerHTML = `<div class="muted">暂无数据</div>`;
+        $("teacherAnalysisRuntimeStatus").innerHTML = `<div class="muted">暂无运行状态数据</div>`;
+        $("teacherRubricTable").innerHTML = `<div class="muted">暂无逐项评分数据</div>`;
+        $("teacherRevisionSuggestions").innerHTML = `<div class="muted">暂无修改建议</div>`;
+        $("teacherReasoningPresent").textContent = "0";
+        $("teacherReasoningMissing").textContent = "0";
+        $("teacherReasoningBroken").textContent = "0";
+        $("teacherReasoningRules").textContent = "0";
+        $("teacherReasoningGraph").innerHTML = `<div class="file-empty">暂无图谱数据</div>`;
+        $("teacherReasoningRuleChains").innerHTML = `<div class="muted">暂无规则链</div>`;
+        $("teacherInstructorNotes").innerHTML = `<div class="muted">暂无教师复核备注</div>`;
+        $("artifactFileName").textContent = "未上传文件";
+        $("artifactFileMeta").innerHTML = `<div class="card" style="margin:0;">文件类型：-</div><div class="card" style="margin:0;">文件大小：-</div>`;
+        $("artifactFileActions").innerHTML = "";
+        $("artifactFileViewer").innerHTML = `<div class="file-empty">当前没有选中项目版本。</div>`;
+        return;
+      }
+      
+      // 加载团队信息和活动日志
+      loadTeamInfo(state.activeProjectId);
+      
+      api(`/team/info_by_project/${encodeURIComponent(state.activeProjectId)}`, "GET").then(res => {
+        if (res.code === 200 && res.data) {
+          const team = res.data;
+          const members = Array.isArray(team.members) ? team.members : [];
+          const roles = team.roles || {};
+          const memberList = members.map(m => {
+            const role = roles[m.student_id] || roles[m] || "成员";
+            const name = typeof m === 'object' ? m.name : m;
+            return `${name}(${role})`;
+          }).join("、");
+          $("teamSummary").innerHTML = `
+            <div><strong>团队名称：</strong>${escapeHtml(team.team_name || "-")}</div>
+            <div><strong>成员：</strong>${escapeHtml(memberList || "暂无成员")}</div>
+            <div><strong>协作动态：</strong>${escapeHtml(team.activity_summary || "暂无动态")}</div>
+          `;
+        } else {
+          $("teamSummary").innerHTML = `<div class="muted">该项目未关联团队</div>`;
+        }
+      }).catch(() => {
+        $("teamSummary").innerHTML = `<div class="muted">该项目未关联团队</div>`;
+      });
+      const artifact = record.artifact_info || {};
+      const student = record.student_info || {};
+      const output = record.system_output || {};
+      const issues = Array.isArray(output.consistency_issues_top3) && output.consistency_issues_top3.length
+        ? output.consistency_issues_top3
+        : (Array.isArray(output.consistency_issues) ? output.consistency_issues : []);
+      const score = output.initial_score || {};
+      const dimDetails = Array.isArray(score.dimension_details) ? score.dimension_details : [];
+      const runtimeStatus = (record.runtime_status && typeof record.runtime_status === "object") ? record.runtime_status : {};
+      const dimsForView = getDimensionNames(record);
+      const dims = (score.dimension_scores && typeof score.dimension_scores === "object") ? score.dimension_scores : {};
+      const teacherFeedback = record.teacher_feedback || {};
+      renderCompetitionTemplateOptions(text(artifact.competition_template || score.competition_template || "innovation_entrepreneurship"));
+      $("teacherCompetitionInfo").textContent = `当前赛事口径：${normalizeCompetitionLabel(
+        artifact.competition_name || score.competition_name || artifact.competition_template || "-",
+        artifact.competition_template || score.competition_template || ""
+      )}`;
+      $("boardState").textContent = `已激活：${state.activeProjectId} / V${state.activeVersion} / ${text(student.name)}(${text(student.student_id)})`;
+      const manageScopeEl = $("manageScope");
+      if (manageScopeEl) manageScopeEl.textContent = `当前：${state.activeProjectId} / V${state.activeVersion}`;
+      $("viewTotal").textContent = Number(score.weighted_total_100 || 0).toFixed(2);
+      $("viewIssueCount").textContent = String(issues.length);
+      $("viewEvidenceCount").textContent = String((record.evidence_relation || []).length);
+      $("viewFeedbackState").textContent = text(teacherFeedback.feedback_content || "").trim() ? "已提交" : "未提交";
+      $("teacherAnalysisRuntimeStatus").innerHTML = renderAnalysisRuntimeStatus(runtimeStatus);
+      $("projectSummary").innerHTML = `
+        <div><strong>学生：</strong>${escapeHtml(text(student.name))}（${escapeHtml(text(student.student_id))}）</div>
+        <div><strong>班级：</strong>${escapeHtml(text(student.class))}</div>
+        <div><strong>项目：</strong>${escapeHtml(text(artifact.project_name))} | <strong>版本：</strong>V${escapeHtml(text(artifact.version))}</div>
+        <div><strong>赛事：</strong>${escapeHtml(normalizeCompetitionLabel(
+          artifact.competition_name || score.competition_name || artifact.competition_template || "-",
+          artifact.competition_template || score.competition_template || ""
+        ))}</div>
+        <div><strong>维度得分：</strong>${dimsForView.map(name => `${name}:${Number(dims[name] || 0).toFixed(2)}`).join(" | ")}</div>
+        ${issues.slice(0, 3).map(i => `
+          <div class="card danger-line" style="margin:6px 0 0;">
+            <div><strong>${escapeHtml(text(i.rule_id))} | ${escapeHtml(text(i.severity))} | ${escapeHtml(text(i.name || ""))}</strong></div>
+            <div>${escapeHtml(text(i.llm_reason || i.reason || i.description || ""))}</div>
+          </div>
+        `).join("")}
+      `;
+      $("teacherRubricTable").innerHTML = renderRubricTableHtml(dimDetails);
+      $("teacherRevisionSuggestions").innerHTML = renderTeacherRevisionSuggestions(dimDetails);
+      renderTeacherReasoningTab(record);
+      $("teacherInstructorNotes").innerHTML = renderTeacherInstructorNotes(teacherFeedback);
+      const fileName = text(artifact.uploaded_file_name || "");
+      const mediaType = text(artifact.uploaded_file_media_type || "");
+      const version = Number(artifact.version || 0);
+      const fileContent = text(artifact.file_content || "");
+      const hasFile = Boolean(text(artifact.uploaded_file_path || "").trim() && fileName && state.activeProjectId && version);
+      $("artifactFileName").textContent = hasFile ? fileName : "本版本为直接文本提交";
+      $("artifactFileMeta").innerHTML = `
+        <div class="card" style="margin:0;">文件类型：${escapeHtml(mediaType || (fileName.split(".").pop() || "-"))}</div>
+        <div class="card" style="margin:0;">文件大小：${escapeHtml(formatBytes(artifact.uploaded_file_size || 0))}</div>
+      `;
+      if (!hasFile) {
+        $("artifactFileActions").innerHTML = "";
+        renderArtifactTextPreview("artifactFileViewer", fileContent, "该版本是直接粘贴文本提交，但当前没有可显示的正文内容。");
+      } else {
+        $("artifactFileActions").innerHTML = `
+          <button class="btn" type="button" onclick="downloadArtifactFile('${encodeURIComponent(state.activeProjectId)}','${encodeURIComponent(String(version))}','${encodeURIComponent(fileName)}')">下载原文件</button>
+        `;
+        if (canInlinePreview(fileName, mediaType)) {
+          renderInlineArtifactPreview("artifactFileViewer", state.activeProjectId, version, fileName, mediaType);
+        } else {
+          clearArtifactPreviewUrl("artifactFileViewer");
+          $("artifactFileViewer").innerHTML = `<div class="file-empty">当前文件类型不支持内嵌预览，请使用“下载原文件”。</div>`;
+        }
+      }
+    }
+
+    function renderFeedbackTab() {
+      const record = state.activeRecord;
+      if (!record) {
+        $("dimSliders").innerHTML = `<div class="muted">请先选择项目版本</div>`;
+        $("savedFeedback").innerHTML = `<div class="muted">暂无反馈</div>`;
+        $("feedbackLiveRender").innerHTML = "";
+        $("feedbackLiveRender").classList.add("hidden");
+        return;
+      }
+      const score = ((record.system_output || {}).initial_score || {});
+      const dimsForFeedback = getDimensionNames(record);
+      const dimScores = (score.dimension_scores && typeof score.dimension_scores === "object") ? score.dimension_scores : {};
+      $("dimSliders").innerHTML = dimsForFeedback.map((name, idx) => {
+        const value = Number(dimScores[name] || 0).toFixed(2);
+        return `
+          <div class="slider-row">
+            <div class="slider-head"><span>${escapeHtml(name)}</span><strong id="dimScoreLabel${idx}">${escapeHtml(value)}</strong></div>
+            <input class="score-slider dim-score-slider" data-dim="${escapeHtml(name)}" data-idx="${idx}" type="range" min="0" max="10" step="0.1" value="${escapeHtml(value)}" />
+          </div>
+        `;
+      }).join("");
+      document.querySelectorAll(".dim-score-slider").forEach(node => {
+        node.addEventListener("input", () => {
+          const idx = Number(node.getAttribute("data-idx") || 0);
+          $(`dimScoreLabel${idx}`).textContent = Number(node.value || 0).toFixed(2);
+        });
+      });
+      const fb = record.teacher_feedback || {};
+      if (text(fb.feedback_content || "").trim()) {
+        const dimMap = (fb.dimension_scores && typeof fb.dimension_scores === "object") ? fb.dimension_scores : {};
+        $("savedFeedback").innerHTML = `
+          <div><strong>提交时间：</strong>${escapeHtml(text(fb.feedback_time || "-"))}</div>
+          <div><strong>调整后总分：</strong>${escapeHtml(text(fb.final_score || fb.adjusted_total_100 || "-"))}</div>
+          <div><strong>附加分：</strong>${escapeHtml(text(fb.design_bonus_100 || 0))}</div>
+          <div><strong>维度分：</strong>${dimsForFeedback.map(name => `${name}:${Number(dimMap[name] || 0).toFixed(2)}`).join(" | ")}</div>
+          <div class="markdown-body" style="margin-top:6px;">${renderMarkdown(text(fb.feedback_content || ""))}</div>
+        `;
+      } else {
+        $("savedFeedback").innerHTML = `<div class="muted">暂无反馈</div>`;
+      }
+    }
+
+    function renderEvidenceTab() {
+      const rows = Array.isArray(state.evidenceRows) ? state.evidenceRows : [];
+      if (!rows.length) { $("evidenceTableWrap").innerHTML = `<div class="muted">当前版本暂无证据</div>`; return; }
+      $("evidenceTableWrap").innerHTML = `
+        <table class="table">
+          <thead><tr><th>ID</th><th>类型</th><th>维度</th><th>当前状态</th><th>教师审核</th><th>备注</th><th>操作</th></tr></thead>
+          <tbody>
+            ${rows.map((r, idx) => `
+              <tr>
+                <td>${escapeHtml(text(r.evidence_id))}</td>
+                <td>${escapeHtml(text(r.evidence_type))}<br/><span class="muted">${escapeHtml(text(r.file_name || ""))}</span></td>
+                <td>${escapeHtml(text(r.related_rubric || ""))}</td>
+                <td>${escapeHtml(text(r.verify_status || ""))}</td>
+                <td>
+                  <select id="evStatus${idx}">
+                    <option value="有效" ${text(r.verify_status) === "有效" ? "selected" : ""}>有效</option>
+                    <option value="待补充" ${text(r.verify_status) === "待补充" ? "selected" : ""}>待补充</option>
+                    <option value="无效" ${text(r.verify_status) === "无效" ? "selected" : ""}>无效</option>
+                  </select>
+                </td>
+                <td><input id="evNote${idx}" value="${escapeHtml(text(r.teacher_review_note || ""))}" placeholder="审核备注"/></td>
+                <td><button class="btn-primary evidence-save-btn" data-idx="${idx}">提交</button></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+    function renderBoard() {
+      renderTeacherIdentityDock();
+      renderTimeline();
+      renderProjectView();
+      renderFeedbackTab();
+      renderEvidenceTab();
+    }
+
+    function setStatsModeUI(mode = "") {
+      const currentMode = text(mode || $("statsMode").value || "all");
+      const keywordWrap = $("statsKeywordWrap");
+      const projectWrap = $("statsProjectWrap");
+      const keywordInput = $("statsStudentKeyword");
+      const modeHint = $("statsModeHint");
+      const studentRadarCard = $("studentRadarCard");
+      const abilityNarrativeCard = $("abilityNarrativeCard");
+      const classInsightsCard = $("classInsightsCard");
+      if (keywordWrap) keywordWrap.classList.toggle("hidden", !(currentMode === "student" || currentMode === "class"));
+      if (projectWrap) projectWrap.classList.toggle("hidden", currentMode !== "project");
+      if (keywordInput) {
+        keywordInput.placeholder = currentMode === "class" ? "班级名称" : "学生ID或姓名";
+      }
+      if (modeHint) {
+        modeHint.textContent = currentMode === "student"
+          ? "仅统计该学生名下全部项目版本，并展示学生能力五维雷达图与三轮对话能力评估。"
+          : currentMode === "class"
+            ? "仅统计指定班级下的全部项目版本，进入该模式后会自动刷新班级洞察报告。"
+            : currentMode === "project"
+              ? "仅统计当前项目的全部历史版本，便于查看同一项目的迭代轨迹与风险变化。"
+              : "当前会统计教师权限范围内的全部提交版本，并展示总分分布、维度均值和规则命中情况。";
+      }
+      if (studentRadarCard) studentRadarCard.classList.toggle("hidden", currentMode !== "student");
+      if (abilityNarrativeCard) abilityNarrativeCard.classList.toggle("hidden", currentMode !== "student");
+      if (classInsightsCard) classInsightsCard.classList.toggle("hidden", currentMode !== "class");
+      if (currentMode === "class" && keywordInput && !text(keywordInput.value || "").trim() && Array.isArray(state.teacherManagedClasses) && state.teacherManagedClasses.length === 1) {
+        keywordInput.value = state.teacherManagedClasses[0];
+      }
+    }
+
+    function renderHtmlFallbackChart(containerId, message) {
+      const node = $(containerId);
+      if (!node) return;
+      node.innerHTML = `<div class="empty-chart">${escapeHtml(text(message || "暂无可展示数据"))}</div>`;
+    }
+
+    function renderPlotlyEmptyChart(containerId, title, message, minY = 10) {
+      if (typeof Plotly === "undefined") {
+        renderHtmlFallbackChart(containerId, `${title}\n${message}`);
+        return;
+      }
+      Plotly.react(containerId, [], {
+        title: { text: title, font: { size: 14, color: "#1e293b" } },
+        paper_bgcolor: "#fff",
+        plot_bgcolor: "#fff",
+        xaxis: { visible: false },
+        yaxis: { visible: false, range: [0, minY] },
+        annotations: [{
+          text: message,
+          showarrow: false,
+          x: 0.5,
+          y: 0.5,
+          xref: "paper",
+          yref: "paper",
+          font: { size: 13, color: "#64748b" },
+          align: "center",
+        }],
+        margin: { l: 24, r: 24, t: 50, b: 24 },
+      }, { displayModeBar: false, responsive: true });
+    }
+
+    function setStatsRefreshing(isRefreshing, stage = "") {
+      const btn = $("refreshStatsBtn");
+      const cards = [
+        "chartScoreDistCard",
+        "chartDimAvgCard",
+        "chartRuleTop5Card",
+        "studentRadarCard",
+        "classInsightsCard",
+        "abilityNarrativeCard",
+      ].map(id => $(id)).filter(Boolean);
+      const metrics = Array.from(document.querySelectorAll("#tab-stats .metric"));
+      [...cards, ...metrics].forEach(node => node.classList.toggle("stats-loading", Boolean(isRefreshing)));
+      if (!btn) return;
+      btn.disabled = Boolean(isRefreshing);
+      btn.innerHTML = isRefreshing
+        ? `<span class="stats-loading-text"><span class="stats-loading-dot"></span>${escapeHtml(text(stage || "正在刷新"))}</span>`
+        : "刷新统计";
+    }
+
+    function shortPause(ms = 140) {
+      return new Promise(resolve => window.setTimeout(resolve, ms));
+    }
+
+    function resizePlotIfReady(id) {
+      if (typeof Plotly === "undefined") return;
+      const node = $(id);
+      if (!node) return;
+      const chartReady = node.querySelector(".plot-container, .svg-container, .main-svg");
+      if (!chartReady) return;
+      try { Plotly.Plots.resize(node); } catch (_e) {}
+    }
+
+    function resizeStatsPlotsSoon() {
+      window.setTimeout(() => {
+        ["chartScoreDist", "chartDimAvg", "chartRuleTop5", "chartStudentRadar"].forEach(resizePlotIfReady);
+      }, 80);
+    }
+
+    function filteredStatsRows() {
+      const mode = text($("statsMode").value || "all");
+      const rows = Array.isArray(state.submissionsRows) ? state.submissionsRows : [];
+      if (mode === "student") {
+        const keyword = text($("statsStudentKeyword").value || "").trim().toLowerCase();
+        if (!keyword) return [];
+        return rows.filter(r => {
+          const student = r.student_info || {};
+          return text(student.student_id).toLowerCase() === keyword || text(student.name).toLowerCase().includes(keyword);
+        });
+      }
+      if (mode === "class") {
+        const keyword = text($("statsStudentKeyword").value || "").trim().toLowerCase();
+        if (!keyword) return [];
+        return rows.filter(r => text(((r.student_info || {}).class) || "").trim().toLowerCase() === keyword);
+      }
+      if (mode === "project") {
+        const pid = text($("statsProjectSelect").value || "").trim();
+        if (!pid) return [];
+        return rows.filter(r => text(r.project_id) === pid);
+      }
+      return rows;
+    }
+    function clampScore(value, min = 0, max = 10) {
+      const num = Number(value || 0);
+      if (Number.isNaN(num)) return min;
+      return Math.max(min, Math.min(max, num));
+    }
+    function mean(arr) {
+      const nums = Array.isArray(arr) ? arr.map(v => Number(v || 0)).filter(v => Number.isFinite(v)) : [];
+      if (!nums.length) return 0;
+      return nums.reduce((a, b) => a + b, 0) / nums.length;
+    }
+    function extractIssueStatsFromRows(rows) {
+      let high = 0;
+      let midHigh = 0;
+      let total = 0;
+      rows.forEach(row => {
+        const issues = Array.isArray(((row.system_output || {}).consistency_issues)) ? ((row.system_output || {}).consistency_issues) : [];
+        issues.forEach(item => {
+          total += 1;
+          const severity = text(item.severity || "");
+          if (severity === "高") high += 1;
+          if (severity === "中高") midHigh += 1;
+        });
+      });
+      return { high, midHigh, total };
+    }
+    function buildStudentAbilityProfileFromRows(rows) {
+      if (!Array.isArray(rows) || !rows.length) return null;
+      const versions = [...rows].sort((a, b) => {
+        const ta = text((a.artifact_info || {}).submit_time || "");
+        const tb = text((b.artifact_info || {}).submit_time || "");
+        if (ta === tb) return Number((a.artifact_info || {}).version || 0) - Number((b.artifact_info || {}).version || 0);
+        return ta.localeCompare(tb);
+      });
+      const latest = versions[versions.length - 1] || {};
+      const student = latest.student_info || {};
+      const dimSeries = {};
+      const statDims = getDimensionNames(latest);
+      statDims.forEach(name => { dimSeries[name] = []; });
+      const totals = [];
+      let feedbackCount = 0;
+      versions.forEach(row => {
+        const dimMap = ((((row.system_output || {}).initial_score || {}).dimension_scores) || {});
+        statDims.forEach(name => { dimSeries[name].push(Number(dimMap[name] || 0)); });
+        totals.push(Number((((row.system_output || {}).initial_score || {}).weighted_total_100) || 0));
+        if (text(((row.teacher_feedback || {}).feedback_content) || "").trim()) feedbackCount += 1;
+      });
+      const avgDims = {};
+      statDims.forEach(name => { avgDims[name] = Number(mean(dimSeries[name]).toFixed(2)); });
+      const avgTotal100 = Number(mean(totals).toFixed(2));
+      const issueStats = extractIssueStatsFromRows(versions);
+      const issuePenalty = (issueStats.high * 0.48) + (issueStats.midHigh * 0.28) + (Math.max(0, issueStats.total - issueStats.high - issueStats.midHigh) * 0.12);
+      const consistencyHealth = clampScore(10 - (issuePenalty / Math.max(1, versions.length)));
+      const iterationPower = clampScore(5.6 + (Math.log2(versions.length + 1) * 1.35));
+      const feedbackAdoption = clampScore((feedbackCount / Math.max(1, versions.length)) * 10);
+
+      const abilityMap = {
+        "问题洞察力": clampScore((((avgDims["痛点发现"] || 0) * 0.52) + ((avgDims["用户画像"] || 0) * 0.22) + (consistencyHealth * 0.26))),
+        "证据论证力": clampScore((((avgDims["证据强度"] || 0) * 0.72) + ((avgDims["市场规模"] || 0) * 0.08) + (consistencyHealth * 0.2))),
+        "商业推演力": clampScore((((avgDims["商业模式"] || 0) * 0.44) + ((avgDims["单位经济"] || 0) * 0.28) + ((avgDims["竞争与替代"] || 0) * 0.14) + ((avgDims["价值主张"] || 0) * 0.14))),
+        "执行迭代力": clampScore((((avgDims["团队与执行"] || 0) * 0.68) + (iterationPower * 0.22) + (feedbackAdoption * 0.1))),
+        "答辩表达力": clampScore((((avgTotal100 / 10) * 0.56) + ((avgDims["团队与执行"] || 0) * 0.22) + ((avgDims["证据强度"] || 0) * 0.22))),
+      };
+      const reasonMap = {
+        "问题洞察力": `痛点发现均分 ${(avgDims["痛点发现"] || 0).toFixed(2)}，用户画像均分 ${(avgDims["用户画像"] || 0).toFixed(2)}，一致性健康度 ${consistencyHealth.toFixed(2)}。`,
+        "证据论证力": `证据强度均分 ${(avgDims["证据强度"] || 0).toFixed(2)}，并结合一致性健康度 ${consistencyHealth.toFixed(2)}。`,
+        "商业推演力": `商业模式均分 ${(avgDims["商业模式"] || 0).toFixed(2)}，单位经济均分 ${(avgDims["单位经济"] || 0).toFixed(2)}。`,
+        "执行迭代力": `团队与执行均分 ${(avgDims["团队与执行"] || 0).toFixed(2)}，迭代指数 ${iterationPower.toFixed(2)}。`,
+        "答辩表达力": `综合总分均值 ${avgTotal100.toFixed(2)}/100，并参考团队与证据表达质量。`,
+      };
+      const basisMap = {
+        "问题洞察力": "计算口径：0.52*痛点发现 + 0.22*用户画像 + 0.26*一致性健康度",
+        "证据论证力": "计算口径：0.72*证据强度 + 0.08*市场规模 + 0.20*一致性健康度",
+        "商业推演力": "计算口径：0.44*商业模式 + 0.28*单位经济 + 0.14*竞争与替代 + 0.14*价值主张",
+        "执行迭代力": "计算口径：0.68*团队与执行 + 0.22*迭代指数 + 0.10*反馈吸收度",
+        "答辩表达力": "计算口径：0.56*总分归一 + 0.22*团队与执行 + 0.22*证据强度",
+      };
+
+      return {
+        studentName: text(student.name || ""),
+        studentId: text(student.student_id || ""),
+        values: ABILITY_DIMENSIONS.map(name => Number(abilityMap[name].toFixed(2))),
+        reasons: ABILITY_DIMENSIONS.map(name => reasonMap[name]),
+        basis: ABILITY_DIMENSIONS.map(name => basisMap[name]),
+        explain_map: ABILITY_DIMENSIONS.reduce((acc, name, idx) => {
+          acc[name] = {
+            score: Number(abilityMap[name].toFixed(2)),
+            reason: reasonMap[name],
+            basis: basisMap[name],
+            rank: idx + 1,
+          };
+          return acc;
+        }, {}),
+      };
+    }
+    function getActiveStudentAbilityProfile() {
+      if (state.studentAbilityProfile && state.studentAbilityProfile.values) return state.studentAbilityProfile;
+      const record = state.activeRecord;
+      if (!record) return null;
+      const student = record.student_info || {};
+      const sid = text(student.student_id || "").trim();
+      const sname = text(student.name || "").trim();
+      if (!sid && !sname) return null;
+      const rows = (state.submissionsRows || []).filter(item => {
+        const s = item.student_info || {};
+        const currentId = text(s.student_id || "").trim();
+        const currentName = text(s.name || "").trim();
+        if (sid && currentId) return currentId === sid;
+        if (sname && currentName) return currentName === sname;
+        return false;
+      });
+      return buildStudentAbilityProfileFromRows(rows);
+    }
+    async function fetchStudentAbilityProfile(rows) {
+      state.studentAbilityProfile = null;
+      if (!Array.isArray(rows) || !rows.length) return;
+      const sample = rows[rows.length - 1] || {};
+      const student = sample.student_info || {};
+      const sid = text(student.student_id || "").trim();
+      const sname = text(student.name || "").trim();
+      if (!sid && !sname) return;
+      const payload = {};
+      if (sid) payload.student_id = sid;
+      if (!sid && sname) payload.student_name = sname;
+      const res = await api("/student_ability_profile", "GET", payload);
+      if (res.code === 200 && res.data && res.data.profile && Array.isArray(res.data.profile.values)) {
+        state.studentAbilityProfile = res.data.profile;
+      }
+    }
+    async function fetchClassInsights() {
+      const payload = { actor_role: "teacher", actor_user_id: currentTeacherUserId() };
+      const mode = text($("statsMode").value || "all");
+      const className = mode === "class" ? text($("statsStudentKeyword").value || "").trim() : "";
+      if (mode !== "class") {
+        state.classInsights = null;
+        return;
+      }
+      if (!className) {
+        state.classInsights = null;
+        return;
+      }
+      if (className) payload.class_name = className;
+      const res = await api("/teacher/class_insights", "GET", payload);
+      state.classInsights = (res.code === 200 && res.data) ? res.data : null;
+    }
+    async function fetchInterventionRules() {
+      const res = await api("/teacher/intervention_rules", "GET", {
+        actor_role: "teacher",
+        actor_user_id: currentTeacherUserId(),
+      });
+      state.interventionRules = (res.code === 200 && res.data && Array.isArray(res.data.rules)) ? res.data.rules : [];
+      renderInterventionRules();
+    }
+    function renderInterventionRules() {
+      const rows = Array.isArray(state.interventionRules) ? state.interventionRules : [];
+      $("interventionRulesBoard").innerHTML = rows.length ? rows.map(item => `
+        <div class="card" style="margin:0 0 8px 0;background:#fbfdff;">
+          <div><strong>${escapeHtml(text(item.title || ""))}</strong></div>
+          <div style="margin-top:4px;">作用范围：${escapeHtml(text(item.target_scope || "global"))}</div>
+          <div style="margin-top:4px;">触发规则：${escapeHtml(text(item.trigger_rule_id || "-"))}</div>
+          <div style="margin-top:4px;">问题关键词：${escapeHtml((Array.isArray(item.question_keywords) ? item.question_keywords : []).join("、") || "-")}</div>
+          <div style="margin-top:4px;">干预要求：${escapeHtml(text(item.instruction || ""))}</div>
+          <div class="muted" style="margin-top:4px;">案例：${escapeHtml(text(item.case_hint || "-"))} | 话术：${escapeHtml(text(item.style_hint || "-"))}</div>
+        </div>
+      `).join("") : `<div class="muted">当前暂无教师干预策略。</div>`;
+    }
+    async function saveInterventionRule() {
+      const title = text($("interventionTitle").value || "").trim();
+      const instruction = text($("interventionInstruction").value || "").trim();
+      if (!title || !instruction) {
+        setStatus("interventionStatus", "标题和干预要求不能为空", "error");
+        return;
+      }
+      const targetScopeRaw = text($("interventionTargetScope").value || "").trim();
+      const fallbackClass = Array.isArray(state.teacherManagedClasses) && state.teacherManagedClasses.length === 1 ? `class:${state.teacherManagedClasses[0]}` : "global";
+      const payload = {
+        actor_role: "teacher",
+        actor_user_id: currentTeacherUserId(),
+        title,
+        trigger_rule_id: text($("interventionTriggerRuleId").value || "").trim(),
+        question_keywords: text($("interventionKeywords").value || "").trim(),
+        target_scope: targetScopeRaw || fallbackClass,
+        instruction,
+        case_hint: text($("interventionCaseHint").value || "").trim(),
+        style_hint: text($("interventionStyleHint").value || "").trim(),
+      };
+      const res = await api("/teacher/intervention_rules", "POST", payload);
+      if (res.code !== 200) {
+        setStatus("interventionStatus", text(res.msg || "保存失败"), "error");
+        return;
+      }
+      setStatus("interventionStatus", "干预策略已保存，学生端将实时应用", "ok");
+      await fetchInterventionRules();
+    }
+    function renderClassInsights() {
+      const data = state.classInsights;
+      if (!data) {
+        $("classInsightsBoard").innerHTML = `<div class="muted">切换到“某一班级的全部项目”模式后，这里会展示班级覆盖概览、共性错误、高风险项目和教学干预建议。</div>`;
+        return;
+      }
+      const coverage = Array.isArray(data.coverage_summary) ? data.coverage_summary : [];
+      const mistakes = Array.isArray(data.top_5_common_mistakes) ? data.top_5_common_mistakes : [];
+      const riskProjects = Array.isArray(data.high_risk_projects) ? data.high_risk_projects : [];
+      const interventions = Array.isArray(data.teaching_interventions) ? data.teaching_interventions : [];
+      const stats = data.statistics || {};
+      const freq = stats.rule_trigger_frequency || {};
+      const freqEntries = Object.entries(freq).sort((a, b) => Number(b[1] || 0) - Number(a[1] || 0)).slice(0, 8);
+      $("classInsightsBoard").innerHTML = `
+        <div><strong>班级范围：</strong>${escapeHtml(text(data.class_name || "全部班级"))}</div>
+        <div style="margin-top:8px;"><strong>班级知识覆盖概览</strong></div>
+        <div class="table-wrap" style="margin-top:6px;">
+          <table class="table">
+            <thead><tr><th>维度</th><th>掌握率</th><th>均分</th></tr></thead>
+            <tbody>
+              ${coverage.map(item => `<tr><td>${escapeHtml(text(item.dimension || ""))}</td><td>${escapeHtml(text(item.mastery_rate || 0))}%</td><td>${escapeHtml(text(item.avg_score_10 || 0))}/10</td></tr>`).join("") || `<tr><td colspan="3" class="muted">暂无数据</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:10px;"><strong>高频共性错误</strong></div>
+        <div style="margin-top:6px;">
+          ${mistakes.map(item => `<div class="card" style="margin:0 0 8px 0;"><div><strong>${escapeHtml(text(item.rule_id || ""))} | ${escapeHtml(text(item.mistake_name || ""))}</strong></div><div style="margin-top:4px;">命中次数：${escapeHtml(text(item.count || 0))}</div><div class="muted" style="margin-top:4px;">${escapeHtml(text(item.impact || item.fix_task || ""))}</div></div>`).join("") || `<div class="muted">暂无高频错误</div>`}
+        </div>
+        <div style="margin-top:10px;"><strong>高风险项目</strong></div>
+        <div style="margin-top:6px;">
+          ${riskProjects.map(item => `<div class="card danger-line" style="margin:0 0 8px 0;"><div><strong>${escapeHtml(text(item.project_name || item.project_id || ""))}</strong> | ${escapeHtml(text(item.student_name || ""))}</div><div style="margin-top:4px;">风险指数：${escapeHtml(text(item.risk_index || 0))} | 总分：${escapeHtml(text(item.score_total_100 || 0))}</div><div class="muted" style="margin-top:4px;">原因：${escapeHtml((item.reasons || []).join("、") || "暂无")}</div></div>`).join("") || `<div class="muted">暂无高风险项目</div>`}
+        </div>
+        <div style="margin-top:10px;"><strong>建议教学干预</strong></div>
+        <div style="margin-top:6px;">
+          ${interventions.map(item => `<div class="card" style="margin:0 0 8px 0;background:#fbfdff;"><div><strong>${escapeHtml(text(item.week || ""))} | ${escapeHtml(text(item.theme || ""))}</strong></div><div style="margin-top:4px;">理论课：${escapeHtml(text(item.theory_class || ""))}</div><div style="margin-top:4px;">实践课：${escapeHtml(text(item.practice_class || ""))}</div><div class="muted" style="margin-top:4px;">产出物：${escapeHtml(text(item.expected_output || ""))}</div></div>`).join("") || `<div class="muted">暂无干预建议</div>`}
+        </div>
+        <div style="margin-top:10px;"><strong>统计信息</strong></div>
+        <div class="card" style="margin-top:6px;">
+          <div>项目总数：${escapeHtml(text(stats.total_projects || 0))}</div>
+          <div>Rubric 平均分：${escapeHtml(text(stats.average_rubric_score || 0))}</div>
+          <div style="margin-top:6px;">规则触发频次：</div>
+          <div class="insight-chip-row">
+            ${freqEntries.length ? freqEntries.map(([ruleId, count]) => `<span class="insight-chip">${escapeHtml(ruleId)} · ${escapeHtml(String(count))}</span>`).join("") : `<span class="muted">暂无规则触发统计</span>`}
+          </div>
+        </div>
+      `;
+    }
+    function renderAbilityNarrative(profile, mode) {
+      try {
+        if (mode !== "student") {
+          $("abilityNarrative").innerHTML = `<div class="muted">切换到“某学生的全部项目”模式后，这里会展示三轮对话诊断、学生原话引用和结构化学习轨迹。</div>`;
+          return;
+        }
+        if (!profile || !Array.isArray(profile.values)) {
+          $("abilityNarrative").innerHTML = `<div class="muted">当前未获取到该学生的能力画像数据。</div>`;
+          return;
+        }
+        const rounds = Array.isArray(profile.conversation_rounds) ? profile.conversation_rounds : [];
+        const quotes = Array.isArray(profile.quoted_evidence) ? profile.quoted_evidence : [];
+        const trajectory = Array.isArray(profile.learning_trajectory) ? profile.learning_trajectory : [];
+        const lowest = Array.isArray(profile.labels) && Array.isArray(profile.values)
+          ? profile.labels.map((name, idx) => ({ name, value: Number(profile.values[idx] || 0) })).sort((a, b) => a.value - b.value).slice(0, 2)
+          : [];
+        const trajectoryHtml = trajectory.length ? trajectory.map(item => {
+          const evidenceText = Array.isArray(item && item.evidence) ? item.evidence.map(v => text(v)).filter(Boolean).join("、") : "";
+          const versionText = Number((item && item.version) || 0) ? ` | V${escapeHtml(text(item.version || ""))}` : "";
+          return `
+              <div class="card" style="margin:0 0 8px 0;background:#fcfdff;">
+                <div><strong>${escapeHtml(text((item && (item.node_label || item.workflow_label || item.task_label)) || "学习节点"))}</strong> | ${escapeHtml(text((item && item.task_label) || "-"))}</div>
+                <div class="muted" style="margin-top:4px;">${escapeHtml(text((item && item.created_at) || "-"))} | ${escapeHtml(text((item && item.source_agent) || "-"))} | ${escapeHtml(text((item && (item.project_name || item.project_id)) || "未关联项目"))}${versionText}</div>
+                ${text(item && item.question || "").trim() ? `<div style="margin-top:4px;">任务：${escapeHtml(text(item.question || ""))}</div>` : ""}
+                <div class="muted" style="margin-top:4px;">证据：${escapeHtml(evidenceText || "暂无结构化证据")}</div>
+                ${text(item && item.answer_preview || "").trim() ? `<div class="muted" style="margin-top:4px;">结果：${escapeHtml(text(item.answer_preview || ""))}</div>` : ``}
+              </div>
+            `;
+        }).join("") : `<div class="muted">当前还没有可展示的学习轨迹。</div>`;
+        $("abilityNarrative").innerHTML = `
+          <div><strong>画像口径：</strong>${escapeHtml(text(profile.ability_method || "score_only"))} | <strong>学生轮次：</strong>${escapeHtml(text(profile.conversation_turns || 0))}</div>
+          <div style="margin-top:6px;"><strong>优先关注能力：</strong>${lowest.length ? escapeHtml(lowest.map(item => `${item.name}(${item.value.toFixed(2)})`).join("、")) : "暂无"}</div>
+          <div style="margin-top:10px;">
+            ${rounds.length ? rounds.map(item => `
+              <div class="card" style="margin:0 0 8px 0;background:#fbfdff;">
+                <div><strong>${escapeHtml(text(item.title || item.key || "对话轮次"))}</strong></div>
+                <div style="margin-top:4px;">${escapeHtml(text(item.diagnosis || "暂无诊断"))}</div>
+                <div class="muted" style="margin-top:4px;">原话：${escapeHtml(text(item.quote || "未提取"))}</div>
+                <div class="muted">定位：V${escapeHtml(text(item.version || "-"))} / 第 ${escapeHtml(text(item.turn_index || "-"))} 轮 / 分数 ${escapeHtml(Number(item.score_0_10 || 0).toFixed(2))}</div>
+              </div>
+            `).join("") : `<div class="muted">当前没有足够的三轮对话历史。</div>`}
+          </div>
+          <div style="margin-top:10px;">
+            <strong>学生原话引用</strong>
+            <div style="margin-top:6px;">
+              ${quotes.length ? quotes.slice(0, 3).map(item => `
+                <div class="card" style="margin:0 0 8px 0;">
+                  <div><strong>${escapeHtml(text(item.round || "对话轮次"))}</strong></div>
+                  <div style="margin-top:4px;">“${escapeHtml(text(item.quote || ""))}”</div>
+                  <div class="muted" style="margin-top:4px;">V${escapeHtml(text(item.version || "-"))} / 第 ${escapeHtml(text(item.turn_index || "-"))} 轮</div>
+                </div>
+              `).join("") : `<div class="muted">暂无可引用的学生原话。</div>`}
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <strong>学习轨迹</strong>
+            <div class="muted" style="margin-top:4px;">自动记录学生在不同节点做了什么任务、调用了什么证据，以及产出了什么结果。</div>
+            <div style="margin-top:6px;">${trajectoryHtml}</div>
+          </div>
+        `;
+      } catch (_err) {
+        $("abilityNarrative").innerHTML = `<div class="muted">学习轨迹叙事渲染失败，已跳过该区域。</div>`;
+      }
+    }
+    function renderStatsCharts(rows) {
+      const totals = rows.map(r => Number((((r.system_output || {}).initial_score || {}).weighted_total_100 || 0)));
+      const avg = totals.length ? totals.reduce((a, b) => a + b, 0) / totals.length : 0;
+      const feedbackCount = rows.filter(r => text(((r.teacher_feedback || {}).feedback_content || "")).trim()).length;
+      const riskCount = rows.filter(r => {
+        const issues = Array.isArray(((r.system_output || {}).consistency_issues)) ? ((r.system_output || {}).consistency_issues) : [];
+        return issues.some(item => text(item.severity) === "高");
+      }).length;
+      $("statsCount").textContent = String(rows.length);
+      $("statsAvgScore").textContent = avg.toFixed(2);
+      $("statsFeedbackRate").textContent = rows.length ? `${((feedbackCount / rows.length) * 100).toFixed(1)}%` : "0%";
+      $("statsRiskRate").textContent = rows.length ? `${((riskCount / rows.length) * 100).toFixed(1)}%` : "0%";
+
+      const mode = text($("statsMode").value || "all");
+      setStatsModeUI(mode);
+      renderClassInsights();
+      if (mode === "student") {
+        const radar = state.studentAbilityProfile || buildStudentAbilityProfileFromRows(rows);
+        try {
+          renderAbilityNarrative(radar, mode);
+        } catch (_err) {
+          $("abilityNarrative").innerHTML = `<div class="muted">学情叙事区域渲染失败，但图表统计仍可继续显示。</div>`;
+        }
+      } else {
+        try {
+          renderAbilityNarrative(null, mode);
+        } catch (_err) {
+          $("abilityNarrative").innerHTML = `<div class="muted">学情叙事区域渲染失败，但图表统计仍可继续显示。</div>`;
+        }
+      }
+
+      if (typeof Plotly === "undefined") {
+        renderHtmlFallbackChart("chartScoreDist", "图表组件未加载，暂时无法展示总分分布。");
+        renderHtmlFallbackChart("chartDimAvg", "图表组件未加载，暂时无法展示维度平均分。");
+        renderHtmlFallbackChart("chartRuleTop5", "图表组件未加载，暂时无法展示规则命中情况。");
+        if (mode === "student") {
+          renderHtmlFallbackChart("chartStudentRadar", "图表组件未加载，暂时无法展示学生能力雷达图。");
+        } else {
+          $("chartStudentRadar").innerHTML = "";
+        }
+        return;
+      }
+
+      if (!rows.length) {
+        renderPlotlyEmptyChart("chartScoreDist", "总分分布与离散程度", "当前筛选范围内暂无可统计的提交版本。", 100);
+        renderPlotlyEmptyChart("chartDimAvg", "维度平均分排序", "当前筛选范围内暂无维度数据。");
+        renderPlotlyEmptyChart("chartRuleTop5", "一致性规则命中 Top5", "当前筛选范围内暂无规则命中记录。", 5);
+        if (mode === "student") {
+          renderPlotlyEmptyChart("chartStudentRadar", "学生能力五维雷达图", "当前学生暂无可用能力画像。");
+        } else {
+          Plotly.purge("chartStudentRadar");
+          $("chartStudentRadar").innerHTML = "";
+        }
+        return;
+      }
+
+      const meanScore = avg;
+      const scoreBuckets = [
+        { label: "90分及以上", count: totals.filter(v => v >= 90).length, color: "#0f4aa1" },
+        { label: "80-89分", count: totals.filter(v => v >= 80 && v < 90).length, color: "#2f6fc0" },
+        { label: "70-79分", count: totals.filter(v => v >= 70 && v < 80).length, color: "#5b95df" },
+        { label: "60-69分", count: totals.filter(v => v >= 60 && v < 70).length, color: "#8dc0f3" },
+        { label: "60分以下", count: totals.filter(v => v < 60).length, color: "#cfe5ff" },
+      ].filter(item => item.count > 0);
+      Plotly.react("chartScoreDist", [{
+        type: "pie",
+        labels: scoreBuckets.map(item => item.label),
+        values: scoreBuckets.map(item => item.count),
+        hole: 0.62,
+        sort: false,
+        direction: "clockwise",
+        marker: {
+          colors: scoreBuckets.map(item => item.color),
+          line: { color: "#ffffff", width: 2 },
+        },
+        textinfo: "label+percent",
+        textposition: "outside",
+        hovertemplate: "%{label}<br>版本数：%{value}<br>占比：%{percent}<extra></extra>",
+      }], {
+        title: { text: "总分分布", font: { size: 14, color: "#1e293b" } },
+        annotations: [
+          {
+            x: 0.5, y: 0.5, xref: "paper", yref: "paper",
+            text: `平均分<br><span style="font-size:24px;"><b>${meanScore.toFixed(1)}</b></span>`,
+            showarrow: false,
+            font: { size: 13, color: "#0f4aa1" },
+            align: "center",
+          },
+        ],
+        paper_bgcolor: "#fff",
+        plot_bgcolor: "#fff",
+        margin: { l: 32, r: 32, t: 56, b: 32 },
+        showlegend: false,
+        transition: { duration: 520, easing: "cubic-in-out" },
+      }, { displayModeBar: false, responsive: true });
+
+      const dimsForStats = getDimensionNames(state.activeRecord || rows[0] || null);
+      const dimAvg = dimsForStats.map(name => {
+        const arr = rows.map(r => Number(((((r.system_output || {}).initial_score || {}).dimension_scores || {})[name] || 0)));
+        const avgValue = arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+        return { name, value: Number(avgValue.toFixed(2)) };
+      }).sort((a, b) => b.value - a.value);
+      const dimStemX = [];
+      const dimStemY = [];
+      dimAvg.forEach(item => {
+        dimStemX.push(0, item.value, null);
+        dimStemY.push(item.name, item.name, null);
+      });
+      Plotly.react("chartDimAvg", [
+        {
+          x: dimAvg.map(item => item.value),
+          y: dimAvg.map(item => item.name),
+          mode: "markers",
+          type: "scatter",
+          marker: {
+            color: dimAvg.map(item => item.value),
+            colorscale: [
+              [0, "#dbeafe"],
+              [0.5, "#60a5fa"],
+              [1, "#0f4aa1"],
+            ],
+            cmin: 0,
+            cmax: 10,
+            size: 14,
+            line: { color: "#ffffff", width: 1.5 },
+          },
+          hovertemplate: "%{y}：%{x:.2f}/10<extra></extra>",
+          showlegend: false,
+        },
+        {
+          x: dimStemX,
+          y: dimStemY,
+          mode: "lines",
+          type: "scatter",
+          line: { color: "rgba(96,165,250,0.48)", width: 4 },
+          hoverinfo: "skip",
+          showlegend: false,
+        },
+      ], {
+        title: { text: "维度平均分排序", font: { size: 14, color: "#1e293b" } },
+        xaxis: { range: [0, 10], gridcolor: "#edf2f7", title: "平均分 /10" },
+        yaxis: { automargin: true, categoryorder: "array", categoryarray: dimAvg.map(item => item.name).reverse() },
+        paper_bgcolor: "#fff",
+        plot_bgcolor: "#fff",
+        margin: { l: 110, r: 30, t: 52, b: 40 },
+        transition: { duration: 520, easing: "cubic-in-out" },
+      }, { displayModeBar: false, responsive: true });
+
+      const ruleCounter = {};
+      rows.forEach(r => {
+        const issues = Array.isArray(((r.system_output || {}).consistency_issues)) ? ((r.system_output || {}).consistency_issues) : [];
+        issues.forEach(item => {
+          const rid = text(item.rule_id || "").trim();
+          if (!rid) return;
+          ruleCounter[rid] = (ruleCounter[rid] || 0) + 1;
+        });
+      });
+      const topRules = Object.entries(ruleCounter).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      if (!topRules.length) {
+        renderPlotlyEmptyChart("chartRuleTop5", "一致性规则命中 Top5", "当前筛选范围内暂无规则命中记录。", 5);
+      } else {
+        const rankedRules = [...topRules].reverse();
+        const rankColors = ["#cfe5ff", "#9ecbff", "#6baef7", "#357fd4", "#0f4aa1"];
+        Plotly.react("chartRuleTop5", [{
+          x: rankedRules.map(x => x[1]),
+          y: rankedRules.map(([ruleId], idx) => `Top${rankedRules.length - idx} · ${ruleId}`),
+          type: "bar",
+          orientation: "h",
+          marker: {
+            color: rankColors.slice(0, rankedRules.length),
+            line: { color: "#dbe4f0", width: 1 },
+          },
+          text: rankedRules.map(x => `${x[1]} 次`),
+          textposition: "outside",
+          cliponaxis: false,
+          hovertemplate: "%{y}<br>命中：%{x}<extra></extra>",
+        }], {
+          title: { text: "一致性规则命中 Top5", font: { size: 14, color: "#1e293b" } },
+          xaxis: { gridcolor: "#edf2f7", title: "命中次数" },
+          yaxis: { automargin: true },
+          paper_bgcolor: "#fff",
+          plot_bgcolor: "#fff",
+          margin: { l: 110, r: 40, t: 48, b: 45 },
+          transition: { duration: 520, easing: "cubic-in-out" },
+        }, { displayModeBar: false, responsive: true });
+      }
+
+      if (mode === "student") {
+        const radar = state.studentAbilityProfile || buildStudentAbilityProfileFromRows(rows);
+        if (!radar) {
+          renderPlotlyEmptyChart("chartStudentRadar", "学生能力五维雷达图", "当前学生暂无可用能力画像。");
+        } else {
+          const theta = [...ABILITY_DIMENSIONS, ABILITY_DIMENSIONS[0]];
+          const rvals = [...radar.values, radar.values[0]];
+          const texts = [...(radar.reasons || []), (radar.reasons || [])[0] || ""];
+          const customdata = texts.map((reason) => [reason]);
+          Plotly.react("chartStudentRadar", [{
+            type: "scatterpolar", theta, r: rvals, fill: "toself",
+            line: { color: "#0f4aa1", width: 2.5 }, fillcolor: "rgba(29,140,242,0.22)", marker: { color: "#0f4aa1", size: 7 },
+            customdata,
+            hovertemplate: "<b>%{theta}</b><br>能力得分：%{r:.2f}/10<br>解析：%{customdata[0]}<extra></extra>",
+            hoverlabel: { bgcolor: "#ffffff", bordercolor: "#d8e2ee", font: { color: "#0f172a", size: 12 }, align: "left" },
+          }], {
+            title: { text: `学生能力五维雷达图：${radar.studentName || "未知学生"} ${radar.studentId ? `(${radar.studentId})` : ""}`, font: { size: 14, color: "#1e293b" } },
+            polar: { radialaxis: { visible: true, range: [0, 10], gridcolor: "#edf2f7" } },
+            paper_bgcolor: "#fff",
+            plot_bgcolor: "#fff",
+            margin: { l: 45, r: 30, t: 55, b: 35 },
+            showlegend: false,
+            transition: { duration: 520, easing: "cubic-in-out" },
+          }, { displayModeBar: false, responsive: true });
+        }
+      } else {
+        Plotly.purge("chartStudentRadar");
+        $("chartStudentRadar").innerHTML = "";
+      }
+    }
+    async function refreshStats() {
+      try {
+        setStatsRefreshing(true, "正在拉取数据");
+        await shortPause();
+        await loadTeacherProfile();
+        const res = await api("/teacher/submissions", "GET", {
+          actor_role: "teacher",
+          actor_user_id: currentTeacherUserId(),
+        });
+        state.submissionsRows = (res.code === 200 && res.data && Array.isArray(res.data.records)) ? res.data.records : [];
+        const mode = text($("statsMode").value || "all");
+        setStatsModeUI(mode);
+        $("statsScopeText").textContent = mode === "student"
+          ? "当前范围：某学生的全部项目"
+          : mode === "class"
+            ? "当前范围：某一班级的全部项目"
+            : mode === "project"
+              ? "当前范围：某项目的全部版本"
+              : "当前范围：全部已提交版本";
+        const rows = filteredStatsRows();
+        setStatsRefreshing(true, "正在汇总指标");
+        await shortPause(120);
+        if (mode === "student") {
+          await fetchStudentAbilityProfile(rows);
+        } else {
+          state.studentAbilityProfile = null;
+        }
+        setStatsRefreshing(true, mode === "class" ? "正在生成班级洞察" : "正在渲染图表");
+        await shortPause(120);
+        await fetchClassInsights();
+        await fetchInterventionRules();
+        renderStatsCharts(rows);
+        if (!$("tab-stats").classList.contains("hidden")) resizeStatsPlotsSoon();
+      } finally {
+        setStatsRefreshing(false);
+      }
+    }
+
+    async function submitFeedback() {
+      if (!state.activeProjectId || !state.activeVersion) { setStatus("feedbackStatus", "请先选择项目版本", "error"); return; }
+      const dimScores = {};
+      document.querySelectorAll(".dim-score-slider").forEach(el => { dimScores[text(el.getAttribute("data-dim") || "")] = Number(el.value || 0); });
+      const payload = {
+        project_id: state.activeProjectId,
+        version: state.activeVersion,
+        actor_role: "teacher",
+        actor_user_id: currentTeacherUserId(),
+        feedback_content: $("feedbackInput").value || "",
+        dimension_scores: dimScores,
+        design_score: Number($("designScore").value || 0),
+        design_weight: DESIGN_WEIGHT_FIXED,
+        design_comment: "",
+      };
+      setStatus("feedbackStatus", "提交中...");
+      const res = await api("/feedback", "POST", payload);
+      if (res.code !== 200) { setStatus("feedbackStatus", text(res.msg) || "提交失败", "error"); return; }
+      setStatus("feedbackStatus", "教师反馈已保存并回写评分", "ok");
+      await loadVersions();
+      await refreshStats();
+      switchTab("feedback");
+    }
+
+    async function rescoreByCompetitionTemplate() {
+      if (!state.activeProjectId || !state.activeVersion) {
+        setStatus("manageStatus", "请先选择项目版本", "error");
+        return;
+      }
+      const competitionTemplate = text($("teacherCompetitionTemplate").value || "innovation_entrepreneurship").trim();
+      setStatus("manageStatus", "按新赛事口径重评分中...");
+      const res = await api("/score", "POST", {
+        project_id: state.activeProjectId,
+        version: state.activeVersion,
+        actor_role: "teacher",
+        actor_user_id: currentTeacherUserId(),
+        text: "",
+        competition_template: competitionTemplate,
+      });
+      if (res.code !== 200) {
+        setStatus("manageStatus", text(res.msg) || "重评分失败", "error");
+        return;
+      }
+      setStatus("manageStatus", "赛事口径已切换并完成重评分", "ok");
+      await loadVersions();
+      await refreshStats();
+      switchTab("view");
+    }
+    async function submitEvidenceByIndex(idx) {
+      const row = state.evidenceRows[idx];
+      if (!row || !state.activeProjectId || !state.activeVersion) return;
+      const payload = { project_id: state.activeProjectId, version: state.activeVersion, actor_role: "teacher", actor_user_id: currentTeacherUserId(), evidence_id: text(row.evidence_id), verify_status: text($(`evStatus${idx}`).value || "待补充"), review_note: text($(`evNote${idx}`).value || "") };
+      const res = await api("/review_evidence", "POST", payload);
+      if (res.code !== 200) { setStatus("evidenceStatus", text(res.msg) || "审核失败", "error"); return; }
+      setStatus("evidenceStatus", `证据 ${payload.evidence_id} 审核完成`, "ok");
+      await loadVersions();
+      await refreshStats();
+      switchTab("evidence");
+    }
+    async function batchApplyEvidence() {
+      if (!state.activeProjectId || !state.activeVersion) { setStatus("evidenceStatus", "请先选择项目版本", "error"); return; }
+      const status = text($("evidenceBatchStatus").value || "");
+      if (!status) { setStatus("evidenceStatus", "请选择批量状态", "error"); return; }
+      if (!state.evidenceRows.length) { setStatus("evidenceStatus", "当前版本暂无证据", "error"); return; }
+      const payload = { items: state.evidenceRows.map(r => ({ project_id: state.activeProjectId, version: state.activeVersion, actor_role: "teacher", actor_user_id: currentTeacherUserId(), evidence_id: text(r.evidence_id), verify_status: status, review_note: text($("evidenceBatchNote").value || "") })) };
+      setStatus("evidenceStatus", "批量提交中...");
+      const res = await api("/review_evidence_batch", "POST", payload);
+      if (res.code !== 200) { setStatus("evidenceStatus", text(res.msg) || "批量审核失败", "error"); return; }
+      setStatus("evidenceStatus", "批量审核完成", "ok");
+      await loadVersions();
+      await refreshStats();
+      switchTab("evidence");
+    }
+
+    async function deleteVersion() {
+      if (!state.activeProjectId || !state.activeVersion) { setStatus("manageStatus", "请先选择项目版本", "error"); return; }
+      if (!window.confirm(`确认删除 ${state.activeProjectId} 的 V${state.activeVersion} 吗？`)) return;
+      setStatus("manageStatus", "删除版本中...");
+      const res = await api("/project/delete_version", "POST", { project_id: state.activeProjectId, version: state.activeVersion });
+      if (res.code !== 200) { setStatus("manageStatus", text(res.msg) || "删除失败", "error"); return; }
+      setStatus("manageStatus", "版本删除成功", "ok");
+      await loadProjects();
+      await refreshStats();
+    }
+    async function deleteProject() {
+      if (!state.activeProjectId) { setStatus("manageStatus", "请先选择项目", "error"); return; }
+      if (!window.confirm(`确认删除项目 ${state.activeProjectId} 的全部版本吗？`)) return;
+      setStatus("manageStatus", "删除项目中...");
+      const res = await api("/project/delete", "POST", { project_id: state.activeProjectId });
+      if (res.code !== 200) { setStatus("manageStatus", text(res.msg) || "删除失败", "error"); return; }
+      state.activeProjectId = "";
+      state.activeVersion = 0;
+      setStatus("manageStatus", "项目删除成功", "ok");
+      await loadProjects();
+      await refreshStats();
+    }
+    async function deleteStudentProjects() {
+      const studentId = text($("studentDeleteId").value || "").trim();
+      const studentName = text($("studentDeleteName").value || "").trim();
+      if (!studentId && !studentName) { setStatus("manageStatus", "请至少填写学生ID或姓名", "error"); return; }
+      if (!window.confirm("确认删除该学生所有项目吗？此操作不可恢复。")) return;
+      setStatus("manageStatus", "删除学生项目中...");
+      const res = await api("/student/delete_projects", "POST", { student_id: studentId, student_name: studentName });
+      if (res.code !== 200) { setStatus("manageStatus", text(res.msg) || "删除失败", "error"); return; }
+      state.activeProjectId = "";
+      state.activeVersion = 0;
+      setStatus("manageStatus", `删除成功：${text(((res.data || {}).deleted_records) || 0)} 条记录`, "ok");
+      await loadProjects();
+      await refreshStats();
+    }
+    async function clearAllProjects() {
+      const token = text($("clearAllConfirm").value || "").trim();
+      if (token !== "DELETE_ALL") { setStatus("manageStatus", "请输入 DELETE_ALL 作为确认口令", "error"); return; }
+      if (!window.confirm("确认一键删除全部项目数据吗？此操作不可恢复。")) return;
+      setStatus("manageStatus", "正在清空...");
+      const res = await api("/projects/clear_all", "POST", { confirm: token });
+      if (res.code !== 200) { setStatus("manageStatus", text(res.msg) || "清空失败", "error"); return; }
+      state.activeProjectId = "";
+      state.activeVersion = 0;
+      $("clearAllConfirm").value = "";
+      setStatus("manageStatus", "已清空全部项目数据", "ok");
+      await loadProjects();
+      await refreshStats();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tab));
+      ["view", "reasoning", "feedback", "evidence", "stats"].forEach(name => {
+        $(`tab-${name}`).classList.toggle("hidden", name !== tab);
+      });
+      if (tab === "stats") resizeStatsPlotsSoon();
+    }
+    function bindEvents() {
+      document.querySelectorAll(".agent-btn").forEach(btn => btn.addEventListener("click", () => switchAgent(btn.dataset.agent)));
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+      bindIfExists("projectSelect", "change", async (e) => { state.activeProjectId = e.target.value; state.activeVersion = 0; await loadVersions(); });
+      bindIfExists("versionSelect", "change", async () => { state.activeVersion = Number($("versionSelect").value || 0); syncActiveRecord(); await loadEvidence(); renderBoard(); });
+
+      bindIfExists("sendBtn", "click", async () => {
+        const q = $("chatInput").value.trim();
+        if (!q) return;
+        $("chatInput").value = "";
+        setStatus("leftStatus", "生成中...");
+        try { await ask(q); } catch (e) { setStatus("leftStatus", e.message || "请求失败", "error"); }
+      });
+      bindIfExists("chatInput", "keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") $("sendBtn").click(); });
+      bindIfExists("clearChatBtn", "click", () => { state.histories[state.agent] = []; state.sessions[state.agent] = ""; ensureDemoMessages(state.agent); renderChat(); setStatus("leftStatus", "已清空"); });
+
+      bindIfExists("designScore", "input", () => { const label = $("designScoreLabel"); if (label) label.textContent = Number($("designScore").value || 0).toFixed(1); });
+      bindIfExists("feedbackInput", "input", () => {
+        const raw = $("feedbackInput").value || "";
+        if (raw.trim()) {
+          $("feedbackLiveRender").innerHTML = renderMarkdown(raw);
+          $("feedbackLiveRender").classList.remove("hidden");
+        } else {
+          $("feedbackLiveRender").innerHTML = "";
+          $("feedbackLiveRender").classList.add("hidden");
+        }
+      });
+      bindIfExists("submitFeedbackBtn", "click", submitFeedback);
+      bindIfExists("teacherRescoreBtn", "click", rescoreByCompetitionTemplate);
+
+      bindIfExists("evidenceTableWrap", "click", async (evt) => {
+        const target = evt.target;
+        if (!(target instanceof HTMLElement)) return;
+        if (!target.classList.contains("evidence-save-btn")) return;
+        const idx = Number(target.dataset.idx || -1);
+        if (idx < 0) return;
+        await submitEvidenceByIndex(idx);
+      });
+      bindIfExists("evidenceBatchApplyBtn", "click", batchApplyEvidence);
+
+      bindIfExists("deleteVersionBtn", "click", deleteVersion);
+      bindIfExists("deleteProjectBtn", "click", deleteProject);
+      bindIfExists("deleteStudentBtn", "click", deleteStudentProjects);
+      bindIfExists("clearAllBtn", "click", clearAllProjects);
+
+      bindIfExists("refreshStatsBtn", "click", refreshStats);
+      bindIfExists("saveInterventionBtn", "click", saveInterventionRule);
+      bindIfExists("refreshInterventionBtn", "click", fetchInterventionRules);
+      bindIfExists("statsMode", "change", () => { setStatsModeUI($("statsMode").value); refreshStats(); });
+      bindIfExists("statsStudentKeyword", "input", () => {
+        const mode = $("statsMode").value;
+        if (mode === "student" || mode === "class") refreshStats();
+      });
+      bindIfExists("statsProjectSelect", "change", () => { if ($("statsMode").value === "project") refreshStats(); });
+
+      // 团队协作动态
+      bindIfExists("evaluateTeamBtn", "click", evaluateTeamCollaboration);
+      bindIfExists("notificationCloseBtn", "click", closeNotificationModal);
+    }
+    let currentTeamId = "";
+    async function loadTeamInfo(projectId) {
+      if (!projectId) {
+        $("teamActions").style.display = "none";
+        const logEl = $("teamActivityLog");
+        if (logEl) logEl.innerHTML = "<div class='muted'>暂无活动日志</div>";
+        return;
+      }
+      const res = await api(`/team/info_by_project/${encodeURIComponent(projectId)}`, "GET");
+      if (res.code === 200 && res.data) {
+        const team = res.data;
+        currentTeamId = team.team_id || "";
+        $("teamActions").style.display = "block";
+        
+        // 加载活动日志
+        const actRes = await api(`/team/activities/${currentTeamId}`, "GET", { project_id: projectId });
+        if (actRes.code === 200 && actRes.data && Array.isArray(actRes.data.activities)) {
+          if (actRes.data.activities.length === 0) {
+            const logEl = $("teamActivityLog");
+            if (logEl) logEl.innerHTML = "<div class='muted'>暂无活动日志</div>";
+          } else {
+            const logEl = $("teamActivityLog");
+            if (logEl) logEl.innerHTML = actRes.data.activities.map(a => 
+              `<div style="padding:4px 0;border-bottom:1px solid #eee;">
+                <span class="muted">${escapeHtml(a.time || "")}</span>
+                <strong>${escapeHtml(a.action || "")}</strong>
+                <span>${escapeHtml(a.actor || "")}</span>
+                <span class="muted">${escapeHtml(a.detail || "")}</span>
+              </div>`
+            ).join("");
+          }
+        } else {
+          const logEl = $("teamActivityLog");
+          if (logEl) logEl.innerHTML = "<div class='muted'>暂无活动日志</div>";
+        }
+      } else {
+        $("teamActions").style.display = "none";
+        const logEl = $("teamActivityLog");
+        if (logEl) logEl.innerHTML = "<div class='muted'>该项目未关联团队</div>";
+      }
+    }
+
+    async function evaluateTeamCollaboration() {
+      if (!currentTeamId) {
+        alert("请先选择有团队的项目");
+        return;
+      }
+      $("teamEvalResult").innerHTML = "<div class='muted'>评估中...</div>";
+      const res = await api("/team/evaluate_collaboration", "POST", { team_id: currentTeamId });
+      if (res.code === 200 && res.data) {
+        const evalData = res.data;
+        $("teamEvalResult").innerHTML = `
+          <div class="card" style="margin:0;">
+            <div><strong>协作质量评分：</strong>${escapeHtml(text(evalData.collaboration_score || "-"))}/10</div>
+            <div><strong>评估等级：</strong>${escapeHtml(text(evalData.evaluation || "-"))}</div>
+            <div><strong>活跃度：</strong>成员 ${escapeHtml(text(evalData.member_count || 0))} 人 / 项目 ${escapeHtml(text(evalData.project_count || 0))} 个 / 动态 ${escapeHtml(text(evalData.activity_count || 0))} 条</div>
+          </div>
+        `;
+      } else {
+        $("teamEvalResult").innerHTML = `<div class='muted'>评估失败：${escapeHtml(res.msg || "未知错误")}</div>`;
+      }
+    }
+
+    async function bootstrap() {
+      const sessionUser = await fetchTeacherSessionIdentity();
+      if (!sessionUser) {
+        window.location.href = "/teacher-workbench";
+        return;
+      }
+      state.sessionUser = sessionUser;
+      state.teacherUserId = sessionUser.userId;
+      state.teacherUserName = sessionUser.userName;
+      if (window.location.search) {
+        window.history.replaceState({}, "", "/teacher-workbench/app");
+      }
+      await loadRubricConfig();
+      bindEvents();
+      switchAgent("evaluator");
+      switchTab("view");
+      $("feedbackLiveRender").innerHTML = "";
+      $("feedbackLiveRender").classList.add("hidden");
+      ensureDemoMessages("evaluator");
+      renderChat();
+      await loadProjects();
+      await refreshStats();
+      window.setInterval(() => { checkTeacherNotifications().catch(() => {}); }, 30000);
+    }
+    bootstrap();
+  </script>
+</body>
+</html>

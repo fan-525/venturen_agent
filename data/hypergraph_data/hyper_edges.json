@@ -1,0 +1,2642 @@
+[
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "客户 - 价值匹配超边",
+    "status": "closed",
+    "related_nodes": "客户细分、用户画像、价值主张",
+    "reason": "客群和画像明确，价值主张精准贴合乡村文旅导览缺失的痛点，逻辑闭环",
+    "covered_rules": "H1、H18"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "渠道触达超边",
+    "status": "closed",
+    "related_nodes": "客户细分、渠道、增长路径",
+    "reason": "渠道与乡村合作社触达习惯匹配，增长路径虽跳跃但逻辑关联",
+    "covered_rules": "H2、H23"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "定价支付意愿超边",
+    "status": "broken",
+    "related_nodes": "定价策略、支付意愿、收入",
+    "reason": "定价无市场调研支撑，支付意愿无实际购买证据，收入无实际来源",
+    "covered_rules": "H3、H20"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "TAM-SAM-SOM 超边",
+    "status": "closed",
+    "related_nodes": "市场规模、客户细分、渠道",
+    "reason": "市场规模有行业数据，口径清晰，与乡村文旅客群、渠道高度匹配",
+    "covered_rules": "H4"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "需求证据闭环超边",
+    "status": "broken",
+    "related_nodes": "核心假设、调研数据、数据指标、结论",
+    "reason": "调研仅了解需求无产品体验测试，数据指标无实际数据，结论无支撑",
+    "covered_rules": "H5、H15"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "竞品可比超边",
+    "status": "closed",
+    "related_nodes": "竞品对比、客户细分、价值主张",
+    "reason": "对比对象为景区数字导览平台，与乡村文旅客群需求维度一致，逻辑通顺",
+    "covered_rules": "H6、H19"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "创新验证超边",
+    "status": "broken",
+    "related_nodes": "创新点、验证方法、数据指标",
+    "reason": "创新点仅方案无技术成果，验证方法未实际开展，数据指标仅为目标值",
+    "covered_rules": "H7、H13"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "单位经济闭环超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、盈利模型",
+    "reason": "收入和成本有初步估算，盈利模型逻辑通顺，单位经济可成立",
+    "covered_rules": "H8、H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "增长漏斗超边",
+    "status": "broken",
+    "related_nodes": "渠道、增长路径、数据指标",
+    "reason": "增长路径从 1 个试点直接跳跃到全国千个乡村，无区域拓展中间阶段，增长逻辑断裂",
+    "covered_rules": "H9、H23、H24"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "里程碑交付超边",
+    "status": "broken",
+    "related_nodes": "里程碑、关键资源、团队分工",
+    "reason": "全国千个乡村覆盖的里程碑与仅对接 1 个合作社的资源不匹配，无技术团队支撑",
+    "covered_rules": "H10、H16"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "合规伦理超边",
+    "status": "closed",
+    "related_nodes": "合规伦理、授权边界、服务机制",
+    "reason": "有地图数据合法采购和隐私保护说明，授权边界明确，服务机制有流程",
+    "covered_rules": "H11、H25"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "技术资源匹配超边",
+    "status": "broken",
+    "related_nodes": "关键资源、团队分工、创新点",
+    "reason": "技术方案需高精度建模和 AI 语音交互，但团队无技术人员，依赖外包无固定合作，资源无法支撑创新点",
+    "covered_rules": "H12、H16"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "实验设计超边",
+    "status": "broken",
+    "related_nodes": "验证方法、数据指标、样本设计",
+    "reason": "验证方法未开展，样本量不足无对照组，实验设计无效",
+    "covered_rules": "H13"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "路演叙事超边",
+    "status": "closed",
+    "related_nodes": "痛点陈述、价值主张、盈利模型",
+    "reason": "痛点与价值主张高度匹配，盈利模型逻辑通顺，叙事链路完整",
+    "covered_rules": "H14"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "评分证据覆盖超边",
+    "status": "broken",
+    "related_nodes": "调研数据、数据指标、证据附件",
+    "reason": "无技术测试报告、产品原型等核心证据，支撑性弱",
+    "covered_rules": "H15"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "财务健康超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、现金流",
+    "reason": "有收入、成本和现金流的初步测算，节奏清晰，虽为负但可预判",
+    "covered_rules": "H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "供应链依赖超边",
+    "status": "broken",
+    "related_nodes": "供应链、关键资源、备选方案",
+    "reason": "技术外包和地图数据采购无固定合作，无备选方案，存在供应风险",
+    "covered_rules": "H22"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "客户服务超边",
+    "status": "closed",
+    "related_nodes": "客户细分、服务机制、渠道",
+    "reason": "服务机制与乡村景区运营习惯匹配，渠道与服务路径一致",
+    "covered_rules": "H25"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "支付转化超边",
+    "status": "broken",
+    "related_nodes": "支付意愿、定价策略、渠道",
+    "reason": "支付意愿无实际购买证据，定价无支撑，无法实现转化",
+    "covered_rules": "H3、H23"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "落地验证超边",
+    "status": "broken",
+    "related_nodes": "里程碑、调研数据、验证方法",
+    "reason": "试点验证未实际开展，调研数据无产品测试支撑，计划与验证脱节",
+    "covered_rules": "H10、H24"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "商业模式闭环超边",
+    "status": "broken",
+    "related_nodes": "客户细分、价值主张、渠道、收入、成本、关键资源",
+    "reason": "关键资源不足、技术 - 资源不匹配、收入无支撑，商业模式存在短板",
+    "covered_rules": "H1、H2、H3、H8、H12"
+  },
+  {
+    "source_file": "挑战杯 / 乡旅智导.pdf",
+    "edge_type": "项目落地闭环超边",
+    "status": "broken",
+    "related_nodes": "市场规模、盈利模型、增长路径、里程碑、合规伦理、竞品对比",
+    "reason": "增长路径跳跃、技术 - 资源不匹配、验证未开展，落地逻辑断裂",
+    "covered_rules": "H4、H6、H9、H10、H11、H14、H15"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "客户 - 价值匹配超边",
+    "status": "closed",
+    "related_nodes": "客户细分、用户画像、价值主张",
+    "reason": "客群和画像细化，价值主张精准贴合会展公司线上会展的核心需求，链路闭环",
+    "covered_rules": "H1、H18"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "渠道触达超边",
+    "status": "closed",
+    "related_nodes": "客户细分、渠道、增长路径",
+    "reason": "渠道与客群匹配度高，增长路径分阶段且有实际落地，逻辑闭环",
+    "covered_rules": "H2、H23"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "定价支付意愿超边",
+    "status": "closed",
+    "related_nodes": "定价策略、支付意愿、收入",
+    "reason": "定价有市场调研支撑，支付意愿有实际合作证据，收入来源与定价匹配，逻辑闭环",
+    "covered_rules": "H3、H20"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "TAM-SAM-SOM 超边",
+    "status": "closed",
+    "related_nodes": "市场规模、客户细分、渠道",
+    "reason": "市场规模有具体行业数据，口径清晰，与客群、渠道高度匹配，逻辑闭环",
+    "covered_rules": "H4"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "需求证据闭环超边",
+    "status": "closed",
+    "related_nodes": "核心假设、调研数据、数据指标、结论",
+    "reason": "调研数据充足，数据指标有落地支撑，结论由数据直接推导，核心假设验证充分",
+    "covered_rules": "H5、H15"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "竞品可比超边",
+    "status": "closed",
+    "related_nodes": "竞品对比、客户细分、价值主张",
+    "reason": "从技术 / 价格 / 服务三维度详细对比，与客群需求维度一致，差异化优势明显",
+    "covered_rules": "H6、H19"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "创新验证超边",
+    "status": "closed",
+    "related_nodes": "创新点、验证方法、数据指标",
+    "reason": "创新点有实际数据验证，验证方法为试点前后对比，指标量化，逻辑闭环",
+    "covered_rules": "H7、H13"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "单位经济闭环超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、盈利模型",
+    "reason": "收入和成本有粗略测算，盈利模型逻辑通顺，单位客户利润贡献清晰",
+    "covered_rules": "H8、H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "增长漏斗超边",
+    "status": "closed",
+    "related_nodes": "渠道、增长路径、数据指标",
+    "reason": "渠道有效，增长路径分阶段，有参展转化率等指标支撑转化效果，逻辑闭环",
+    "covered_rules": "H9、H23、H24"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "里程碑交付超边",
+    "status": "closed",
+    "related_nodes": "里程碑、关键资源、团队分工",
+    "reason": "里程碑有实际落地，资源和团队分工与阶段目标高度匹配，可交付",
+    "covered_rules": "H10、H16"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "合规伦理超边",
+    "status": "closed",
+    "related_nodes": "合规伦理、授权边界、服务机制",
+    "reason": "合规规范明确，有授权协议，服务机制流程清晰，逻辑闭环",
+    "covered_rules": "H11、H25"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "技术资源匹配超边",
+    "status": "closed",
+    "related_nodes": "关键资源、团队分工、创新点",
+    "reason": "团队和资源能充分支撑创新点实现，技术与资源高度匹配",
+    "covered_rules": "H12、H16"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "实验设计超边",
+    "status": "closed",
+    "related_nodes": "验证方法、数据指标、样本设计",
+    "reason": "验证方法科学，指标量化，样本设计有对照组且类型全面，构成有效实验",
+    "covered_rules": "H13"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "路演叙事超边",
+    "status": "closed",
+    "related_nodes": "痛点陈述、价值主张、盈利模型",
+    "reason": "痛点与价值主张高度匹配，盈利模型落地性强，叙事链路通顺",
+    "covered_rules": "H14"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "评分证据覆盖超边",
+    "status": "closed",
+    "related_nodes": "调研数据、数据指标、证据附件",
+    "reason": "调研数据、量化指标、合作协议等证据充足，可核验，逻辑闭环",
+    "covered_rules": "H15"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "财务健康超边",
+    "status": "broken",
+    "related_nodes": "收入、成本、现金流",
+    "reason": "成本无详细测算，回款节奏与支出节奏严重不匹配，现金流为负且无缓冲，财务健康性极差",
+    "covered_rules": "H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "供应链依赖超边",
+    "status": "broken",
+    "related_nodes": "供应链、关键资源、备选方案",
+    "reason": "核心 3D 虚拟展厅技术仅依赖单一供应商，无备选方案，存在严重单点依赖",
+    "covered_rules": "H22"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "客户服务超边",
+    "status": "closed",
+    "related_nodes": "客户细分、服务机制、渠道",
+    "reason": "服务机制流程清晰，与会展公司客群匹配，渠道与服务路径一致，逻辑闭环",
+    "covered_rules": "H25"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "支付转化超边",
+    "status": "closed",
+    "related_nodes": "支付意愿、定价策略、渠道",
+    "reason": "支付意愿有证据，定价有市场支撑，渠道能有效实现支付转化，逻辑闭环",
+    "covered_rules": "H3、H23"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "落地验证超边",
+    "status": "closed",
+    "related_nodes": "里程碑、调研数据、验证方法",
+    "reason": "里程碑有实际落地，调研数据和验证方法匹配，计划与验证无脱节",
+    "covered_rules": "H10、H24"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "商业模式闭环超边",
+    "status": "broken",
+    "related_nodes": "客户细分、价值主张、渠道、收入、成本、关键资源",
+    "reason": "收入模型单一、成本无详细测算、核心资源依赖单一供应商，商业模式六要素存在短板",
+    "covered_rules": "H1、H2、H3、H8、H12"
+  },
+  {
+    "source_file": "挑战杯 / 云展视界.pdf",
+    "edge_type": "项目落地闭环超边",
+    "status": "broken",
+    "related_nodes": "市场规模、盈利模型、增长路径、里程碑、合规伦理、竞品对比",
+    "reason": "财务测算缺失、现金流有断裂风险、供应链单点依赖，项目落地的财务和供应链维度存在致命问题",
+    "covered_rules": "H4、H6、H9、H10、H11、H14、H15"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "客户 - 价值匹配超边",
+    "status": "closed",
+    "related_nodes": "客户细分、用户画像、价值主张",
+    "reason": "明确政府 / 文博 / 高校等客群及运营 / 策划负责人画像，价值主张精准贴合其数字空间沉浸差、运维成本高的核心痛点，链路闭环",
+    "covered_rules": "H1、H18"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "渠道触达超边",
+    "status": "closed",
+    "related_nodes": "客户细分、渠道、增长路径",
+    "reason": "获客渠道与政府 / 文博 / 高校的合作习惯匹配，从标杆项目到多领域生态化的增长路径清晰，逻辑闭环",
+    "covered_rules": "H2、H23"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "定价支付意愿超边",
+    "status": "closed",
+    "related_nodes": "定价策略、支付意愿、收入",
+    "reason": "有明确的大中小客户分层定价方式，标杆案例落地与行业意向合作支撑支付意愿，收入来源与定价高度匹配，逻辑闭环",
+    "covered_rules": "H3、H20"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "TAM-SAM-SOM 超边",
+    "status": "closed",
+    "related_nodes": "市场规模、客户细分、渠道",
+    "reason": "市场规模按数字空间赛道精准拆分，口径清晰，与政府 / 文博 / 企业等客群及合作 / 招标渠道高度一致，逻辑闭环",
+    "covered_rules": "H4"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "需求证据闭环超边",
+    "status": "closed",
+    "related_nodes": "核心假设、调研数据、数据指标、结论",
+    "reason": "核心假设为数字文化数字化需求爆发，有上亿人次调研数据和秒级建模 / 万人同服等指标支撑，结论由数据直接推导，链路闭环",
+    "covered_rules": "H5、H15"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "竞品可比超边",
+    "status": "closed",
+    "related_nodes": "竞品对比、客户细分、价值主张",
+    "reason": "对比对象为 VR 视频 / 游戏虚拟化 / AR 应用等同赛道产品，与目标客群的需求维度一致，且明确云交互空间零门槛 / 高交互的差异化优势，逻辑闭环",
+    "covered_rules": "H6、H19"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "创新验证超边",
+    "status": "closed",
+    "related_nodes": "创新点、验证方法、数据指标",
+    "reason": "创新点为云交互空间三大核心技术与数字资产底座，通过国家级项目和标杆案例验证，秒级建模 / 万人同服等指标可量化验证创新效果，逻辑闭环",
+    "covered_rules": "H7、H13"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "单位经济闭环超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、盈利模型",
+    "reason": "明确收入来源与分层定价方式，成本结构清晰，B2B 分层盈利模型可实现单位客户利润贡献，规模化运营摊薄服务器 / 研发成本，逻辑闭环",
+    "covered_rules": "H8、H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "增长漏斗超边",
+    "status": "closed",
+    "related_nodes": "渠道、增长路径、数据指标",
+    "reason": "有合作 / 招标 / 直签渠道，从标杆项目到多领域生态化的增长路径分阶段，研发周期缩短 / 传播人次等指标支撑转化效果，逻辑闭环",
+    "covered_rules": "H9、H23、H24"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "里程碑交付超边",
+    "status": "closed",
+    "related_nodes": "里程碑、关键资源、团队分工",
+    "reason": "各里程碑有数字资产底座 / 服务器集群等资源支撑，团队分工明确且与阶段目标高度匹配，可落地交付，逻辑闭环",
+    "covered_rules": "H10、H16"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "合规伦理超边",
+    "status": "closed",
+    "related_nodes": "合规伦理、授权边界、服务机制",
+    "reason": "明确符合文化数字化 / 政府项目合规规范，数字资产与技术成果有清晰授权边界，配套全流程技术服务与云端响应机制，逻辑闭环",
+    "covered_rules": "H11、H25"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "技术资源匹配超边",
+    "status": "closed",
+    "related_nodes": "关键资源、团队分工、创新点",
+    "reason": "团队为 4-6 年数字表演资深研发团队，数字资产底座 / 服务器集群 / 专家顾问的资源可充分支撑云交互空间三大核心技术的创新实现，逻辑闭环",
+    "covered_rules": "H12、H16"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "实验设计超边",
+    "status": "closed",
+    "related_nodes": "验证方法、数据指标、样本设计",
+    "reason": "有国家级项目实战的验证方法，秒级建模 / 万人同服等精准指标，文博 / 赛事 / 演出多类型样本设计，构成有效实验，逻辑闭环",
+    "covered_rules": "H13"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "路演叙事超边",
+    "status": "closed",
+    "related_nodes": "痛点陈述、价值主张、盈利模型",
+    "reason": "清晰阐述传统数字空间的破屏 / 破圈 / 破壁三大痛点，价值主张精准解决痛点，B2B 分层盈利模型实现商业化闭环，叙事链路通顺",
+    "covered_rules": "H14"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "评分证据覆盖超边",
+    "status": "closed",
+    "related_nodes": "调研数据、数据指标、证据附件",
+    "reason": "关键评分项均有上亿人次调研数据、量化指标、专利 / 案例 / 媒体报道等证据包支撑，可核验，逻辑闭环",
+    "covered_rules": "H15"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "财务健康超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、现金流",
+    "reason": "收入来源稳定，成本结构清晰，项目回款 + 意向订单 + 股权融资保障现金流健康，回款与支出节奏匹配，逻辑闭环",
+    "covered_rules": "H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "供应链依赖超边",
+    "status": "closed",
+    "related_nodes": "供应链、关键资源、备选方案",
+    "reason": "明确核心供应链合作方，自主数字资产底座 + 多专利为关键资源，可替换同级别硬件 / 技术服务商，无单点依赖，逻辑闭环",
+    "covered_rules": "H22"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "客户服务超边",
+    "status": "closed",
+    "related_nodes": "客户细分、服务机制、渠道",
+    "reason": "获客后为大 / 中 / 小客户分别提供定制化服务、数字资产定制和标准化培训，服务路径与合作 / 招标 / 直签渠道高度匹配，逻辑闭环",
+    "covered_rules": "H25"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "支付转化超边",
+    "status": "closed",
+    "related_nodes": "支付意愿、定价策略、渠道",
+    "reason": "客户付费意愿由标杆案例和行业意向合作支撑，定价方式贴合大 / 中 / 小客群需求，合作 / 招标渠道可实现高效支付转化，逻辑闭环",
+    "covered_rules": "H3、H23"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "落地验证超边",
+    "status": "closed",
+    "related_nodes": "里程碑、调研数据、验证方法",
+    "reason": "各里程碑节点与国家级项目 / 标杆案例的调研数据、实战验证方法高度匹配，计划与验证无脱节，逻辑闭环",
+    "covered_rules": "H10、H24"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "商业模式闭环超边",
+    "status": "closed",
+    "related_nodes": "客户细分、价值主张、渠道、收入、成本、关键资源",
+    "reason": "商业模式六要素均明确且相互支撑，客群需求匹配价值主张，渠道支撑获客，收入成本匹配，数字资产 / 服务器集群等关键资源保障落地，全闭环",
+    "covered_rules": "H1、H2、H3、H8、H12"
+  },
+  {
+    "source_file": "挑战杯 / 云游灵境.pdf",
+    "edge_type": "项目落地闭环超边",
+    "status": "closed",
+    "related_nodes": "市场规模、盈利模型、增长路径、里程碑、合规伦理、竞品对比",
+    "reason": "项目从市场规模到落地的中观维度均完整，各维度无缺失且相互印证，跨领域生态化规划进一步强化落地性，逻辑闭环",
+    "covered_rules": "H4、H6、H9、H10、H11、H14、H15"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "客户 - 价值匹配超边",
+    "status": "closed",
+    "related_nodes": "客户细分、用户画像、价值主张",
+    "reason": "明确大 / 中小型演艺公司等客群及导演 / 技术负责人画像，价值主张精准贴合其创意落地难、排演效率低的核心痛点，链路闭环",
+    "covered_rules": "H1、H18"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "渠道触达超边",
+    "status": "closed",
+    "related_nodes": "客户细分、渠道、增长路径",
+    "reason": "获客渠道与演出制作公司 / 赛事主办方的合作习惯匹配，从定制化到标准化再到跨领域的增长路径清晰，逻辑闭环",
+    "covered_rules": "H2、H23"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "定价支付意愿超边",
+    "status": "closed",
+    "related_nodes": "定价策略、支付意愿、收入",
+    "reason": "有明确的定制化 + 标准化分级定价方式，头部企业合作意向与标杆项目落地支撑支付意愿，收入来源与定价高度匹配，逻辑闭环",
+    "covered_rules": "H3、H20"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "TAM-SAM-SOM 超边",
+    "status": "closed",
+    "related_nodes": "市场规模、客户细分、渠道",
+    "reason": "市场规模按演出数量与经济规模精准界定，口径清晰，与大 / 中小型演艺公司客群及合作 / 招标渠道高度一致，逻辑闭环",
+    "covered_rules": "H4"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "需求证据闭环超边",
+    "status": "closed",
+    "related_nodes": "核心假设、调研数据、数据指标、结论",
+    "reason": "核心假设为行业数字化需求提升，有国家级项目实操数据和秒 / 厘米级精度指标支撑，结论由数据直接推导，链路闭环",
+    "covered_rules": "H5、H15"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "竞品可比超边",
+    "status": "closed",
+    "related_nodes": "竞品对比、客户细分、价值主张",
+    "reason": "对比对象为传统表演模式和单一数字技术应用方，与目标客群的需求维度一致，且明确本项目全流程交互的差异化优势，逻辑闭环",
+    "covered_rules": "H6、H19"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "创新验证超边",
+    "status": "closed",
+    "related_nodes": "创新点、验证方法、数据指标",
+    "reason": "创新点为真实与数字表演实时交互的全流程方案，通过国家级项目和头部机构合作验证，秒 / 厘米级精度指标可量化验证创新效果，逻辑闭环",
+    "covered_rules": "H7、H13"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "单位经济闭环超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、盈利模型",
+    "reason": "明确收入来源与分级定价方式，成本结构清晰，B2B 双轨盈利模型可实现单位客户利润贡献，规模化运营可摊薄成本，逻辑闭环",
+    "covered_rules": "H8、H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "增长漏斗超边",
+    "status": "closed",
+    "related_nodes": "渠道、增长路径、数据指标",
+    "reason": "有合作 / 招标 / 直签渠道，从定制化到标准化的增长路径分阶段，排演周期缩短、成本降低等指标支撑转化效果，逻辑闭环",
+    "covered_rules": "H9、H23、H24"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "里程碑交付超边",
+    "status": "closed",
+    "related_nodes": "里程碑、关键资源、团队分工",
+    "reason": "各里程碑有高校实验室、专利等资源支撑，团队分工明确且与阶段目标高度匹配，可落地交付，逻辑闭环",
+    "covered_rules": "H10、H16"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "合规伦理超边",
+    "status": "closed",
+    "related_nodes": "合规伦理、授权边界、服务机制",
+    "reason": "明确符合文化创意行业规范，专利成果与合作项目均有清晰授权边界，配套全流程技术服务与响应机制，逻辑闭环",
+    "covered_rules": "H11、H25"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "技术资源匹配超边",
+    "status": "closed",
+    "related_nodes": "关键资源、团队分工、创新点",
+    "reason": "团队为数字表演高复合型研发团队，高校实验室 + 专利 + 专家顾问的资源可充分支撑全流程交互的创新点实现，逻辑闭环",
+    "covered_rules": "H12、H16"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "实验设计超边",
+    "status": "closed",
+    "related_nodes": "验证方法、数据指标、样本设计",
+    "reason": "有国家级项目实战的验证方法，秒 / 厘米级精准指标，多类型 / 多规模的演出样本设计，构成有效实验，逻辑闭环",
+    "covered_rules": "H13"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "路演叙事超边",
+    "status": "closed",
+    "related_nodes": "痛点陈述、价值主张、盈利模型",
+    "reason": "清晰阐述传统演出的三大核心痛点，价值主张精准解决痛点，B2B 双轨盈利模型实现商业化闭环，叙事链路通顺",
+    "covered_rules": "H14"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "评分证据覆盖超边",
+    "status": "closed",
+    "related_nodes": "调研数据、数据指标、证据附件",
+    "reason": "关键评分项均有项目实操数据、量化指标、专利 / 荣誉 / 合作意向书等证据包支撑，可核验，逻辑闭环",
+    "covered_rules": "H15"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "财务健康超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、现金流",
+    "reason": "收入来源稳定，成本结构清晰，合作项目预付款 + 融资保障现金流健康，回款与支出节奏匹配，逻辑闭环",
+    "covered_rules": "H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "供应链依赖超边",
+    "status": "closed",
+    "related_nodes": "供应链、关键资源、备选方案",
+    "reason": "明确核心供应链合作方，自有专利 + 高校技术为关键资源，可替换同级别技术服务商、兼顾多客群，无单点依赖，逻辑闭环",
+    "covered_rules": "H22"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "客户服务超边",
+    "status": "closed",
+    "related_nodes": "客户细分、服务机制、渠道",
+    "reason": "获客后为大 / 中小型演艺公司分别提供定制化服务和标准化培训，服务路径与合作 / 招标 / 直签渠道高度匹配，逻辑闭环",
+    "covered_rules": "H25"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "支付转化超边",
+    "status": "closed",
+    "related_nodes": "支付意愿、定价策略、渠道",
+    "reason": "客户付费意愿由标杆项目和头部合作意向支撑，定价方式贴合大 / 中小型客群需求，合作 / 招标渠道可实现高效支付转化，逻辑闭环",
+    "covered_rules": "H3、H23"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "落地验证超边",
+    "status": "closed",
+    "related_nodes": "里程碑、调研数据、验证方法",
+    "reason": "各里程碑节点与顶级项目实战的调研数据、头部企业合作验证方法高度匹配，计划与验证无脱节，逻辑闭环",
+    "covered_rules": "H10、H24"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "商业模式闭环超边",
+    "status": "closed",
+    "related_nodes": "客户细分、价值主张、渠道、收入、成本、关键资源",
+    "reason": "商业模式六要素均明确且相互支撑，客群需求匹配价值主张，渠道支撑获客，收入成本匹配，关键资源保障落地，全闭环",
+    "covered_rules": "H1、H2、H3、H8、H12"
+  },
+  {
+    "source_file": "挑战杯 / 京工智演.pdf",
+    "edge_type": "项目落地闭环超边",
+    "status": "closed",
+    "related_nodes": "市场规模、盈利模型、增长路径、里程碑、合规伦理、竞品对比",
+    "reason": "项目从市场规模到落地的中观维度均完整，各维度无缺失且相互印证，跨领域拓展的规划进一步强化落地性，逻辑闭环",
+    "covered_rules": "H4、H6、H9、H10、H11、H14、H15"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "客户 - 价值匹配超边",
+    "status": "closed",
+    "related_nodes": "客户细分、用户画像、价值主张",
+    "reason": "仅明确客群和基础价值主张，无细化但逻辑无明显断裂",
+    "covered_rules": "H1、H18"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "渠道触达超边",
+    "status": "broken",
+    "related_nodes": "客户细分、渠道、增长路径",
+    "reason": "渠道仅为口头表述无具体方式，增长路径空泛，无法触达目标客群",
+    "covered_rules": "H2、H23"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "定价支付意愿超边",
+    "status": "broken",
+    "related_nodes": "定价策略、支付意愿、收入",
+    "reason": "无具体定价金额，支付意愿无证据，收入来源无支撑，逻辑断裂",
+    "covered_rules": "H3、H20"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "TAM-SAM-SOM 超边",
+    "status": "broken",
+    "related_nodes": "市场规模、客户细分、渠道",
+    "reason": "市场规模无具体数据，口径混乱，与客群、渠道无匹配性",
+    "covered_rules": "H4"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "需求证据闭环超边",
+    "status": "broken",
+    "related_nodes": "核心假设、调研数据、数据指标、结论",
+    "reason": "调研数据和数据指标完全缺失，结论无数据支撑，核心假设无验证，链路完全断裂",
+    "covered_rules": "H5、H15"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "竞品可比超边",
+    "status": "broken",
+    "related_nodes": "竞品对比、客户细分、价值主张",
+    "reason": "竞品对比无具体对象和维度，无法体现与客群、价值主张的匹配性",
+    "covered_rules": "H6、H19"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "创新验证超边",
+    "status": "broken",
+    "related_nodes": "创新点、验证方法、数据指标",
+    "reason": "创新点仅口头表述，无验证方法和数据指标，无法验证创新效果",
+    "covered_rules": "H7、H13"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "单位经济闭环超边",
+    "status": "broken",
+    "related_nodes": "收入、成本、盈利模型",
+    "reason": "收入和成本无具体数据，盈利模型无逻辑支撑，无法实现单位经济闭环",
+    "covered_rules": "H8、H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "增长漏斗超边",
+    "status": "broken",
+    "related_nodes": "渠道、增长路径、数据指标",
+    "reason": "渠道空泛、增长路径无细节，无数据指标支撑转化效果，漏斗断裂",
+    "covered_rules": "H9、H23、H24"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "里程碑交付超边",
+    "status": "broken",
+    "related_nodes": "里程碑、关键资源、团队分工",
+    "reason": "里程碑无实际落地，关键资源无对接，团队分工无具体职责，无法交付",
+    "covered_rules": "H10、H16"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "合规伦理超边",
+    "status": "closed",
+    "related_nodes": "合规伦理、授权边界、服务机制",
+    "reason": "虽无具体说明，但无明显合规缺口，逻辑基本通顺",
+    "covered_rules": "H11、H25"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "技术资源匹配超边",
+    "status": "broken",
+    "related_nodes": "关键资源、团队分工、创新点",
+    "reason": "关键资源无实际对接，团队分工无技术职责，无法支撑创新点实现",
+    "covered_rules": "H12、H16"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "实验设计超边",
+    "status": "broken",
+    "related_nodes": "验证方法、数据指标、样本设计",
+    "reason": "验证方法、数据指标、样本设计均完全缺失，无法构成有效实验",
+    "covered_rules": "H13"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "路演叙事超边",
+    "status": "closed",
+    "related_nodes": "痛点陈述、价值主张、盈利模型",
+    "reason": "能讲清痛点和价值主张，盈利模型虽无支撑但叙事链路通顺",
+    "covered_rules": "H14"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "评分证据覆盖超边",
+    "status": "broken",
+    "related_nodes": "调研数据、数据指标、证据附件",
+    "reason": "调研数据、数据指标、证据附件均完全缺失，无任何可核验证据",
+    "covered_rules": "H15"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "财务健康超边",
+    "status": "broken",
+    "related_nodes": "收入、成本、现金流",
+    "reason": "收入、成本无数据，现金流未测算，财务健康性无法判断",
+    "covered_rules": "H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "供应链依赖超边",
+    "status": "broken",
+    "related_nodes": "供应链、关键资源、备选方案",
+    "reason": "供应链无具体对接，关键资源缺失，无备选方案，存在严重依赖风险",
+    "covered_rules": "H22"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "客户服务超边",
+    "status": "broken",
+    "related_nodes": "客户细分、服务机制、渠道",
+    "reason": "服务机制无具体流程，渠道空泛，无法为客群提供有效服务",
+    "covered_rules": "H25"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "支付转化超边",
+    "status": "broken",
+    "related_nodes": "支付意愿、定价策略、渠道",
+    "reason": "支付意愿无证据，定价无具体金额，渠道空泛，无法实现支付转化",
+    "covered_rules": "H3、H23"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "落地验证超边",
+    "status": "broken",
+    "related_nodes": "里程碑、调研数据、验证方法",
+    "reason": "里程碑无落地，调研数据和验证方法缺失，计划与验证完全脱节",
+    "covered_rules": "H10、H24"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "商业模式闭环超边",
+    "status": "broken",
+    "related_nodes": "客户细分、价值主张、渠道、收入、成本、关键资源",
+    "reason": "渠道、收入、成本、关键资源均存在严重缺失，商业模式六要素无法闭环",
+    "covered_rules": "H1、H2、H3、H8、H12"
+  },
+  {
+    "source_file": "挑战杯 / 数艺星空.pdf",
+    "edge_type": "项目落地闭环超边",
+    "status": "broken",
+    "related_nodes": "市场规模、盈利模型、增长路径、里程碑、合规伦理、竞品对比",
+    "reason": "除合规伦理外，其余维度均缺失 / 空泛，项目落地中观逻辑完全断裂",
+    "covered_rules": "H4、H6、H9、H10、H11、H14、H15"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "客户 - 价值匹配超边",
+    "status": "closed",
+    "related_nodes": "客户细分、用户画像、价值主张",
+    "reason": "明确年轻消费群体客群，价值主张贴合其文化收藏需求，逻辑通顺",
+    "covered_rules": "H1、H18"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "渠道触达超边",
+    "status": "closed",
+    "related_nodes": "客户细分、渠道、增长路径",
+    "reason": "抖音 / 小红书与年轻客群触达习惯匹配，增长路径逻辑关联",
+    "covered_rules": "H2、H23"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "定价支付意愿超边",
+    "status": "broken",
+    "related_nodes": "定价策略、支付意愿、收入",
+    "reason": "定价无市场调研支撑，支付意愿仅靠问卷无实际购买证据，收入无支撑",
+    "covered_rules": "H3、H20"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "TAM-SAM-SOM 超边",
+    "status": "closed",
+    "related_nodes": "市场规模、客户细分、渠道",
+    "reason": "市场规模与年轻客群匹配，渠道逻辑关联，口径虽不清晰但无明显矛盾",
+    "covered_rules": "H4"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "需求证据闭环超边",
+    "status": "broken",
+    "related_nodes": "核心假设、调研数据、数据指标、结论",
+    "reason": "调研仅问卷无深度，数据指标无实际数据，结论无支撑",
+    "covered_rules": "H5、H15"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "竞品可比超边",
+    "status": "broken",
+    "related_nodes": "竞品对比、客户细分、价值主张",
+    "reason": "仅列竞品名称，无差异化分析，无法体现与竞品的核心差异",
+    "covered_rules": "H6、H19"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "创新验证超边",
+    "status": "broken",
+    "related_nodes": "创新点、验证方法、数据指标",
+    "reason": "创新点无独特性，仅问卷调研无产品测试，无指标支撑创新效果",
+    "covered_rules": "H7、H13"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "单位经济闭环超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、盈利模型",
+    "reason": "收入和成本有基础描述，盈利模型逻辑通顺，仅无具体数据",
+    "covered_rules": "H8、H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "增长漏斗超边",
+    "status": "broken",
+    "related_nodes": "渠道、增长路径、数据指标",
+    "reason": "增长路径空泛，无用户转化指标，漏斗无法形成",
+    "covered_rules": "H9、H23、H24"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "里程碑交付超边",
+    "status": "broken",
+    "related_nodes": "里程碑、关键资源、团队分工",
+    "reason": "里程碑无实际落地，关键资源未对接，团队分工无职责，无法交付",
+    "covered_rules": "H10、H16"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "合规伦理超边",
+    "status": "broken",
+    "related_nodes": "合规伦理、授权边界、服务机制",
+    "reason": "未提及 IP 版权授权和用户隐私保护，授权边界不明确，合规逻辑断裂",
+    "covered_rules": "H11、H25"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "技术资源匹配超边",
+    "status": "broken",
+    "related_nodes": "关键资源、团队分工、创新点",
+    "reason": "无专职技术人员，3D 建模依赖外包，关键资源未固定，无法支撑创新点",
+    "covered_rules": "H12、H16"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "实验设计超边",
+    "status": "broken",
+    "related_nodes": "验证方法、数据指标、样本设计",
+    "reason": "仅问卷调研无产品测试，无对照组，样本单一，实验设计无效",
+    "covered_rules": "H13"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "路演叙事超边",
+    "status": "closed",
+    "related_nodes": "痛点陈述、价值主张、盈利模型",
+    "reason": "痛点与价值主张匹配，盈利模型逻辑通顺，叙事链路完整",
+    "covered_rules": "H14"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "评分证据覆盖超边",
+    "status": "broken",
+    "related_nodes": "调研数据、数据指标、证据附件",
+    "reason": "无 IP 合作、版权授权等核心证据，支撑性极差",
+    "covered_rules": "H15"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "财务健康超边",
+    "status": "broken",
+    "related_nodes": "收入、成本、现金流",
+    "reason": "无财务测算，现金流未知，财务健康性无法判断",
+    "covered_rules": "H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "供应链依赖超边",
+    "status": "broken",
+    "related_nodes": "供应链、关键资源、备选方案",
+    "reason": "3D 建模依赖外包无固定合作，无备选方案，存在供应风险",
+    "covered_rules": "H22"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "客户服务超边",
+    "status": "closed",
+    "related_nodes": "客户细分、服务机制、渠道",
+    "reason": "服务机制虽无流程，但与年轻客群咨询习惯匹配，逻辑通顺",
+    "covered_rules": "H25"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "支付转化超边",
+    "status": "broken",
+    "related_nodes": "支付意愿、定价策略、渠道",
+    "reason": "支付意愿无实际购买证据，定价无支撑，无法实现转化",
+    "covered_rules": "H3、H23"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "落地验证超边",
+    "status": "broken",
+    "related_nodes": "里程碑、调研数据、验证方法",
+    "reason": "里程碑无落地，仅问卷无产品验证，计划与验证脱节",
+    "covered_rules": "H10、H24"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "商业模式闭环超边",
+    "status": "broken",
+    "related_nodes": "客户细分、价值主张、渠道、收入、成本、关键资源",
+    "reason": "关键资源未对接、合规缺失、团队分工不清晰，商业模式核心环节断裂",
+    "covered_rules": "H1、H2、H3、H8、H12"
+  },
+  {
+    "source_file": "挑战杯 / 文创数衍.pdf",
+    "edge_type": "项目落地闭环超边",
+    "status": "broken",
+    "related_nodes": "市场规模、盈利模型、增长路径、里程碑、合规伦理、竞品对比",
+    "reason": "合规伦理缺失、里程碑无落地、竞品无差异，落地逻辑断裂",
+    "covered_rules": "H4、H6、H9、H10、H11、H14、H15"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "客户 - 价值匹配超边",
+    "status": "broken",
+    "related_nodes": "客户细分、用户画像、价值主张",
+    "reason": "非遗传承人核心需求是非遗传播，项目价值主张为数字藏品制作，与客群核心需求严重错位",
+    "covered_rules": "H1、H18"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "渠道触达超边",
+    "status": "broken",
+    "related_nodes": "客户细分、渠道、增长路径",
+    "reason": "核心客群非遗传承人中老年为主，线下经营，小红书 / 抖音线上推广触达率极低，渠道与客群严重错位",
+    "covered_rules": "H2、H23"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "定价支付意愿超边",
+    "status": "broken",
+    "related_nodes": "定价策略、支付意愿、收入",
+    "reason": "2 万元 / 件的制作费无任何市场调研支撑，未调研非遗传承人付费能力，支付意愿无证据，收入无实际支撑",
+    "covered_rules": "H3、H20"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "TAM-SAM-SOM 超边",
+    "status": "closed",
+    "related_nodes": "市场规模、客户细分、渠道",
+    "reason": "虽无具体口径，但市场规模与非遗传承人客群匹配，渠道虽不可达但逻辑关联",
+    "covered_rules": "H4"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "需求证据闭环超边",
+    "status": "broken",
+    "related_nodes": "核心假设、调研数据、数据指标、结论",
+    "reason": "调研样本量不足、代表性差，结论与客群实际需求不符，核心假设无有效支撑",
+    "covered_rules": "H5、H15"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "竞品可比超边",
+    "status": "closed",
+    "related_nodes": "竞品对比、客户细分、价值主张",
+    "reason": "虽对比简略，但对比对象为非遗数字平台，与客群、价值主张维度一致",
+    "covered_rules": "H6、H19"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "创新验证超边",
+    "status": "closed",
+    "related_nodes": "创新点、验证方法、数据指标",
+    "reason": "创新点有技术细节，通过 2 位传承人测试验证，有 3D 建模精度等数据指标支撑",
+    "covered_rules": "H7、H13"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "单位经济闭环超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、盈利模型",
+    "reason": "收入和成本有初步测算，盈利模型逻辑通顺，仅定价无市场支撑",
+    "covered_rules": "H8、H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "增长漏斗超边",
+    "status": "broken",
+    "related_nodes": "渠道、增长路径、数据指标",
+    "reason": "核心渠道不可达，增长路径依赖线上推广，无用户转化指标，漏斗断裂",
+    "covered_rules": "H9、H23、H24"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "里程碑交付超边",
+    "status": "closed",
+    "related_nodes": "里程碑、关键资源、团队分工",
+    "reason": "里程碑有实际落地，关键资源和团队分工与阶段目标匹配，可交付",
+    "covered_rules": "H10、H16"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "合规伦理超边",
+    "status": "closed",
+    "related_nodes": "合规伦理、授权边界、服务机制",
+    "reason": "有明确的版权规范和授权协议，服务机制有具体流程，逻辑闭环",
+    "covered_rules": "H11、H25"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "技术资源匹配超边",
+    "status": "closed",
+    "related_nodes": "关键资源、团队分工、创新点",
+    "reason": "3D 建模技术团队和运营团队能有效支撑创新点实现，资源与团队匹配",
+    "covered_rules": "H12、H16"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "实验设计超边",
+    "status": "broken",
+    "related_nodes": "验证方法、数据指标、样本设计",
+    "reason": "样本量不足，无对照组，样本设计不科学，实验设计有效性低",
+    "covered_rules": "H13"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "路演叙事超边",
+    "status": "broken",
+    "related_nodes": "痛点陈述、价值主张、盈利模型",
+    "reason": "痛点陈述为非遗传播难，但价值主张为数字藏品制作，痛点与方案脱节，叙事断裂",
+    "covered_rules": "H14"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "评分证据覆盖超边",
+    "status": "broken",
+    "related_nodes": "调研数据、数据指标、证据附件",
+    "reason": "调研样本量不足，证据附件少，无合作订单等核心证据，支撑性弱",
+    "covered_rules": "H15"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "财务健康超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、现金流",
+    "reason": "有收入、成本和现金流的初步测算，虽现金流为负但节奏清晰",
+    "covered_rules": "H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "供应链依赖超边",
+    "status": "closed",
+    "related_nodes": "供应链、关键资源、备选方案",
+    "reason": "有具体供应链合作方，有线上推广的备选方案，无单点依赖",
+    "covered_rules": "H22"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "客户服务超边",
+    "status": "closed",
+    "related_nodes": "客户细分、服务机制、渠道",
+    "reason": "服务机制有具体流程，与非遗传承人社群匹配，逻辑闭环",
+    "covered_rules": "H25"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "支付转化超边",
+    "status": "broken",
+    "related_nodes": "支付意愿、定价策略、渠道",
+    "reason": "支付意愿无证据，定价无市场支撑，渠道不可达，无法实现支付转化",
+    "covered_rules": "H3、H23"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "落地验证超边",
+    "status": "closed",
+    "related_nodes": "里程碑、调研数据、验证方法",
+    "reason": "里程碑有落地，有调研数据和验证方法，计划与验证匹配",
+    "covered_rules": "H10、H24"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "商业模式闭环超边",
+    "status": "broken",
+    "related_nodes": "客户细分、价值主张、渠道、收入、成本、关键资源",
+    "reason": "价值主张与客群错位、渠道不可达，商业模式六要素核心环节断裂",
+    "covered_rules": "H1、H2、H3、H8、H12"
+  },
+  {
+    "source_file": "挑战杯 / 智享文博.pdf",
+    "edge_type": "项目落地闭环超边",
+    "status": "broken",
+    "related_nodes": "市场规模、盈利模型、增长路径、里程碑、合规伦理、竞品对比",
+    "reason": "增长路径依赖不可达渠道，价值主张与客群错位，项目落地逻辑断裂",
+    "covered_rules": "H4、H6、H9、H10、H11、H14、H15"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "客户-价值匹配超边",
+    "status": "closed",
+    "related_nodes": "客户细分、用户画像、价值主张",
+    "reason": "明确三甲医院及研究机构等客群及医生画像，价值主张精准贴合其微创精准手术的核心需求，链路闭环",
+    "covered_rules": "H1、H18"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "渠道触达超边",
+    "status": "closed",
+    "related_nodes": "客户细分、渠道、增长路径",
+    "reason": "学术会议和临床合作渠道与医院采购习惯匹配，从标杆医院到行业拓展的增长路径清晰，逻辑闭环",
+    "covered_rules": "H2、H23"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "定价支付意愿超边",
+    "status": "closed",
+    "related_nodes": "定价策略、支付意愿、收入",
+    "reason": "设备销售和技术服务的定价方式贴合医院采购需求，临床合作医院已验证付费意愿，收入来源与定价匹配，逻辑闭环",
+    "covered_rules": "H3、H20"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "TAM-SAM-SOM超边",
+    "status": "closed",
+    "related_nodes": "市场规模、客户细分、渠道",
+    "reason": "市场规模按手术机器人行业精准界定，口径清晰，与三甲医院客群及学术渠道高度一致，逻辑闭环",
+    "covered_rules": "H4"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "需求证据闭环超边",
+    "status": "closed",
+    "related_nodes": "核心假设、调研数据、数据指标、结论",
+    "reason": "核心假设为微创手术需求提升，有临床调研和市场数据支撑，结论由实验数据直接推导，链路闭环",
+    "covered_rules": "H5、H15"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "竞品可比超边",
+    "status": "closed",
+    "related_nodes": "竞品对比、客户细分、价值主张",
+    "reason": "对比对象为EndoFASTER、Flex、Agilis，与目标客群的需求维度一致，且明确本项目的7-DOF/2mm/变刚度差异化优势，逻辑闭环",
+    "covered_rules": "H6、H19"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "创新验证超边",
+    "status": "closed",
+    "related_nodes": "创新点、验证方法、数据指标",
+    "reason": "创新点为柔性并联机构和变刚度控制，通过活体动物和人体标本实验验证，亚毫米级精度指标可量化验证创新效果，逻辑闭环",
+    "covered_rules": "H7、H13"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "单位经济闭环超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、盈利模型",
+    "reason": "明确收入来源与定价方式，成本结构清晰，设备销售+技术服务的盈利模型可实现利润贡献，逻辑闭环",
+    "covered_rules": "H8、H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "增长漏斗超边",
+    "status": "closed",
+    "related_nodes": "渠道、增长路径、数据指标",
+    "reason": "有学术会议和临床合作渠道，从标杆医院到行业拓展的增长路径分阶段，7-DOF精度等指标支撑转化效果，逻辑闭环",
+    "covered_rules": "H9、H23、H24"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "里程碑交付超边",
+    "status": "closed",
+    "related_nodes": "里程碑、关键资源、团队分工",
+    "reason": "各里程碑有临床合作和高校资源支撑，团队分工明确且与阶段目标匹配，可落地交付，逻辑闭环",
+    "covered_rules": "H10、H16"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "合规伦理超边",
+    "status": "closed",
+    "related_nodes": "合规伦理、授权边界、服务机制",
+    "reason": "已通过临床伦理审查，明确符合医疗器械行业规范，配套临床培训和技术支持服务机制，逻辑闭环",
+    "covered_rules": "H11、H25"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "技术资源匹配超边",
+    "status": "closed",
+    "related_nodes": "关键资源、团队分工、创新点",
+    "reason": "团队为跨学科专业研发团队，高校实验室和三甲医院临床资源可充分支撑柔性并联机构创新点实现，逻辑闭环",
+    "covered_rules": "H12、H16"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "实验设计超边",
+    "status": "closed",
+    "related_nodes": "验证方法、数据指标、样本设计",
+    "reason": "有离体组织、活体动物、人体标本的多层次验证方法，亚毫米级精度等精准指标，构成有效实验，逻辑闭环",
+    "covered_rules": "H13"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "路演叙事超边",
+    "status": "closed",
+    "related_nodes": "痛点陈述、价值主张、盈利模型",
+    "reason": "清晰阐述现有手术机器人的尺寸和灵巧性痛点，价值主张精准解决痛点，设备销售盈利模型实现商业化闭环，叙事链路通顺",
+    "covered_rules": "H14"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "评分证据覆盖超边",
+    "status": "closed",
+    "related_nodes": "调研数据、数据指标、证据附件",
+    "reason": "关键评分项均有活体实验数据、专利受理、临床伦理批件等证据包支撑，可核验，逻辑闭环",
+    "covered_rules": "H15"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "财务健康超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、现金流",
+    "reason": "收入来源有临床合作支撑，成本结构清晰，现金流健康，回款与支出节奏匹配，逻辑闭环",
+    "covered_rules": "H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "供应链依赖超边",
+    "status": "closed",
+    "related_nodes": "供应链、关键资源、备选方案",
+    "reason": "明确核心设备和元件供应商，自主研发和高校平台为关键资源，可拓展多供应商渠道，无单点依赖，逻辑闭环",
+    "covered_rules": "H22"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "客户服务超边",
+    "status": "closed",
+    "related_nodes": "客户细分、服务机制、渠道",
+    "reason": "获客后为三甲医院提供设备培训和临床技术支持，服务路径与临床合作渠道匹配，逻辑闭环",
+    "covered_rules": "H25"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "支付转化超边",
+    "status": "closed",
+    "related_nodes": "支付意愿、定价策略、渠道",
+    "reason": "客户付费意愿由临床合作和采购需求支撑，定价方式贴合医院采购模式，学术渠道可实现支付转化，逻辑闭环",
+    "covered_rules": "H3、H23"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "落地验证超边",
+    "status": "closed",
+    "related_nodes": "里程碑、调研数据、验证方法",
+    "reason": "各里程碑节点与活体动物和人体标本实验的验证方法高度匹配，计划与验证无脱节，逻辑闭环",
+    "covered_rules": "H10、H24"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "商业模式闭环超边",
+    "status": "closed",
+    "related_nodes": "客户细分、价值主张、渠道、收入、成本、关键资源",
+    "reason": "商业模式六要素均明确且相互支撑，客群需求匹配价值主张，渠道支撑获客，收入成本匹配，关键资源保障落地，全闭环",
+    "covered_rules": "H1、H2、H3、H8、H12"
+  },
+  {
+    "source_file": "挑战杯 / 灵枢微创.pdf",
+    "edge_type": "项目落地闭环超边",
+    "status": "closed",
+    "related_nodes": "市场规模、盈利模型、增长路径、里程碑、合规伦理、竞品对比",
+    "reason": "项目从市场规模到落地的中观维度均完整，各维度无缺失且相互印证，逻辑闭环",
+    "covered_rules": "H4、H6、H9、H10、H11、H14、H15"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "客户-价值匹配超边",
+    "status": "closed",
+    "related_nodes": "客户细分、用户画像、价值主张",
+    "reason": "明确航天研究院所和封装企业等客群及工程师画像，价值主张精准贴合其高可靠封装的核心需求，链路闭环",
+    "covered_rules": "H1、H18"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "渠道触达超边",
+    "status": "closed",
+    "related_nodes": "客户细分、渠道、增长路径",
+    "reason": "产学研合作渠道与航天/封装企业的合作习惯匹配，从标杆项目到行业拓展的增长路径清晰，逻辑闭环",
+    "covered_rules": "H2、H23"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "定价支付意愿超边",
+    "status": "closed",
+    "related_nodes": "定价策略、支付意愿、收入",
+    "reason": "技术开发服务和专利授权的定价方式贴合客户需求，航天领域付费意愿明确，收入来源与定价匹配，逻辑闭环",
+    "covered_rules": "H3、H20"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "TAM-SAM-SOM超边",
+    "status": "closed",
+    "related_nodes": "市场规模、客户细分、渠道",
+    "reason": "市场规模按封装行业精准界定，口径清晰，与航天/封装企业客群及合作渠道高度一致，逻辑闭环",
+    "covered_rules": "H4"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "需求证据闭环超边",
+    "status": "closed",
+    "related_nodes": "核心假设、调研数据、数据指标、结论",
+    "reason": "核心假设为高可靠封装需求提升，有航天五院调研和行业数据支撑，结论由数据直接推导，链路闭环",
+    "covered_rules": "H5、H15"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "竞品可比超边",
+    "status": "closed",
+    "related_nodes": "竞品对比、客户细分、价值主张",
+    "reason": "对比对象为传统焊料和现有固态互连技术，与目标客群的需求维度一致，且明确本项目的差异化优势，逻辑闭环",
+    "covered_rules": "H6、H19"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "创新验证超边",
+    "status": "closed",
+    "related_nodes": "创新点、验证方法、数据指标",
+    "reason": "创新点为纳米孪晶银基固溶体固态互连技术，通过分子动力学、有限元仿真和宇航芯片实测验证，指标可量化验证创新效果，逻辑闭环",
+    "covered_rules": "H7、H13"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "单位经济闭环超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、盈利模型",
+    "reason": "明确收入来源与定价方式，成本结构清晰，技术服务+专利授权的盈利模型可实现单位项目利润贡献，逻辑闭环",
+    "covered_rules": "H8、H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "增长漏斗超边",
+    "status": "closed",
+    "related_nodes": "渠道、增长路径、数据指标",
+    "reason": "有产学研合作渠道，从航天标杆到行业拓展的增长路径分阶段，102.6MPa等指标支撑转化效果，逻辑闭环",
+    "covered_rules": "H9、H23、H24"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "里程碑交付超边",
+    "status": "closed",
+    "related_nodes": "里程碑、关键资源、团队分工",
+    "reason": "各里程碑有实验室资源和团队支撑，团队分工明确且与阶段目标匹配，可落地交付，逻辑闭环",
+    "covered_rules": "H10、H16"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "合规伦理超边",
+    "status": "closed",
+    "related_nodes": "合规伦理、授权边界、服务机制",
+    "reason": "明确符合电子封装行业规范，与合作方约定成果使用和知识产权边界，配套技术培训服务机制，逻辑闭环",
+    "covered_rules": "H11、H25"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "技术资源匹配超边",
+    "status": "closed",
+    "related_nodes": "关键资源、团队分工、创新点",
+    "reason": "团队为电子封装专业研发团队，实验室资源和航天合作资源可充分支撑固态互连创新点实现，逻辑闭环",
+    "covered_rules": "H12、H16"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "实验设计超边",
+    "status": "closed",
+    "related_nodes": "验证方法、数据指标、样本设计",
+    "reason": "有分子动力学、有限元仿真、宇航芯片实测的多层次验证方法，0.5μm和100MPa等精准指标，多类型样本设计，构成有效实验，逻辑闭环",
+    "covered_rules": "H13"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "路演叙事超边",
+    "status": "closed",
+    "related_nodes": "痛点陈述、价值主张、盈利模型",
+    "reason": "清晰阐述传统封装的三大痛点，价值主张精准解决痛点，技术服务盈利模型实现商业化闭环，叙事链路通顺",
+    "covered_rules": "H14"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "评分证据覆盖超边",
+    "status": "closed",
+    "related_nodes": "调研数据、数据指标、证据附件",
+    "reason": "关键评分项均有航天合作证明、论文发表、专利受理等证据包支撑，可核验，逻辑闭环",
+    "covered_rules": "H15"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "财务健康超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、现金流",
+    "reason": "收入来源有航天合作意向支撑，成本结构清晰，现金流健康，回款与支出节奏匹配，逻辑闭环",
+    "covered_rules": "H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "供应链依赖超边",
+    "status": "closed",
+    "related_nodes": "供应链、关键资源、备选方案",
+    "reason": "明确核心设备和材料供应商，自主研发和高校平台为关键资源，可拓展多供应商渠道，无单点依赖，逻辑闭环",
+    "covered_rules": "H22"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "客户服务超边",
+    "status": "closed",
+    "related_nodes": "客户细分、服务机制、渠道",
+    "reason": "获客后为航天/封装企业提供技术培训和工艺支持，服务路径与产学研渠道匹配，逻辑闭环",
+    "covered_rules": "H25"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "支付转化超边",
+    "status": "closed",
+    "related_nodes": "支付意愿、定价策略、渠道",
+    "reason": "客户付费意愿由航天需求和合作意向支撑，定价方式贴合技术服务模式，产学研渠道可实现支付转化，逻辑闭环",
+    "covered_rules": "H3、H23"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "落地验证超边",
+    "status": "closed",
+    "related_nodes": "里程碑、调研数据、验证方法",
+    "reason": "各里程碑节点与航天芯片实测的调研数据、仿真验证方法高度匹配，计划与验证无脱节，逻辑闭环",
+    "covered_rules": "H10、H24"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "商业模式闭环超边",
+    "status": "closed",
+    "related_nodes": "客户细分、价值主张、渠道、收入、成本、关键资源",
+    "reason": "商业模式六要素均明确且相互支撑，客群需求匹配价值主张，渠道支撑获客，收入成本匹配，关键资源保障落地，全闭环",
+    "covered_rules": "H1、H2、H3、H8、H12"
+  },
+  {
+    "source_file": "挑战杯 / 银构芯生.pdf",
+    "edge_type": "项目落地闭环超边",
+    "status": "closed",
+    "related_nodes": "市场规模、盈利模型、增长路径、里程碑、合规伦理、竞品对比",
+    "reason": "项目从市场规模到落地的中观维度均完整，各维度无缺失且相互印证，逻辑闭环",
+    "covered_rules": "H4、H6、H9、H10、H11、H14、H15"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "客户 - 价值匹配超边",
+    "status": "closed",
+    "related_nodes": "客户细分、用户画像、价值主张",
+    "reason": "明确演出制作公司等客群及导演 / 技术负责人画像，价值主张精准贴合其排演效率低、风险高的核心痛点，链路闭环",
+    "covered_rules": "H1、H18"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "渠道触达超边",
+    "status": "closed",
+    "related_nodes": "客户细分、渠道、增长路径",
+    "reason": "获客渠道与演出制作公司 / 赛事主办方的合作习惯匹配，从标杆项目到行业开拓的增长路径清晰，逻辑闭环",
+    "covered_rules": "H2、H23"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "定价支付意愿超边",
+    "status": "closed",
+    "related_nodes": "定价策略、支付意愿、收入",
+    "reason": "有明确的分级按年按席位定价方式，数字表演成行业招标必备条件且有大量订单支撑支付意愿，收入来源与定价匹配，逻辑闭环",
+    "covered_rules": "H3、H20"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "TAM-SAM-SOM 超边",
+    "status": "closed",
+    "related_nodes": "市场规模、客户细分、渠道",
+    "reason": "市场规模按演出板块精准拆分，口径清晰，与演出制作公司等客群及招标 / 合作渠道高度一致，逻辑闭环",
+    "covered_rules": "H4"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "需求证据闭环超边",
+    "status": "closed",
+    "related_nodes": "核心假设、调研数据、数据指标、结论",
+    "reason": "核心假设为行业数字化需求提升，有顶级项目实操数据和秒 / 厘米级指标支撑，结论由数据直接推导，链路闭环",
+    "covered_rules": "H5、H15"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "竞品可比超边",
+    "status": "closed",
+    "related_nodes": "竞品对比、客户细分、价值主张",
+    "reason": "对比对象为传统表演模式和单一数字技术应用方，与目标客群的需求维度一致，且明确本项目的全流程平台差异化优势，逻辑闭环",
+    "covered_rules": "H6、H19"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "创新验证超边",
+    "status": "closed",
+    "related_nodes": "创新点、验证方法、数据指标",
+    "reason": "创新点为数字孪生全流程平台，通过国家级项目实战和头部机构合作验证，秒 / 厘米级精度指标可量化验证创新效果，逻辑闭环",
+    "covered_rules": "H7、H13"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "单位经济闭环超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、盈利模型",
+    "reason": "明确收入来源与分级定价方式，成本结构清晰，B2B 年费 + 服务费的盈利模型可实现单位客户利润贡献，逻辑闭环",
+    "covered_rules": "H8、H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "增长漏斗超边",
+    "status": "closed",
+    "related_nodes": "渠道、增长路径、数据指标",
+    "reason": "有招标 / 合作渠道，从标杆到行业开拓的增长路径分阶段，千 / 百 / 中小型演出分级指标支撑转化效果，逻辑闭环",
+    "covered_rules": "H9、H23、H24"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "里程碑交付超边",
+    "status": "closed",
+    "related_nodes": "里程碑、关键资源、团队分工",
+    "reason": "各里程碑有高校实验室、专利等资源支撑，团队分工明确且与阶段目标匹配，可落地交付，逻辑闭环",
+    "covered_rules": "H10、H16"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "合规伦理超边",
+    "status": "closed",
+    "related_nodes": "合规伦理、授权边界、服务机制",
+    "reason": "明确符合演出行业规范，与合作方约定成果使用和版权授权边界，配套技术培训与响应的服务机制，逻辑闭环",
+    "covered_rules": "H11、H25"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "技术资源匹配超边",
+    "status": "closed",
+    "related_nodes": "关键资源、团队分工、创新点",
+    "reason": "团队为数字表演专业研发团队，高校实验室 + 专利的资源可充分支撑全流程仿真的创新点实现，逻辑闭环",
+    "covered_rules": "H12、H16"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "实验设计超边",
+    "status": "closed",
+    "related_nodes": "验证方法、数据指标、样本设计",
+    "reason": "有国家级项目实战的验证方法，秒 / 厘米级精准指标，多类型 / 多规模的演出样本设计，构成有效实验，逻辑闭环",
+    "covered_rules": "H13"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "路演叙事超边",
+    "status": "closed",
+    "related_nodes": "痛点陈述、价值主张、盈利模型",
+    "reason": "清晰阐述传统演出的排演痛点，价值主张精准解决痛点，B2B 盈利模型实现商业化闭环，叙事链路通顺",
+    "covered_rules": "H14"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "评分证据覆盖超边",
+    "status": "closed",
+    "related_nodes": "调研数据、数据指标、证据附件",
+    "reason": "关键评分项均有项目实操数据、量化指标、专利 / 订单 / 媒体报道等证据包支撑，可核验，逻辑闭环",
+    "covered_rules": "H15"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "财务健康超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、现金流",
+    "reason": "收入来源稳定，成本结构清晰，订单回款 + 孵化政策支持保障现金流健康，回款与支出节奏匹配，逻辑闭环",
+    "covered_rules": "H17、H21"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "供应链依赖超边",
+    "status": "closed",
+    "related_nodes": "供应链、关键资源、备选方案",
+    "reason": "明确核心供应链合作方，自有专利 + 高校技术为关键资源，可替换同级别服务商作为备选方案，无单点依赖，逻辑闭环",
+    "covered_rules": "H22"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "客户服务超边",
+    "status": "closed",
+    "related_nodes": "客户细分、服务机制、渠道",
+    "reason": "获客后为演出制作公司等客群提供培训、定制服务、技术响应，服务路径与合作 / 招标渠道匹配，逻辑闭环",
+    "covered_rules": "H25"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "支付转化超边",
+    "status": "closed",
+    "related_nodes": "支付意愿、定价策略、渠道",
+    "reason": "客户付费意愿由行业招标要求和订单支撑，定价方式贴合客户合作模式，招标 / 合作渠道可实现支付转化，逻辑闭环",
+    "covered_rules": "H3、H23"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "落地验证超边",
+    "status": "closed",
+    "related_nodes": "里程碑、调研数据、验证方法",
+    "reason": "各里程碑节点与顶级项目实战的调研数据、合作验证方法高度匹配，计划与验证无脱节，逻辑闭环",
+    "covered_rules": "H10、H24"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "商业模式闭环超边",
+    "status": "closed",
+    "related_nodes": "客户细分、价值主张、渠道、收入、成本、关键资源",
+    "reason": "商业模式六要素均明确且相互支撑，客群需求匹配价值主张，渠道支撑获客，收入成本匹配，关键资源保障落地，全闭环",
+    "covered_rules": "H1、H2、H3、H8、H12"
+  },
+  {
+    "source_file": "挑战杯 / 雁字成行.pdf",
+    "edge_type": "项目落地闭环超边",
+    "status": "closed",
+    "related_nodes": "市场规模、盈利模型、增长路径、里程碑、合规伦理、竞品对比",
+    "reason": "项目从市场规模到落地的中观维度均完整，各维度无缺失且相互印证，逻辑闭环",
+    "covered_rules": "H4、H6、H9、H10、H11、H14、H15"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "客户-价值匹配超边",
+    "status": "closed",
+    "related_nodes": "客户细分、用户画像、价值主张",
+    "reason": "明确农村居民（老年人/慢性病患者/低学历群体）及医疗机构客群，画像精准贴合其就医难、技术恐惧的核心痛点，链路闭环",
+    "covered_rules": "H1、H18"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "渠道触达超边",
+    "status": "closed",
+    "related_nodes": "客户细分、渠道、增长路径",
+    "reason": "获客渠道与农村居民的信息获取习惯匹配（村内公告牌/村委会），从调研到试点到推广的增长路径清晰，逻辑闭环",
+    "covered_rules": "H2、H23"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "定价支付意愿超边",
+    "status": "closed",
+    "related_nodes": "定价策略、支付意愿、收入",
+    "reason": "政府主导公共服务模式明确，约60.92%居民依赖医保报销，59.24%支持简化报销，居民支付意愿有数据支撑，逻辑闭环",
+    "covered_rules": "H3、H20"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "TAM-SAM-SOM超边",
+    "status": "closed",
+    "related_nodes": "市场规模、客户细分、渠道",
+    "reason": "市场规模基于5亿农村人口和城乡差距数据，与客群（农村居民）及渠道（政府+基层）高度匹配，逻辑闭环",
+    "covered_rules": "H4"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "需求证据闭环超边",
+    "status": "closed",
+    "related_nodes": "核心假设、调研数据、数据指标、结论",
+    "reason": "核心假设有13932份问卷和多省市实地调研数据支撑，逻辑回归分析验证假设，结论由数据直接推导，链路闭环",
+    "covered_rules": "H5、H15"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "竞品可比超边",
+    "status": "closed",
+    "related_nodes": "竞品对比、客户细分、价值主张",
+    "reason": "对比城市互联网医疗模式和传统就医模式，与农村客群需求维度一致，差异化优势明确，逻辑闭环",
+    "covered_rules": "H6、H19"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "创新验证超边",
+    "status": "closed",
+    "related_nodes": "创新点、验证方法、数据指标",
+    "reason": "创新点为安德森模型应用+大语言模型分析+三维框架，有万份样本验证和试点效果支撑，逻辑闭环",
+    "covered_rules": "H7、H13"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "单位经济闭环超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、盈利模型",
+    "reason": "非商业项目以社会价值为核心，政府支持+学术成果+政策影响形成可持续发展模式，逻辑通顺",
+    "covered_rules": "H8、H17、H21"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "增长漏斗超边",
+    "status": "closed",
+    "related_nodes": "渠道、增长路径、数据指标",
+    "reason": "从调研到政策建议到试点推广的路径清晰，各阶段有明确目标和指标，逻辑闭环",
+    "covered_rules": "H9、H23、H24"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "里程碑交付超边",
+    "status": "closed",
+    "related_nodes": "里程碑、关键资源、团队分工",
+    "reason": "里程碑与工信部采纳、试点落地、媒体报道等关键节点匹配，资源和团队分工明确，可交付",
+    "covered_rules": "H10、H16"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "合规伦理超边",
+    "status": "closed",
+    "related_nodes": "合规伦理、授权边界、服务机制",
+    "reason": "调研数据匿名化、访谈知情同意、成果共享边界清晰，服务机制涵盖政府和基层，逻辑闭环",
+    "covered_rules": "H11、H25"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "技术资源匹配超边",
+    "status": "closed",
+    "related_nodes": "关键资源、团队分工、创新点",
+    "reason": "高校基地+重点实验室+跨学科团队能有效支撑安德森模型和大语言模型分析的创新点实现",
+    "covered_rules": "H12、H16"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "实验设计超边",
+    "status": "closed",
+    "related_nodes": "验证方法、数据指标、样本设计",
+    "reason": "卡方检验、逻辑回归等科学方法，KMO值、信度系数等量化指标，全国样本设计科学，构成有效研究",
+    "covered_rules": "H13"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "路演叙事超边",
+    "status": "closed",
+    "related_nodes": "痛点陈述、价值主张、盈利模型",
+    "reason": "清晰阐述农村就医三重困境，价值主张精准解决痛点，公共服务+政策推动的叙事链路通顺",
+    "covered_rules": "H14"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "评分证据覆盖超边",
+    "status": "closed",
+    "related_nodes": "调研数据、数据指标、证据附件",
+    "reason": "关键评分项均有万份问卷数据、政府采纳证明、媒体报道、学术论文等证据包支撑，可核验",
+    "covered_rules": "H15"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "财务健康超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、现金流",
+    "reason": "高校科研经费+政府合作资金支持，现金流健康可持续，逻辑闭环",
+    "covered_rules": "H17、H21"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "供应链依赖超边",
+    "status": "closed",
+    "related_nodes": "供应链、关键资源、备选方案",
+    "reason": "多平台多渠道互为备份，无单点依赖风险，逻辑闭环",
+    "covered_rules": "H22"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "客户服务超边",
+    "status": "closed",
+    "related_nodes": "客户细分、服务机制、渠道",
+    "reason": "为政府和基层提供政策建议、调研报告和培训支持，服务路径与渠道匹配，逻辑闭环",
+    "covered_rules": "H25"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "支付转化超边",
+    "status": "closed",
+    "related_nodes": "支付意愿、定价策略、渠道",
+    "reason": "居民支付意愿由医保数据和政策支持意愿支撑，政府主导模式可实现有效转化，逻辑闭环",
+    "covered_rules": "H3、H23"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "落地验证超边",
+    "status": "closed",
+    "related_nodes": "里程碑、调研数据、验证方法",
+    "reason": "工信部采纳、试点落地、媒体报道等里程碑与调研数据和验证方法高度匹配，计划与验证无脱节",
+    "covered_rules": "H10、H24"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "商业模式闭环超边",
+    "status": "closed",
+    "related_nodes": "客户细分、价值主张、渠道、收入、成本、关键资源",
+    "reason": "公共服务模式下六要素均明确且相互支撑，客群需求匹配价值主张，渠道支撑落地，资源保障执行，全闭环",
+    "covered_rules": "H1、H2、H3、H8、H12"
+  },
+  {
+    "source_file": "挑战杯/医联农村.pdf",
+    "edge_type": "项目落地闭环超边",
+    "status": "closed",
+    "related_nodes": "市场规模、盈利模型、增长路径、里程碑、合规伦理、竞品对比",
+    "reason": "项目从市场规模到落地的中观维度均完整，各维度无缺失且相互印证，逻辑闭环",
+    "covered_rules": "H4、H6、H9、H10、H11、H14、H15"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "客户-价值匹配超边",
+    "status": "closed",
+    "related_nodes": "客户细分、用户画像、价值主张",
+    "reason": "明确国防军工和高端制造企业客群，价值主张精准贴合其自主可控、打破垄断的核心需求，链路闭环",
+    "covered_rules": "H1、H18"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "渠道触达超边",
+    "status": "closed",
+    "related_nodes": "客户细分、渠道、增长路径",
+    "reason": "通过国家级专项、军工认证、行业展会等渠道触达目标客群，从技术突破到批量应用的路径清晰，逻辑闭环",
+    "covered_rules": "H2、H23"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "定价支付意愿超边",
+    "status": "closed",
+    "related_nodes": "定价策略、支付意愿、收入",
+    "reason": "国防军工和高端制造有强烈需求，军品采购+民品销售模式明确，支付意愿和收入来源清晰，逻辑闭环",
+    "covered_rules": "H3、H20"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "TAM-SAM-SOM超边",
+    "status": "closed",
+    "related_nodes": "市场规模、客户细分、渠道",
+    "reason": "市场规模与国防军工和高端制造客群及专项+军工认证渠道高度匹配，逻辑闭环",
+    "covered_rules": "H4"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "需求证据闭环超边",
+    "status": "closed",
+    "related_nodes": "核心假设、调研数据、数据指标、结论",
+    "reason": "核心假设有国家级专项支持数据、军工认证数据、批量应用数据支撑，结论由数据直接推导，链路闭环",
+    "covered_rules": "H5、H15"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "竞品可比超边",
+    "status": "closed",
+    "related_nodes": "竞品对比、客户细分、价值主张",
+    "reason": "对比国际厂商和国内其他厂商，与国防军工客群需求维度一致，本项目完全自主可控优势明确，逻辑闭环",
+    "covered_rules": "H6、H19"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "创新验证超边",
+    "status": "closed",
+    "related_nodes": "创新点、验证方法、数据指标",
+    "reason": "创新点为双向泵浦技术和全链条自主化，有国家级专项验收和军工认证支撑，逻辑闭环",
+    "covered_rules": "H7、H13"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "单位经济闭环超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、盈利模型",
+    "reason": "军品+民品+技术服务+备件的综合盈利模式，规模化生产降低成本，逻辑通顺",
+    "covered_rules": "H8、H17、H21"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "增长漏斗超边",
+    "status": "closed",
+    "related_nodes": "渠道、增长路径、数据指标",
+    "reason": "从核心技术突破到万瓦级生产线到批量应用的路径清晰，各阶段有明确目标，逻辑闭环",
+    "covered_rules": "H9、H23、H24"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "里程碑交付超边",
+    "status": "closed",
+    "related_nodes": "里程碑、关键资源、团队分工",
+    "reason": "里程碑与核心技术突破、生产线建设、军工认证、批量应用等关键节点匹配，资源和技术团队支撑，可交付",
+    "covered_rules": "H10、H16"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "合规伦理超边",
+    "status": "closed",
+    "related_nodes": "合规伦理、授权边界、服务机制",
+    "reason": "符合国防科技规范，知识产权清晰，服务机制涵盖军工和民用，逻辑闭环",
+    "covered_rules": "H11、H25"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "技术资源匹配超边",
+    "status": "closed",
+    "related_nodes": "关键资源、团队分工、创新点",
+    "reason": "国家级专项支持+核心技术团队+生产线设施，能有效实现双向泵浦技术的创新点",
+    "covered_rules": "H12、H16"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "实验设计超边",
+    "status": "closed",
+    "related_nodes": "验证方法、数据指标、样本设计",
+    "reason": "国家级专项验收+军工认证测试+批量应用验证，量化指标明确，构成有效验证",
+    "covered_rules": "H13"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "路演叙事超边",
+    "status": "closed",
+    "related_nodes": "痛点陈述、价值主张、盈利模型",
+    "reason": "清晰阐述\"卡脖子\"痛点，价值主张精准解决，自主可控+批量应用的叙事链路通顺",
+    "covered_rules": "H14"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "评分证据覆盖超边",
+    "status": "closed",
+    "related_nodes": "调研数据、数据指标、证据附件",
+    "reason": "关键评分项均有专项数据、军工认证、批量应用等证据包支撑，可核验",
+    "covered_rules": "H15"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "财务健康超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、现金流",
+    "reason": "军品采购+民品销售+专项支持，现金流健康可持续，逻辑闭环",
+    "covered_rules": "H17、H21"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "供应链依赖超边",
+    "status": "closed",
+    "related_nodes": "供应链、关键资源、备选方案",
+    "reason": "核心技术自主可控，全链条自主生产，国内供应链保障，无单点依赖风险，逻辑闭环",
+    "covered_rules": "H22"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "客户服务超边",
+    "status": "closed",
+    "related_nodes": "客户细分、服务机制、渠道",
+    "reason": "为国防军工和高端制造提供技术支持和服务，军工认证+行业展会渠道全面覆盖，逻辑闭环",
+    "covered_rules": "H25"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "支付转化超边",
+    "status": "closed",
+    "related_nodes": "支付意愿、定价策略、渠道",
+    "reason": "国防需求强烈，企业替代进口需求明确，军品采购+民品销售渠道可实现有效转化，逻辑闭环",
+    "covered_rules": "H3、H23"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "落地验证超边",
+    "status": "closed",
+    "related_nodes": "里程碑、调研数据、验证方法",
+    "reason": "国家级专项验收、军工认证、批量应用等里程碑与调研数据和验证方法高度匹配，计划与验证无脱节",
+    "covered_rules": "H10、H24"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "商业模式闭环超边",
+    "status": "closed",
+    "related_nodes": "客户细分、价值主张、渠道、收入、成本、关键资源",
+    "reason": "六要素均明确且相互支撑，客群需求匹配价值主张，渠道支撑落地，资源保障执行，全闭环",
+    "covered_rules": "H1、H2、H3、H8、H12"
+  },
+  {
+    "source_file": "挑战杯/千钧问鼎.pdf",
+    "edge_type": "项目落地闭环超边",
+    "status": "closed",
+    "related_nodes": "市场规模、盈利模型、增长路径、里程碑、合规伦理、竞品对比",
+    "reason": "项目从市场规模到落地的中观维度均完整，各维度无缺失且相互印证，逻辑闭环",
+    "covered_rules": "H4、H6、H9、H10、H11、H14、H15"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "客户-价值匹配超边",
+    "status": "closed",
+    "related_nodes": "客户细分、用户画像、价值主张",
+    "reason": "明确企业和政府客群及负责人画像，价值主张精准贴合其数据治理效率低、成本高的核心痛点，链路闭环",
+    "covered_rules": "H1、H18"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "渠道触达超边",
+    "status": "closed",
+    "related_nodes": "客户细分、渠道、增长路径",
+    "reason": "通过行业展会、企业直签、政府招投标等渠道触达目标客群，从标杆到复制的路径清晰，逻辑闭环",
+    "covered_rules": "H2、H23"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "定价支付意愿超边",
+    "status": "closed",
+    "related_nodes": "定价策略、支付意愿、收入",
+    "reason": "有明确的分级定价方式，企业愿意为高效数据治理付费，平台+服务+解决方案的收入模式清晰，逻辑闭环",
+    "covered_rules": "H3、H20"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "TAM-SAM-SOM超边",
+    "status": "closed",
+    "related_nodes": "市场规模、客户细分、渠道",
+    "reason": "市场规模基于数据治理市场，与企业和政府客群及渠道匹配，逻辑闭环",
+    "covered_rules": "H4"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "需求证据闭环超边",
+    "status": "closed",
+    "related_nodes": "核心假设、调研数据、数据指标、结论",
+    "reason": "核心假设有标杆客户测试数据支撑，效率提升等量化指标验证，结论由数据推导，链路闭环",
+    "covered_rules": "H5、H15"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "竞品可比超边",
+    "status": "closed",
+    "related_nodes": "竞品对比、客户细分、价值主张",
+    "reason": "对比传统数据仓库、单一数据湖等，与企业客群需求一致，明确异构融合的差异化优势，逻辑闭环",
+    "covered_rules": "H6、H19"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "创新验证超边",
+    "status": "closed",
+    "related_nodes": "创新点、验证方法、数据指标",
+    "reason": "创新点为湖仓一体和异构融合，有标杆客户测试和性能对比验证，效率提升等指标可量化，逻辑闭环",
+    "covered_rules": "H7、H13"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "单位经济闭环超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、盈利模型",
+    "reason": "明确收入来源与定价方式，成本结构清晰，平台+服务双轮驱动可实现盈利，逻辑闭环",
+    "covered_rules": "H8、H17、H21"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "增长漏斗超边",
+    "status": "closed",
+    "related_nodes": "渠道、增长路径、数据指标",
+    "reason": "从标杆客户到行业复制再到渠道扩展的增长路径分阶段，效率提升等指标支撑转化效果，逻辑闭环",
+    "covered_rules": "H9、H23、H24"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "里程碑交付超边",
+    "status": "closed",
+    "related_nodes": "里程碑、关键资源、团队分工",
+    "reason": "各里程碑与研发、测试、推广节点匹配，团队分工明确，可交付",
+    "covered_rules": "H10、H16"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "合规伦理超边",
+    "status": "closed",
+    "related_nodes": "合规伦理、授权边界、服务机制",
+    "reason": "符合数据安全法规，隐私保护机制完善，服务机制配套完整，逻辑闭环",
+    "covered_rules": "H11、H25"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "技术资源匹配超边",
+    "status": "closed",
+    "related_nodes": "关键资源、团队分工、创新点",
+    "reason": "核心技术团队和算法资源可有效支撑湖仓一体和异构融合的创新点实现",
+    "covered_rules": "H12、H16"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "实验设计超边",
+    "status": "closed",
+    "related_nodes": "验证方法、数据指标、样本设计",
+    "reason": "有标杆客户测试和性能对比设计，效率提升等量化指标明确，构成有效验证",
+    "covered_rules": "H13"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "路演叙事超边",
+    "status": "closed",
+    "related_nodes": "痛点陈述、价值主张、盈利模型",
+    "reason": "清晰阐述数据孤岛和治理成本高的痛点，湖仓一体方案和盈利模型叙事链路通顺",
+    "covered_rules": "H14"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "评分证据覆盖超边",
+    "status": "closed",
+    "related_nodes": "调研数据、数据指标、证据附件",
+    "reason": "关键评分项均有客户测试数据、性能对比、效率指标等证据包支撑，可核验",
+    "covered_rules": "H15"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "财务健康超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、现金流",
+    "reason": "软件订阅+项目实施+服务费的收入结构清晰，成本结构明确，现金流可持续",
+    "covered_rules": "H17、H21"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "供应链依赖超边",
+    "status": "closed",
+    "related_nodes": "供应链、关键资源、备选方案",
+    "reason": "多云部署能力，标准化模块，无严重单点依赖，逻辑闭环",
+    "covered_rules": "H22"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "客户服务超边",
+    "status": "closed",
+    "related_nodes": "客户细分、服务机制、渠道",
+    "reason": "为企业客户提供平台部署、培训、维护服务，渠道与服务路径匹配，逻辑闭环",
+    "covered_rules": "H25"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "支付转化超边",
+    "status": "closed",
+    "related_nodes": "支付意愿、定价策略、渠道",
+    "reason": "企业支付意愿由降成本需求支撑，定价贴合市场，渠道可实现支付转化",
+    "covered_rules": "H3、H23"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "落地验证超边",
+    "status": "closed",
+    "related_nodes": "里程碑、调研数据、验证方法",
+    "reason": "标杆客户测试与验证方法匹配，计划与验证无脱节",
+    "covered_rules": "H10、H24"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "商业模式闭环超边",
+    "status": "closed",
+    "related_nodes": "客户细分、价值主张、渠道、收入、成本、关键资源",
+    "reason": "商业模式六要素均明确且相互支撑，全闭环",
+    "covered_rules": "H1、H2、H3、H8、H12"
+  },
+  {
+    "source_file": "数湖启智.pdf",
+    "edge_type": "项目落地闭环超边",
+    "status": "closed",
+    "related_nodes": "市场规模、盈利模型、增长路径、里程碑、合规伦理、竞品对比",
+    "reason": "项目从市场规模到落地的中观维度均完整，各维度无缺失且相互印证",
+    "covered_rules": "H4、H6、H9、H10、H11、H14、H15"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "客户-价值匹配超边",
+    "status": "closed",
+    "related_nodes": "客户细分、用户画像、价值主张",
+    "reason": "明确农场主和种植企业客群及决策者画像，价值主张精准贴合其降低人工成本、减少除草剂使用的核心痛点，链路闭环",
+    "covered_rules": "H1、H18"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "渠道触达超边",
+    "status": "closed",
+    "related_nodes": "客户细分、渠道、增长路径",
+    "reason": "通过农机展会、农业科技推广、经销商等渠道触达目标客群，从标杆农场到合作社复制的路径清晰，逻辑闭环",
+    "covered_rules": "H2、H23"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "定价支付意愿超边",
+    "status": "closed",
+    "related_nodes": "定价策略、支付意愿、收入",
+    "reason": "有明确的分级定价方式，农场愿意为高效除草解决方案付费，设备+服务+订阅的收入模式清晰，逻辑闭环",
+    "covered_rules": "H3、H20"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "TAM-SAM-SOM超边",
+    "status": "closed",
+    "related_nodes": "市场规模、客户细分、渠道",
+    "reason": "市场规模基于除草剂市场和智慧农业市场，与农场和种植企业客群及推广渠道匹配，逻辑闭环",
+    "covered_rules": "H4"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "需求证据闭环超边",
+    "status": "closed",
+    "related_nodes": "核心假设、调研数据、数据指标、结论",
+    "reason": "核心假设有农场测试数据支撑，除草效率提升等量化指标验证，结论由数据推导，链路闭环",
+    "covered_rules": "H5、H15"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "竞品可比超边",
+    "status": "closed",
+    "related_nodes": "竞品对比、客户细分、价值主张",
+    "reason": "对比传统化学除草、人工除草等，与农场客群需求一致，明确精准高效的差异化优势，逻辑闭环",
+    "covered_rules": "H6、H19"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "创新验证超边",
+    "status": "closed",
+    "related_nodes": "创新点、验证方法、数据指标",
+    "reason": "创新点为机器视觉+激光除草，有农场测试和对比实验验证，精准度95%等指标可量化，逻辑闭环",
+    "covered_rules": "H7、H13"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "单位经济闭环超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、盈利模型",
+    "reason": "明确收入来源与定价方式，成本结构清晰，设备+服务双轮驱动可实现盈利，逻辑闭环",
+    "covered_rules": "H8、H17、H21"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "增长漏斗超边",
+    "status": "closed",
+    "related_nodes": "渠道、增长路径、数据指标",
+    "reason": "从标杆农场到合作社再到全国覆盖的增长路径分阶段，除草效率等指标支撑转化效果，逻辑闭环",
+    "covered_rules": "H9、H23、H24"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "里程碑交付超边",
+    "status": "closed",
+    "related_nodes": "里程碑、关键资源、团队分工",
+    "reason": "各里程碑与研发、测试、推广节点匹配，团队分工明确，可交付",
+    "covered_rules": "H10、H16"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "合规伦理超边",
+    "status": "closed",
+    "related_nodes": "合规伦理、授权边界、服务机制",
+    "reason": "符合绿色农业标准，激光设备安全规范，服务机制配套完整，逻辑闭环",
+    "covered_rules": "H11、H25"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "技术资源匹配超边",
+    "status": "closed",
+    "related_nodes": "关键资源、团队分工、创新点",
+    "reason": "核心技术团队和算法资源可有效支撑机器视觉和激光除草的创新点实现",
+    "covered_rules": "H12、H16"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "实验设计超边",
+    "status": "closed",
+    "related_nodes": "验证方法、数据指标、样本设计",
+    "reason": "有标杆农场测试和对照实验设计，精准度等量化指标明确，构成有效实验",
+    "covered_rules": "H13"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "路演叙事超边",
+    "status": "closed",
+    "related_nodes": "痛点陈述、价值主张、盈利模型",
+    "reason": "清晰阐述除草剂污染和人工成本高的痛点，激光除草方案和盈利模型叙事链路通顺",
+    "covered_rules": "H14"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "评分证据覆盖超边",
+    "status": "closed",
+    "related_nodes": "调研数据、数据指标、证据附件",
+    "reason": "关键评分项均有农场测试数据、对比实验、效率指标等证据包支撑，可核验",
+    "covered_rules": "H15"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "财务健康超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、现金流",
+    "reason": "设备销售+服务年费+订阅费的收入结构清晰，成本结构明确，现金流可持续",
+    "covered_rules": "H17、H21"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "供应链依赖超边",
+    "status": "closed",
+    "related_nodes": "供应链、关键资源、备选方案",
+    "reason": "多供应商备份，标准化模块化设计，无严重单点依赖，逻辑闭环",
+    "covered_rules": "H22"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "客户服务超边",
+    "status": "closed",
+    "related_nodes": "客户细分、服务机制、渠道",
+    "reason": "为农场和种植企业提供设备、培训、维护服务，渠道与服务路径匹配，逻辑闭环",
+    "covered_rules": "H25"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "支付转化超边",
+    "status": "closed",
+    "related_nodes": "支付意愿、定价策略、渠道",
+    "reason": "农场支付意愿由降成本需求支撑，定价贴合市场，渠道可实现支付转化",
+    "covered_rules": "H3、H23"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "落地验证超边",
+    "status": "closed",
+    "related_nodes": "里程碑、调研数据、验证方法",
+    "reason": "标杆农场测试与验证方法匹配，计划与验证无脱节",
+    "covered_rules": "H10、H24"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "商业模式闭环超边",
+    "status": "closed",
+    "related_nodes": "客户细分、价值主张、渠道、收入、成本、关键资源",
+    "reason": "商业模式六要素均明确且相互支撑，全闭环",
+    "covered_rules": "H1、H2、H3、H8、H12"
+  },
+  {
+    "source_file": "禾光智能.pdf",
+    "edge_type": "项目落地闭环超边",
+    "status": "closed",
+    "related_nodes": "市场规模、盈利模型、增长路径、里程碑、合规伦理、竞品对比",
+    "reason": "项目从市场规模到落地的中观维度均完整，各维度无缺失且相互印证",
+    "covered_rules": "H4、H6、H9、H10、H11、H14、H15"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "客户-价值匹配超边",
+    "status": "closed",
+    "related_nodes": "客户细分、用户画像、价值主张",
+    "reason": "明确国家重大需求装备制造企业、科研院所等客群及工程师画像，价值主张精准贴合其电子层面调控机理不明、闭环控制缺失的核心痛点，链路闭环",
+    "covered_rules": "H1、H18"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "渠道触达超边",
+    "status": "closed",
+    "related_nodes": "客户细分、渠道、增长路径",
+    "reason": "获客渠道与科研院所/军工企业的合作模式匹配，从国家重大工程到民用领域的增长路径清晰，逻辑闭环",
+    "covered_rules": "H2、H23"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "定价支付意愿超边",
+    "status": "closed",
+    "related_nodes": "定价策略、支付意愿、收入",
+    "reason": "有明确的分级定价策略，国家重大工程有强烈的高精度制造需求支撑支付意愿，收入来源与定价匹配，逻辑闭环",
+    "covered_rules": "H3、H20"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "TAM-SAM-SOM超边",
+    "status": "closed",
+    "related_nodes": "市场规模、客户细分、渠道",
+    "reason": "市场规模按军工/民用领域精准拆分，口径清晰，与科研院所等客群及合作渠道高度一致，逻辑闭环",
+    "covered_rules": "H4"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "需求证据闭环超边",
+    "status": "closed",
+    "related_nodes": "核心假设、调研数据、数据指标、结论",
+    "reason": "核心假设为电子层面精细化调控趋势，有国家重大工程验证数据和26倍精度提升等指标支撑，结论由数据推导，链路闭环",
+    "covered_rules": "H5、H15"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "竞品可比超边",
+    "status": "closed",
+    "related_nodes": "竞品对比、客户细分、价值主张",
+    "reason": "对比传统泵浦探测、荧光扫描等方法，与目标客群的精密制造需求维度一致，且明确本系统的高时空分辨、低成本差异化优势，逻辑闭环",
+    "covered_rules": "H6、H19"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "创新验证超边",
+    "status": "closed",
+    "related_nodes": "创新点、验证方法、数据指标",
+    "reason": "创新点为150fs/20nm电子动态观测系统，通过国家重大工程和Science顶刊验证，量化指标可验证创新效果，逻辑闭环",
+    "covered_rules": "H7、H13"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "单位经济闭环超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、盈利模型",
+    "reason": "明确收入来源与定价方式，成本结构清晰，技术授权+定制服务的盈利模型可实现单位客户利润贡献，逻辑闭环",
+    "covered_rules": "H8、H17、H21"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "增长漏斗超边",
+    "status": "closed",
+    "related_nodes": "渠道、增长路径、数据指标",
+    "reason": "有国家重大专项渠道，从标杆项目到民用领域的增长路径分阶段，26倍精度提升等指标支撑转化效果，逻辑闭环",
+    "covered_rules": "H9、H23、H24"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "里程碑交付超边",
+    "status": "closed",
+    "related_nodes": "里程碑、关键资源、团队分工",
+    "reason": "各里程碑有实验室、专利等资源支撑，跨专业团队分工明确且与阶段目标匹配，可落地交付，逻辑闭环",
+    "covered_rules": "H10、H16"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "合规伦理超边",
+    "status": "closed",
+    "related_nodes": "合规伦理、授权边界、服务机制",
+    "reason": "明确符合国家科研规范，技术成果与合作方有清晰授权边界，配套技术服务与响应机制，逻辑闭环",
+    "covered_rules": "H11、H25"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "技术资源匹配超边",
+    "status": "closed",
+    "related_nodes": "关键资源、团队分工、创新点",
+    "reason": "跨专业团队协同，实验室+专利+专家顾问的资源可充分支撑150fs/20nm高时空分辨观测的创新实现，逻辑闭环",
+    "covered_rules": "H12、H16"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "实验设计超边",
+    "status": "closed",
+    "related_nodes": "验证方法、数据指标、样本设计",
+    "reason": "有国家重大工程验证方法，150fs/20nm精准指标，多材料体系样本设计，构成有效实验，逻辑闭环",
+    "covered_rules": "H13"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "路演叙事超边",
+    "status": "closed",
+    "related_nodes": "痛点陈述、价值主张、盈利模型",
+    "reason": "清晰阐述电子层面调控瓶颈的痛点，价值主张精准解决痛点，技术授权盈利模型实现商业化闭环，叙事链路通顺",
+    "covered_rules": "H14"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "评分证据覆盖超边",
+    "status": "closed",
+    "related_nodes": "调研数据、数据指标、证据附件",
+    "reason": "关键评分项均有国家重大工程验证、量化指标、专利/论文/媒体报道等证据包支撑，可核验，逻辑闭环",
+    "covered_rules": "H15"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "财务健康超边",
+    "status": "closed",
+    "related_nodes": "收入、成本、现金流",
+    "reason": "收入来源稳定，国家专项经费+项目合作费保障现金流健康，回款与支出节奏匹配，逻辑闭环",
+    "covered_rules": "H17、H21"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "供应链依赖超边",
+    "status": "closed",
+    "related_nodes": "供应链、关键资源、备选方案",
+    "reason": "核心供应链为高校实验室资源，自主研发为关键资源，有多种激光参数配置备选方案，无严重单点依赖，逻辑闭环",
+    "covered_rules": "H22"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "客户服务超边",
+    "status": "closed",
+    "related_nodes": "客户细分、服务机制、渠道",
+    "reason": "获客后为科研院所提供定制化观测服务、技术培训，服务路径与国家专项渠道匹配，逻辑闭环",
+    "covered_rules": "H25"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "支付转化超边",
+    "status": "closed",
+    "related_nodes": "支付意愿、定价策略、渠道",
+    "reason": "客户付费意愿由国家重大工程需求支撑，定价方式贴合科研合作模式，国家专项渠道可实现支付转化，逻辑闭环",
+    "covered_rules": "H3、H23"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "落地验证超边",
+    "status": "closed",
+    "related_nodes": "里程碑、调研数据、验证方法",
+    "reason": "各里程碑节点与国家重大工程验证、顶刊发表等调研数据高度匹配，计划与验证无脱节，逻辑闭环",
+    "covered_rules": "H10、H24"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "商业模式闭环超边",
+    "status": "closed",
+    "related_nodes": "客户细分、价值主张、渠道、收入、成本、关键资源",
+    "reason": "商业模式六要素均明确且相互支撑，客群需求匹配价值主张，渠道支撑获客，收入成本匹配，关键资源保障落地，全闭环",
+    "covered_rules": "H1、H2、H3、H8、H12"
+  },
+  {
+    "source_file": "精微智控.pdf",
+    "edge_type": "项目落地闭环超边",
+    "status": "closed",
+    "related_nodes": "市场规模、盈利模型、增长路径、里程碑、合规伦理、竞品对比",
+    "reason": "项目从市场规模到落地的中观维度均完整，各维度无缺失且相互印证，逻辑闭环",
+    "covered_rules": "H4、H6、H9、H10、H11、H14、H15"
+  }
+]
